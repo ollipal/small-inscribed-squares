@@ -248,7 +248,7 @@ which uses the program in `quasicircles/`.
 
 ```sh
 python3 verify.py            # every claim above except those below, ~30 s
-python3 verify.py --slow     # also the 26- and 31-cornered loops, ~2 min
+python3 verify.py --slow     # also the largest ring polygons of the annulus paper, ~2 min
 python3 verify_all_m.py data/hub16.txt --centre 3,-4,0,0 --radius 2 --side 41 --constant
                              # result 1 for every m from 12711 up, ~15 min
 python3 check_range.py       # the same for every whole m from 135 to 12711, about an hour (needs Rust)
@@ -265,7 +265,8 @@ target/release/ringarc --selftest   # shows the search is not vacuous, ~10 min
 
 **Checked with someone else's code.** [B. J. Schulz's repository](https://github.com/HiroSakuraba/Toeplitz.-Round-peg)
 has two exact programs written independently of this one. Run on the pentagon,
-the hub polygon at three sizes, and the 8-, 12-, 16- and 20-cornered loops, they
+the hub polygon at three sizes, and the ring polygons with 8, 12, 16 and 20 corners
+from the annulus paper, they
 give the same number of squares and exactly the same largest side.
 
 ```sh
@@ -273,7 +274,7 @@ git clone https://github.com/HiroSakuraba/Toeplitz.-Round-peg
 python3 crosscheck.py Toeplitz.-Round-peg/code      # ~6 min
 ```
 
-For the 26- and 31-cornered loops his largest-square program gives the same
+For the ring polygons with 26 and 31 corners his largest-square program gives the same
 answer too (`--slow`, ~10 min). His programs handle polygons; the all-`m`
 calculation for result 1 and the proof of result 2 for every ring are done by
 the programs here.
