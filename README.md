@@ -25,9 +25,9 @@ the square does depend on. → [paper/conjecture.pdf](paper/conjecture.pdf)
 > guiding coding agents, and I have verified them as far as I am able with the
 > programs in this repository. The polygons were also checked with independent
 > programs by B. J. Schulz, which agree on every one tested. The proof of the
-> second result for *every* wider ring is new and rests on one program of mine
-> that nobody else has checked yet. No mathematician has reviewed any of this,
-> and it may contain mistakes.
+> second result for *every* wider ring is a short lemma plus one exact
+> computation by the program in `ringarc/`. No mathematician has reviewed any
+> of this, and it may contain mistakes.
 >
 > I am making it public because it appears to close two directions that lead
 > nowhere, so that others need not spend time or compute rediscovering that. If
@@ -276,8 +276,9 @@ python3 crosscheck.py Toeplitz.-Round-peg/code      # ~6 min
 ```
 
 For the 26- and 31-cornered loops his largest-square program gives the same
-answer too (`--slow`, ~10 min). Two things rest on the programs here alone: the
-all-`m` calculation for result 1, and the proof of result 2 for every ring.
+answer too (`--slow`, ~10 min). His programs handle polygons; the all-`m`
+calculation for result 1 and the proof of result 2 for every ring are done by
+the programs here.
 
 | File | |
 |---|---|

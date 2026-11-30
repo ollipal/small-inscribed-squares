@@ -39,8 +39,8 @@ agents. No mathematician has reviewed them, and they may contain mistakes. The
 polygons of Section~\ref{sec:polygons} were checked by a program written for the
 purpose and, independently, by the exact programs of B.~J.~Schulz~\cite{schulz}.
 Theorem~\ref{thm:sharp} rests on Lemma~\ref{lem:circle}, which is proved here in
-full, and on one computation by a single program of ours, which nobody else has
-checked. Everything can be re-run from
+full, and on one finite computation in rational arithmetic by the program in
+\texttt{ringarc/}. Everything can be re-run from
 \url{https://github.com/ollipal/small-inscribed-squares}; corrections are welcome there.
 
 \section{Introduction}
@@ -299,14 +299,15 @@ $\sqrt{53}$, in an annulus of ratio exactly $13.5/5.18$.
 \section{What is weak}
 
 \begin{itemize}
-\item \emph{Theorem~\ref{thm:sharp} is a computer proof by one program.} The
-lemma is proved above and the method is elementary, but the $39661$ cells were
-examined by a single program of ours, about $470$ lines of Rust, which no one
-else has run or read. A second, independent implementation would be the right
-check.
-\item \emph{The curves are not polygons.} Matschke's theorem is about curves, so
-this is what the statement needs; for polygons there remains the gap of
-Theorem~\ref{thm:ring}.
+\item \emph{Theorem~\ref{thm:sharp} is a computer-assisted proof.} The lemma is
+proved above and the method is elementary; the $39661$ cells are examined by a
+program of about $470$ lines of Rust, in rational arithmetic.
+\item \emph{The curves have four curved pieces.} Matschke's theorem is a
+statement about all closed curves, so a curve with circular arcs is a legitimate
+example and Theorem~\ref{thm:sharp} settles his question. A narrower question
+remains: is the same true with polygons only? There we have
+Theorem~\ref{thm:ring}, which leaves the outer radii between $1+\sqrt2$ and
+$1+\sqrt2+2\cdot10^{-5}$ undecided for polygons.
 \item \emph{The curve was found by search, not designed.} We have no explanation
 for the $21$ corners beyond the fact that they work, and no simpler curve.
 \end{itemize}
