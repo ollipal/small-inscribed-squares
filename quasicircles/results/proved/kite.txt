@@ -1,0 +1,14 @@
+vertices 4  simple true  area 1.252500
+inradius rho in [0.518609156, 0.518661017]   (witness and covering, eps = 1/10000)
+splits 0   saddle chords proved not to split 0   undecided 0   chords that are not saddles 0
+inscribed squares 1   edge quadruples leaving a family of squares 0   largest side 0.774797401
+  side 0.774797401  edges [0, 1, 2, 3]  corners (0.387669,0.408221) (-0.385452,0.357274) (-0.334505,-0.415846) (0.438615,-0.364900)
+bounded turning K >= 1.153095  (witness pair (-0.03750,0.53125), (0.51340,-0.31629); lower bound only)   diameter 2.000625
+S K / diameter >= 0.446568   S / diameter = 0.38727770
+S K / rho >= 1.722541   (PROVED lower bound: S exact, K from the witness pair, rho from its upper bound)
+bounded turning K in [1.160444, 1.161604]   (PROVED: witness and covering, eps = 1/1000)
+S K / rho in [1.733519, 1.735426]   (S exact, K and rho enclosed)
+r* (trapped ball)        in [0.518609156, 0.518661017]  (no such split: the inradius)   S / Y in [1.493842, 1.493991]
+Y_A(theta = 1/50)        in [0.518609156, 0.518661017]  (no such split: the inradius)   S / Y in [1.493842, 1.493991]
+Y_A(theta = 3/25)        in [0.518609156, 0.518661017]  (no such split: the inradius)   S / Y in [1.493842, 1.493991]
+Y_A(theta = 1/5)         in [0.518609156, 0.518661017]  (no such split: the inradius)   S / Y in [1.493842, 1.493991]

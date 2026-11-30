@@ -1,7 +1,7 @@
 # The size of inscribed squares in quasicircles
 
 A conjecture, the evidence for it, and the program that checks the evidence.
-The note is [paper/quasicircles.pdf](paper/quasicircles.pdf).
+The paper is [../paper/conjecture.pdf](../paper/conjecture.pdf), which states this conjecture together with the trapped-ball one.
 
 > **Conjecture.** For every quasicircle, the largest inscribed square has side at least
 > √2 · ρ / T, where ρ is the inradius and T the three-point (bounded-turning) constant
@@ -18,9 +18,8 @@ smallest value reached by any search for a counterexample is 1.4172.
 
 ## How it relates to the trapped-ball conjecture
 
-This repository already contains one conjecture about the size of inscribed squares, the
-trapped ball ([../paper/conjecture.pdf](../paper/conjecture.pdf)). The two are different
-statements, and neither implies the other.
+The same paper states a first conjecture about the size of inscribed squares, the
+trapped ball. The two are different statements, and neither implies the other.
 
 | | Trapped ball | This one |
 |---|---|---|
@@ -61,11 +60,10 @@ problem is open are exactly those where both yardsticks give nothing.
 
 | Path | Contents |
 |---|---|
-| `paper/` | The note: source, figures and PDF |
 | `src/exact.rs`, `src/bin/exact.rs` | The exact checker (Rust) |
 | `src/bin/fractal.rs` | Generator of the Koch-type polygons |
-| `data/polygons.txt`, `data/fractal.txt` | Every polygon used in the note, one per line |
-| `results/proved/`, `results/fractal/` | One report per polygon; every interval in the note is copied from these. The three `*.doorways.txt` files give r* for the comparison table above |
+| `data/polygons.txt`, `data/fractal.txt` | Every polygon used in the paper, one per line |
+| `results/proved/`, `results/fractal/` | One report per polygon; every interval in the paper is copied from these. The three `*.doorways.txt` files give r* for the comparison table above |
 | `proved.sh`, `fractal.sh` | Regenerate the reports |
 
 ## Run it
@@ -106,4 +104,4 @@ floating-point comparison decides anything.
 ## Not here
 
 The search programs that proposed the polygons. They are floating point, exploratory, and
-not needed to check any number in the note.
+not needed to check any number in the paper.

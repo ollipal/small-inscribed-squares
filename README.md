@@ -19,8 +19,8 @@ square does depend on.
 > nowhere, so that others need not spend time or compute rediscovering that. If
 > you find an error, please open an issue.
 
-The paper with the two results is [paper/paper.pdf](paper/paper.pdf). The
-conjecture has a short paper of its own,
+The paper with the two results is [paper/paper.pdf](paper/paper.pdf). Two
+conjectures about what does control the size have a paper of their own,
 [paper/conjecture.pdf](paper/conjecture.pdf). What follows is the same story in
 plain words.
 
@@ -107,8 +107,9 @@ his number is exactly right. We have not proved that.
 
 ## A conjecture: what does control the size
 
-This part is a guess, not a result. It has its own short paper,
-[paper/conjecture.pdf](paper/conjecture.pdf).
+This part is a guess, not a result. It is the first of two guesses in a second
+paper, [paper/conjecture.pdf](paper/conjecture.pdf): "The size of inscribed squares
+in polygons and quasicircles: two conjectures".
 
 Result 1 says the biggest ball inside a shape tells you nothing about its
 squares. So what does? Roll a ball around inside the shape. A small ball can go
@@ -147,9 +148,9 @@ to half a percent in five rows. The numbers the conjecture depends on did not ch
 
 ## A second conjecture: curves that are rough at every scale
 
-Also a guess, not a result. It has its own paper,
-[quasicircles/paper/quasicircles.pdf](quasicircles/paper/quasicircles.pdf), and its own
-directory, [quasicircles/](quasicircles/), with a separate program.
+Also a guess, not a result. It is in the same paper,
+[paper/conjecture.pdf](paper/conjecture.pdf). The program that checks both guesses
+exactly is in its own directory, [quasicircles/](quasicircles/).
 
 The trapped ball measures the narrowest doorway as a length. A shape with ever smaller
 doorways, like a snowflake curve with ever smaller bumps, has no narrowest one: r* is
@@ -185,7 +186,7 @@ cannot go below √2 = 1.4142. It is not proved, and as far as we know it is new
 ```sh
 cd quasicircles && cargo build --release      # needs Rust
 target/release/exact --selftest
-./proved.sh                                   # the tables in that paper, a few minutes
+./proved.sh                                   # the main table of the paper, a few minutes
 ```
 
 ## How the squares are found
@@ -237,9 +238,9 @@ answer too (`--slow`, ~10 min). Only the all-`m` calculation rests on the progra
 | `make_figures.py` | draws the figures from the exact data |
 | `data/` | the polygons |
 | `paper/paper.pdf` | the paper |
-| `paper/conjecture.pdf` | the conjecture, what was tried, and where it is weak |
+| `paper/conjecture.pdf` | the two conjectures, how they compare, what was tried, and where they are weak |
 | `paper/src/` | its LaTeX source and figures; `build.sh` renders it |
-| `quasicircles/` | the second conjecture: its paper, an exact checker in Rust, the polygons and one proved report per polygon |
+| `quasicircles/` | the exact checker in Rust behind the tables of `conjecture.pdf`, the polygons and one proved report per polygon |
 
 ## How this came about
 
@@ -301,12 +302,12 @@ The two results:
 }
 ```
 
-The conjecture:
+The two conjectures:
 
 ```bibtex
-@misc{paloviita2026trapped,
+@misc{paloviita2026conjectures,
   author = {Olli Paloviita},
-  title  = {The trapped ball: a conjecture on the size of inscribed squares},
+  title  = {The size of inscribed squares in polygons and quasicircles: two conjectures},
   year   = {2026},
   url    = {https://github.com/ollipal/small-inscribed-squares/blob/main/paper/conjecture.pdf}
 }
