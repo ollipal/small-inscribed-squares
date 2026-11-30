@@ -13,6 +13,50 @@ square ([arXiv:2412.21057](https://arxiv.org/abs/2412.21057),
 must be. Like everything in this repository it was produced by guiding coding agents and has
 not been read by a mathematician.
 
+In terms of one number: the product S · T / ρ should never be below √2 = 1.4142. The
+smallest value reached by any search for a counterexample is 1.4172.
+
+## How it relates to the trapped-ball conjecture
+
+This repository already contains one conjecture about the size of inscribed squares, the
+trapped ball ([../paper/conjecture.pdf](../paper/conjecture.pdf)). The two are different
+statements, and neither implies the other.
+
+| | Trapped ball | This one |
+|---|---|---|
+| Statement | S ≥ √2 · r* | S ≥ √2 · ρ / T |
+| Yardstick | r*, the radius of the largest ball that can still roll everywhere: an absolute length, set by the narrowest doorway | ρ / T: the inradius divided by a ratio that measures the worst narrow place relative to what lies behind it |
+| Sees | doorways of the inside | doorways, thin walls and sharp corners alike |
+| Applies to | every simple polygon | every quasicircle (which includes every simple polygon) |
+| Strong where | the shape has one scale of doorway | the shape has detail at many scales |
+| Says nothing when | there are doorways at every scale, because then r* = 0 | the ratio T is infinite (cusps, slow spirals) |
+| Numbers behind it | squares exact; r* and the inradius in floating point | every number proved: exact, or enclosed in an interval |
+
+**Which bound is larger depends on the shape.**
+
+- On the 38 polygons collected here, which have one or two scales of detail, the
+  trapped-ball bound is the larger of the two in 36 cases. On a shape with no doorway at all
+  it is √2 · ρ, and the bound here can only be smaller because T ≥ 1.
+- On polygons approximating a fractal it is the other way round, and the gap widens with
+  every level. For the first Koch-type family:
+
+  | Level | Sides | Largest square | Trapped-ball bound √2 · r* | Bound here √2 · ρ / T |
+  |---:|---:|---:|---:|---:|
+  | 1 | 12 | 5.886 | 4.433 | 3.288 |
+  | 2 | 48 | 6.924 | 1.434 | 3.135 |
+  | 3 | 192 | 7.073 | 0.402 | 3.077 |
+
+  The neck of the smallest bump counts as a doorway, so r* shrinks by about 3.5 at each
+  level while ρ / T stays put. For the limit curve the trapped-ball bound is zero.
+
+That is why there are two. The trapped ball is the sharper statement for ordinary polygons.
+This one is weaker there, but it is the one that still says something about a curve that is
+rough at every scale.
+
+**What neither does.** Neither bears on the inscribed square problem itself. For quasicircles
+the existence of a square is already known (Asano and Ike), and the curves for which the
+problem is open are exactly those where both yardsticks give nothing.
+
 ## What is here
 
 | Path | Contents |
@@ -21,7 +65,7 @@ not been read by a mathematician.
 | `src/exact.rs`, `src/bin/exact.rs` | The exact checker (Rust) |
 | `src/bin/fractal.rs` | Generator of the Koch-type polygons |
 | `data/polygons.txt`, `data/fractal.txt` | Every polygon used in the note, one per line |
-| `results/proved/`, `results/fractal/` | One report per polygon; every interval in the note is copied from these |
+| `results/proved/`, `results/fractal/` | One report per polygon; every interval in the note is copied from these. The three `*.doorways.txt` files give r* for the comparison table above |
 | `proved.sh`, `fractal.sh` | Regenerate the reports |
 
 ## Run it

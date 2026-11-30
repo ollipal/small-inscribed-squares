@@ -1,0 +1,18 @@
+vertices 192  simple true  area 64.969368
+inradius rho in [3.145456587, 3.148602043]   (witness and covering, eps = 1/1000)
+splits 10   saddle chords proved not to split 2221   undecided 0   chords that are not saddles 1486
+  split level 0.284379627  share 0.004113  both sides at least 1.015 x deeper  from (1.58252,5.95385) to (1.02018,5.86860)   r^2 = 40435886257/500000000000
+  split level 0.288414425  share 0.003510  both sides at least 1.000 x deeper  from (3.36626,7.46916) to (3.08817,6.96379)   r^2 = 166365760669/2000000000000
+  split level 0.332108517  share 0.004907  both sides at least 1.006 x deeper  from (8.04504,-0.04616) to (8.70926,-0.04637)   r^2 = 44118426761/400000000000
+  split level 0.351048753  share 0.005309  both sides at least 1.000 x deeper  from (9.50350,1.58018) to (9.10502,2.15824)   r^2 = 49294090877/400000000000
+  split level 0.368656701  share 0.006052  both sides at least 1.001 x deeper  from (9.21363,0.27641) to (9.53319,0.94087)   r^2 = 543631051589/4000000000000
+  split level 0.385959833  share 0.006497  both sides at least 1.001 x deeper  from (8.23154,6.25865) to (7.47078,6.12787)   r^2 = 595859970689/4000000000000
+  split level 0.394374469  share 0.006615  both sides at least 1.000 x deeper  from (6.07001,-1.86649) to (6.40150,-1.15078)   r^2 = 19441402729/125000000000
+  split level 1.014129743  share 0.050931  both sides at least 1.000 x deeper  from (7.88698,0.23661) to (8.68930,2.09943)   r^2 = 822767307921/800000000000
+  split level 1.060630373  share 0.055924  both sides at least 1.000 x deeper  from (8.47743,3.99865) to (7.34444,5.79200)   r^2 = 562468393989/500000000000
+  split level 3.134905493  share 0.476361  both sides at least 1.000 x deeper  from (3.15811,0.09474) to (6.12711,5.61702)   r^2 = 39310529797549/4000000000000
+bounded turning K >= 1.431382  (witness pair (1.62982,5.88284), (1.02018,5.86860); lower bound only)   diameter 11.430149
+r* (trapped ball)        in [0.284379627, 0.284379627]  (a split level)
+Y_A(theta = 1/50)        in [1.014129743, 1.014129743]  (a split level)
+Y_A(theta = 3/25)        in [3.134905493, 3.134905493]  (a split level)
+Y_A(theta = 1/5)         in [3.134905493, 3.134905493]  (a split level)

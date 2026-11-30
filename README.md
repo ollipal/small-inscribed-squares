@@ -141,6 +141,49 @@ know the statement is new.
 python3 trapped_ball.py      # the table in that paper, ~15 s
 ```
 
+## A second conjecture: curves that are rough at every scale
+
+Also a guess, not a result. It has its own paper,
+[quasicircles/paper/quasicircles.pdf](quasicircles/paper/quasicircles.pdf), and its own
+directory, [quasicircles/](quasicircles/), with a separate program.
+
+The trapped ball measures the narrowest doorway as a length. A shape with ever smaller
+doorways, like a snowflake curve with ever smaller bumps, has no narrowest one: r* is
+zero and the conjecture above says nothing. What such a shape can still have is
+*proportion*: a gap of width w only ever has a piece of size at most T · w behind it,
+at every scale. Curves with a finite T are called quasicircles. A circle has T = 1, and
+every polygon has some finite T.
+
+```
+Conjecture. Every quasicircle has an inscribed square
+            of side at least √2 · ρ / T,
+            where ρ is the radius of the biggest ball that fits inside.
+```
+
+How the two guesses compare:
+
+- **They are different statements and neither implies the other.**
+- **For ordinary polygons the trapped ball is the stronger one.** On the 38 polygons
+  collected here it gives the larger bound in 36 cases.
+- **For fractal-like polygons the new one is the stronger one**, and the trapped ball
+  fades out. On a snowflake-type polygon with 192 sides the largest square has side
+  7.07; the trapped ball guarantees only 0.40, the new guess 3.08.
+- **That a square exists at all on a quasicircle is not ours.** It was proved in 2024–2026
+  by T. Asano and Y. Ike (preprints). The guess is only about how large it is.
+- **Neither guess touches the original problem.** The curves for which that is still open
+  are the ones where both yardsticks give nothing.
+
+It holds for every polygon we tried, and here every number is proved: the squares are
+exact, and ρ and T are enclosed in intervals by exact arithmetic. Searches for a
+counterexample pushed the product (square × T ÷ ρ) down to 1.4172; the guess says it
+cannot go below √2 = 1.4142. It is not proved, and as far as we know it is new.
+
+```sh
+cd quasicircles && cargo build --release      # needs Rust
+target/release/exact --selftest
+./proved.sh                                   # the tables in that paper, a few minutes
+```
+
 ## How the squares are found
 
 A square is fixed by one corner `p` and one side `v`: four numbers. Pick four
@@ -192,6 +235,7 @@ answer too (`--slow`, ~10 min). Only the all-`m` calculation rests on the progra
 | `paper/paper.pdf` | the paper |
 | `paper/conjecture.pdf` | the conjecture, what was tried, and where it is weak |
 | `paper/src/` | its LaTeX source and figures; `build.sh` renders it |
+| `quasicircles/` | the second conjecture: its paper, an exact checker in Rust, the polygons and one proved report per polygon |
 
 ## How this came about
 

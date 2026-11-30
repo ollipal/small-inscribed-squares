@@ -1,0 +1,11 @@
+vertices 48  simple true  area 62.198335
+inradius rho in [3.145195568, 3.148340764]   (witness and covering, eps = 1/1000)
+splits 3   saddle chords proved not to split 187   undecided 0   chords that are not saddles 182
+  split level 1.014129743  share 0.047473  both sides at least 1.000 x deeper  from (7.88698,0.23661) to (8.68930,2.09943)   r^2 = 822767307921/800000000000
+  split level 1.060630373  share 0.052078  both sides at least 1.000 x deeper  from (8.47743,3.99865) to (7.34444,5.79200)   r^2 = 562468393989/500000000000
+  split level 3.134905493  share 0.478309  both sides at least 1.000 x deeper  from (3.15811,0.09474) to (6.12711,5.61702)   r^2 = 39310529797549/4000000000000
+bounded turning K >= 1.404589  (witness pair (8.41863,3.87832), (7.34444,5.79200); lower bound only)   diameter 11.430149
+r* (trapped ball)        in [1.014129743, 1.014129743]  (a split level)
+Y_A(theta = 1/50)        in [1.014129743, 1.014129743]  (a split level)
+Y_A(theta = 3/25)        in [3.134905493, 3.134905493]  (a split level)
+Y_A(theta = 1/5)         in [3.134905493, 3.134905493]  (a split level)

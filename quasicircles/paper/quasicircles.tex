@@ -25,11 +25,12 @@ an inscribed square \cite{ai24,ai26}. We ask how large it must be. Let $T$ be
 the best constant in Ahlfors' three-point (bounded-turning) condition, the
 standard condition that characterises quasicircles, normalised so that a circle
 has $T=1$, and let $\rho$ be the inradius. We conjecture that the largest
-inscribed square has side at least $\sqrt2\,\rho/T$, with equality for the
+inscribed square has side $S$ at least $\sqrt2\,\rho/T$, with equality for the
 circle. This is not proved. It holds, with proved bounds, for every polygon we
 examined, including families whose inscribed squares are arbitrarily small
-compared with the inradius and polygons approximating Koch-type fractal curves;
-computer searches for a counterexample ended just above $\sqrt2$.
+compared with the inradius and polygons approximating Koch-type fractal curves.
+Equivalently $ST/\rho\ge\sqrt2=1.4142\ldots$; the smallest value reached by
+computer searches for a counterexample is $1.4172$.
 \end{abstract}
 
 \noindent\textbf{Status.} This note states a guess and the numerical evidence
@@ -230,6 +231,9 @@ only for bi-Lipschitz images of the circle.
 
 \subsection*{Known polygons}
 
+The sharp conjecture says that the product $ST/\rho$ is at least
+$\sqrt2=1.41421\ldots$ That is the number to compare the tables below with.
+
 Table~\ref{tab} lists $S$, $\rho$ and $T$ for twelve polygons. Nothing in it is
 estimated (with one reservation, marked $^{\dagger}$). $S$ is exact: every inscribed square is found by solving, in integer
 arithmetic, the linear system belonging to each choice of four edges, and $S^2$
@@ -261,7 +265,8 @@ the hub of Figure~\ref{fig:hub} & 30 & 12.826 & 148.87 & $[26.531,\,26.558]$ & $
 \bottomrule
 \end{tabular}
 \caption{The old measure $S/\rho$ and the scale-free product $ST/\rho$, with
-proved bounds. Along the two families that refute the big peg conjecture the
+proved bounds. The conjecture requires $ST/\rho\ge\sqrt2=1.4142\ldots$ Along
+the two families that refute the big peg conjecture the
 first tends to $0$ and the second stays within a fixed interval. $^{\dagger}$These
 two polygons have parallel edges and the enumeration reports edge quadruples
 that carry a sliding family of squares ($54$ and $1$ of them); for them the list
@@ -333,7 +338,8 @@ quadrilateral & in, $0.06$ $^{*}$ & 256 & $\ge31$ & $[1.754,\,1.772]$ & 2.296 & 
 triangle & out, $0.3$ & 12 & 3 & $[1.563,\,1.579]$ & 1.952 & 2.951 & & \\
 \bottomrule
 \end{tabular}
-\caption{Koch-type families. ``Jitter'' is the relative amount by which the
+\caption{Koch-type families. The conjecture requires $ST/\rho\ge1.4142\ldots$
+``Jitter'' is the relative amount by which the
 position and height of each bump are perturbed. In the rows marked $^{*}$ some edges are exactly
 parallel (in the first marked row from level~$1$ on, in the second only at
 level~$3$) and the enumeration reports edge quadruples that carry a sliding
@@ -379,6 +385,39 @@ edge, giving three $120$-gons. Their largest squares have sides $232$ to $339$,
 against $12.83$ before, and $ST/\rho$ is enclosed in $[65.3,\,66.1]$,
 $[60.2,\,61.0]$ and $[60.6,\,61.3]$. The roughness did not produce small squares;
 it destroyed the tuning that had kept the large ones out.
+
+\subsection*{Comparison with the trapped-ball conjecture}
+
+The trapped-ball conjecture \cite{trapped} asks for a square of side
+$\sqrt2\,r^*$, the present one for a square of side $\sqrt2\,\rho/T$. Neither
+implies the other. On a polygon with no doorway $r^*=\rho$, so the trapped-ball
+bound is $\sqrt2\,\rho$ and the present one, with $T\ge1$, is weaker. On the $38$
+collected polygons, which have one or two scales of detail, the trapped-ball
+bound is the larger of the two in $36$ cases; in the other two a large room has
+small rooms attached through proportionate doorways.
+
+On polygons with detail at many scales it is the other way round. For the first
+Koch-type family the neck of the smallest bump is a doorway, so $r^*$ shrinks
+with every level while $\rho/T$ does not:
+
+\begin{table}[H]\centering\small
+\begin{tabular}{rrrrr}
+\toprule
+level & sides & $S$ & $\sqrt2\,r^*$ & $\sqrt2\,\rho/T\ge$\\
+\midrule
+1 & 12 & 5.886 & 4.433 & 3.288\\
+2 & 48 & 6.924 & 1.434 & 3.135\\
+3 & 192 & 7.073 & 0.402 & 3.077\\
+\bottomrule
+\end{tabular}
+\caption{The two conjectured lower bounds for $S$ on the first family of
+Table~\ref{tab:koch}. $r^*$ is exact ($r^*=3.1349$, $1.0141$, $0.2843$).}\label{tab:cmp}
+\end{table}
+
+For the limit curve the trapped-ball bound is zero and the present bound is
+about $3.08$, against squares of side about $7$. That is the reason for a second
+conjecture: the first is the stronger statement for shapes with one scale of
+doorway, and says nothing for a curve that is rough at every scale.
 
 \subsection*{Searches}
 
