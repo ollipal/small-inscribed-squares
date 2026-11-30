@@ -112,14 +112,16 @@ chose. The grey dashed circle is Matschke's limit, 1 + √2.
 > two corners are at most 1 + √2 from its centre.
 
 The violet dashed square is the extreme case: two corners on the blue arcs, the
-other two exactly at 1 + √2. In Matschke's ring that square is available, and his
-theorem lives off squares like it. Move the red arcs out by any amount, and no
-square that sits on the blue arcs can reach them any more.
+other two exactly at 1 + √2. In Matschke's ring such a square can be inscribed,
+and his proof uses squares of this kind. Once the red arcs are moved out, by any
+amount, a square with two neighbouring corners on the blue arcs can no longer
+reach them.
 
-That takes care of the dangerous squares. For all the others, a program covers
-every possible pair of neighbouring corners by about 40,000 small cells and shows,
-in exact fractions, that none of them belongs to a square of side √2 or more. One
-run settles every ring width between 1 + √2 and 2.4142136 at once; the loop for
+That rules out the squares with two neighbouring corners on the blue arcs and
+another on a red arc. For all other squares, a program covers every possible pair
+of neighbouring corners by about 40,000 small cells and shows, in exact
+fractions, that none of them belongs to a square of side √2 or more. One run
+settles every ring width between 1 + √2 and 2.4142136 at once; the loop for
 2.4142136 fits in every wider ring too.
 
 **For polygons** we have slightly less. These loops with straight sides only
