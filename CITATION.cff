@@ -1,12 +1,12 @@
-cff-version: 1.2.0
+cff-version: 2.0.0
 message: "If you use this work, please cite it as below."
 title: "Inscribed squares: how large must they be?"
 type: software
 authors:
   - family-names: Paloviita
     given-names: Olli
-version: 1.2.0
-date-released: 2026-11-26
+version: 2.0.0
+date-released: 2026-11-30
 url: "https://github.com/ollipal/small-inscribed-squares"
 repository-code: "https://github.com/ollipal/small-inscribed-squares"
 license: MIT

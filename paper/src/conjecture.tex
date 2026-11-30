@@ -100,7 +100,7 @@ Remark~\ref{rem:ai}).
 
 \paragraph{Related work.} We did not find the quantity $r^*$, or a bound on the
 size of an inscribed square in terms of a quasicircle constant, in the
-literature; the size statements we found all use the inradius. Schulz~\cite{schulz} shows that
+literature; the earlier size statements we found all use the inradius. Schulz~\cite{schulz} shows that
 an inscribed square of side less than $\sqrt2\,\rho$ must have a corner hidden
 behind the convex hull of the disc and the other three corners, in a pocket of
 the curve; this constrains each small square but does not bound the largest.
@@ -113,6 +113,22 @@ be increased \cite{annulus}), for convex curves (see
 Section~\ref{sec:weak}), for pairs of Lipschitz graphs (Rifford~\cite{rifford}),
 for curves close to a $C^2$ curve (Chambers~\cite{chambers}), and in the form of
 the no-shrinkout lemma of \cite{gl}.
+
+\paragraph{A later, related conjecture.} After the first version of this note
+and of \cite{small} had been made public, F.~Devigili~\cite{devigili} proposed a
+conjecture in the same spirit, prompted by the three-room polygons of
+\cite{small}. Call two points $x\ne y$ of a Jordan curve a \emph{neck pair} if
+each of the two arcs between them contains a point at distance at least a
+quarter of the diameter of the curve from $x$, and let $\nu$ be the smallest
+distance of a neck pair. His \emph{bottleneck conjecture} says that every Jordan
+curve has an inscribed square of side at least $c\,\nu$ for some constant $c>0$,
+possibly $c=1$. He shows that $\nu$ and $r^*$ are not comparable: a square with
+a thin slit has small $\nu$ and large $r^*$, and a square with a small pocket
+has small $r^*$ and large $\nu$. He also reports a proof, checked in Lean, that
+his conjecture for smooth curves would imply the inscribed square conjecture for
+all Jordan curves; Conjecture~\ref{conj} below has no such consequence. We have
+not examined his proofs, and have not compared $\nu$ with the three-point
+constant of Section~\ref{sec:three}.
 
 \section{The trapped ball}\label{sec:ball}
 
@@ -778,6 +794,8 @@ optimal} (2026), in the repository~\cite{small}.
 inscribed in embedded space curves, \href{https://arxiv.org/abs/2103.13848}{arXiv:2103.13848}.
 \bibitem{chambers} G.~R.~Chambers, On the square peg problem,
 \href{https://arxiv.org/abs/2203.02613}{arXiv:2203.02613}.
+\bibitem{devigili} F.~Devigili, \emph{The bottleneck conjecture for inscribed
+squares} (2026), \url{https://github.com/fededevi/bottleneck-square-peg}.
 \bibitem{gl} J.~E.~Greene and A.~Lobb, Floer homology and square pegs,
 \href{https://arxiv.org/abs/2404.05179}{arXiv:2404.05179}.
 \bibitem{matschke} B.~Matschke, On the square peg problem and its relatives,
