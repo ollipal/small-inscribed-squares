@@ -345,9 +345,10 @@ check is here.
   remaining question. Result 1 answers it: there is none.
 - For convex curves the √2 bound does hold (C. Boilley, 2026).
 - [F. Devigili](https://github.com/fededevi/grid-square-peg-counterexample) (2026) noticed that the
-  three-room polygons also refute a lattice version of the big peg conjecture, Conjecture C
-  of Pettersson, Tverberg and Östergård (2014), and gave an explicit grid curve. He has also
-  proposed a size conjecture of his own, the
+  three-room polygons introduced in this repository also refute a lattice version of the big
+  peg conjecture, Conjecture C of Pettersson, Tverberg and Östergård (2014), and gave an
+  explicit grid curve built from them. Prompted by the same polygons, he has also proposed a
+  size conjecture of his own, the
   [bottleneck conjecture](https://github.com/fededevi/bottleneck-square-peg).
 
 We know of no earlier counterexample to the conjecture as stated, nor an answer
