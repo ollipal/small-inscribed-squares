@@ -24,7 +24,7 @@ trapped ball. The two are different statements, and neither implies the other.
 | | Trapped ball | This one |
 |---|---|---|
 | Statement | S ≥ √2 · r* | S ≥ √2 · ρ / T |
-| Yardstick | r*, the radius of the largest ball that can still roll everywhere: an absolute length, set by the narrowest doorway | ρ / T: the inradius divided by a ratio that measures the worst narrow place relative to what lies behind it |
+| Yardstick | r*, the radius of the largest disc that can still be moved between any two places where it fits: an absolute length, set by the narrowest doorway | ρ / T: the inradius divided by a ratio that measures the worst narrow place relative to what lies behind it |
 | Sees | doorways of the inside | doorways, thin walls and sharp corners alike |
 | Applies to | every simple polygon | every quasicircle (which includes every simple polygon) |
 | Strong where | the shape has one scale of doorway | the shape has detail at many scales |
@@ -46,7 +46,7 @@ trapped ball. The two are different statements, and neither implies the other.
   | 3 | 192 | 7.073 | 0.402 | 3.077 |
 
   The neck of the smallest bump counts as a doorway, so r* shrinks by about 3.5 at each
-  level while ρ / T stays put. For the limit curve the trapped-ball bound is zero.
+  level while ρ / T hardly changes. For the limit curve the trapped-ball bound is zero.
 
 That is why there are two. The trapped ball is the sharper statement for ordinary polygons.
 This one is weaker there, but it is the one that still says something about a curve that is
