@@ -1,0 +1,23 @@
+The curve J_R: 29 pieces (25 segments, 2 inner arcs, 2 outer arcs)
+R1 = 2.4142136, DELTA = 0.00000004
+  ok    1 + sqrt2 lies strictly between R1 - DELTA and R1
+  ok    consecutive pieces share an endpoint
+  ok    each arc runs counterclockwise through less than a quarter turn
+  ok    every segment stays at distance >= 1 from the origin
+  ok    the four segments that depend on R stay at distance > 1 + DELTA from the origin
+  ok    every corner that is not the end of an outer arc is at distance < 1 + sqrt2 from the origin
+  ok    neighbouring pieces meet only in their common endpoint (for every R)
+  ok    pieces that are not neighbours are disjoint (for every R)
+  ok    the ray from the origin along (0, 1) crosses the curve exactly once, in a piece that does not depend on R
+Covering of J x J by cells (P0 in the first factor, P1 in the second):
+  cells examined 39661
+  closed by SIDE 537, by DISTANCE 19269, by the LEMMA 445
+  deepest subdivision 22, smallest sub-piece radius about 4.11e-4
+  ok    cells left open: 0
+
+PROVED: for every R with 1 + sqrt2 < R <= 2.4142136, the curve J_R lies in the annulus 1 <= |x| <= R,
+winds once around the origin, and has no inscribed square of side >= sqrt2.
+
+real	1m43.364s
+user	1m43.356s
+sys	0m0.002s

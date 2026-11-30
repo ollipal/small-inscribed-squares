@@ -26,13 +26,8 @@ We give a family of $16$-gons $H(m)$ that contain a disc of radius $2m$ while
 their largest inscribed square is one and the same square for every $m$, of side
 $40.7165\ldots$ This disproves the big peg conjecture, a folklore conjecture recorded by
 Schwartz, which asked for an inscribed square of size
-bounded below in terms of the inradius. Matschke's annulus theorem says that a
-closed curve winding once around an annulus of inner radius $1$ and outer radius
-$1+\sqrt2$ has an inscribed square of side at least $\sqrt2$; we show that the
-outer radius cannot be increased by more than $2\cdot10^{-5}$, that is, beyond
-$1+\sqrt2+2\cdot10^{-5}$.
-Both results are finite computations in exact rational arithmetic, and the
-programs are short and public.
+bounded below in terms of the inradius. The proof is a finite computation in exact rational arithmetic, and the programs
+are short and public.
 \end{abstract}
 
 \noindent\textbf{Status.} The author is a software developer, not a mathematician.
@@ -40,8 +35,8 @@ The constructions, the computations and this text were produced by guiding codin
 agents. The results were checked by programs written for the purpose and,
 independently, by the exact programs of B.~J.~Schulz~\cite{schulz}, which agree
 on every polygon tested (Section~5). No mathematician has reviewed them, and they
-may contain mistakes. They are made public because they appear to close two
-directions that cannot succeed. Every claim can be re-run from
+may contain mistakes. They are made public because they appear to close a
+direction that cannot succeed. Every claim can be re-run from
 \url{https://github.com/ollipal/small-inscribed-squares}; corrections are welcome there.
 
 \section{Introduction}
@@ -64,8 +59,7 @@ inscribed square of sidelength at least~$\varepsilon_0$.
 
 \begin{theorem}\label{thm:hub}
 Let $H(m)$ be the $16$-gon whose corners, each depending on $m$, are given in
-Table~\ref{tab:hub}. For every real $m\ge 12711$, and also for every integer $m$
-with $135\le m\le 12711$:
+Table~\ref{tab:hub}. For every integer $m\ge135$:
 \begin{enumerate}
 \item $H(m)$ is a simple polygon;
 \item $H(m)$ contains the disc of radius $2m$ centred at $(3m,-4m)$;
@@ -75,7 +69,8 @@ side is exactly $\sqrt{3988088116}/1551=40.7165\ldots$
 \end{enumerate}
 \end{theorem}
 
-So the disc grows without bound and the largest square does not change at all.
+The same holds for every real $m\ge12711$. So the disc grows without bound and
+the largest square does not change at all.
 
 \begin{corollary}
 The big peg conjecture is false: for every integer $m\ge135$, the polygon $H(m)$
@@ -87,22 +82,9 @@ The inscribed square problem itself is untouched, since every one of these
 polygons has a square.
 What fails is the hope of proving it by a size bound in terms of the inradius alone.
 
-The second result concerns a setting where a size bound does hold. For $\rho>1$
-let $A_\rho=\{x\in\mathbb R^2: 1\le\|x\|\le\rho\}$.
-Matschke~\cite[Theorem~1.3]{matschke} proved that every closed curve in
-$A_{1+\sqrt2}$ representing a generator of $\pi_1$ inscribes a square of side at
-least $\sqrt2$, and remarked~\cite[Remark~2.6]{matschke} that for any
-$\rho>1+\sqrt2$ it is open whether this holds for $A_\rho$.
-
-\begin{theorem}\label{thm:ring}
-For every $\rho\ge 1+\sqrt2+2\cdot10^{-5}$ there is a simple polygon in $A_\rho$, winding once
-around the origin, all of whose inscribed squares have side less than $\sqrt2$.
-\end{theorem}
-
-In decimals, $1+\sqrt2=2.414213\ldots$ and the polygon we use has ratio below
-$2.41423$, which is less than $1+\sqrt2+2\cdot10^{-5}=2.414233\ldots$ So the
-constant in Matschke's theorem is optimal to within $2\cdot10^{-5}$, and the examples suggest that it is exactly optimal
-(Section~4).
+A setting in which a size bound does hold is Matschke's annulus theorem
+\cite[Theorem~1.3]{matschke}; a companion paper~\cite{annulus} shows that its
+constant cannot be improved.
 
 \paragraph{Earlier work.} The stronger guess that the bound is $\sqrt2$ times
 the inradius, as for a circle, was first refuted by Z.~Szab\'o and
@@ -117,7 +99,7 @@ $1.4104$, verified by exhaustive enumeration; see Appendix~A and also~\cite{schu
 Schulz's research log~\cite{schulz} improves that ratio to $1.4084$, proves a
 bound of this kind for several families of polygons, and names the existence of
 some universal positive constant as the remaining question; Theorem~\ref{thm:hub}
-answers it in the negative. We are not aware of an earlier counterexample to the conjecture as stated above, nor of an answer to Matschke's remark, but this
+answers it in the negative. We are not aware of an earlier counterexample to the conjecture as stated above, but this
 is an active area and we may have missed one.
 
 \section{Method}
@@ -140,11 +122,14 @@ complete and certain.
 For a family of polygons whose corners are of the form $(mx+dx,\;my+dy)$ the same computation is done with $m$ as
 a symbol. Every decision becomes the sign of a polynomial in $m$, which is
 constant beyond its largest real root. Sturm sequences locate that root for each
-of the $172048$ polynomials involved; the largest is below $12711$. The threshold is
-a sufficient one: it lies beyond every root of every polynomial, including those
-of tests whose outcome does not affect the list of squares. For $H(m)$ the list
-is in fact the same from $m=135$ on, which we checked for each integer $m$ from
-$135$ to $12711$ separately. A disc centred at $c$ lies inside a
+of the $172048$ polynomials involved; the largest is below $12711$. So for every real $m\ge12711$ the list of inscribed squares is given by the same
+choices of sides. This threshold is far from the truth: it lies beyond every
+root of every polynomial, including those of the many tests whose outcome does
+not affect the list. Below it the symbolic computation says nothing, so there
+the integers were treated one at a time: for each integer $m$ from $135$ to
+$12711$ the polygon $H(m)$ was enumerated on its own, and each has the same
+seven squares. For real $m$ between $135$ and $12711$ that are not integers we
+have no proof; we expect the statement to hold there too. A disc centred at $c$ lies inside a
 polygon if $c$ is inside and the exact distance from $c$ to every side is at
 least the radius.
 
@@ -195,7 +180,8 @@ The other six squares are smaller for every $m$ covered by the theorem. As
 $m\to\infty$ their sides tend to $39.08$, $39.03$, $36$, $29$, $17$ and $14$.
 
 \begin{proof}[Proof of Theorem~\ref{thm:hub}]
-By the computation of Section~2. For all real $m\ge 12711$ with $m$ symbolic
+By the computation of Section~2. For all real $m\ge 12711$, hence for all
+integers from $12711$ on, with $m$ symbolic
 (\texttt{verify\_all\_m.py} with the option \texttt{--constant}, which also proves
 that the square above has a side independent of $m$ and that each of the other
 six is strictly smaller). For each integer $m$ from $135$ to $12711$ with rational
@@ -224,83 +210,19 @@ square is its corner that rests on the closing wall; with the wall absent that
 corner is in the open doorway and has nothing to rest on.}\label{fig:doorways}
 \end{figure}
 
-\section{The annulus theorem is nearly sharp}
-
-A simple polygon $Q$ with a point $c$ in its interior lies in the annulus about
-$c$ with inner radius $r$, the distance from $c$ to $Q$, and outer radius $R$, the
-largest distance from $c$ to a corner; it winds once around~$c$. If every
-inscribed square of $Q$ has side less than $\sqrt2\,r$, then $Q$ scaled by $1/r$
-shows that the conclusion of Matschke's theorem fails in $A_\rho$ for every
-$\rho\ge R/r$.
-
-\begin{table}[H]\centering\small
-\begin{tabular}{rlrrrr}\toprule
-corners&centre $c$&$r$&largest side&$\sqrt2\,r$&$R/r$\\\midrule
-5&$(16/3,\,16/3)$&$1.8856$&$2.5686$&$2.6667$&$3.1623$\\
-8&$(49/5,\,129/10)$&$5.1800$&$7.2801$&$7.3256$&$2.6062$\\
-12&$(641/10,\,3059/50)$&$21.9883$&$31.0644$&$31.0961$&$2.4340$\\
-16&$(-18/5,\,-4/5)$&$29998.5$&$42150.0$&$42424.3$&$2.41439$\\
-20&$(2/5,\,1/5)$&$100000.1$&$141070.8$&$141421.4$&$2.41427$\\
-26&$(1/10,\,1/10)$&$299999.8$&$422040.0$&$424263.8$&$2.414235$\\
-31&$(-2553443.3,\,8917955)$&$20271425.1$&$28371009.1$&$28668124.3$&$2.4142253$\\\bottomrule
-\end{tabular}
-\caption{Polygons violating the conclusion of Matschke's theorem in wider annuli.
-The pentagon is that of Appendix~A; the others are listed in
-the repository. All comparisons are exact; decimals are rounded.}\label{tab:ring}
-\end{table}
-
-\begin{figure}[H]\centering\input{fig_ring12}
-\caption{The $12$-gon of Table~\ref{tab:ring}:
-$(43,47)$, $(82,28)$, $(100,52)$, $(87,71)$, $(76,81)$, $(63,84)$, $(42,77)$,
-$(20,91)$, $(14,80)$, $(12,49)$, $(16,38)$, $(35,25)$. Its only inscribed square
-has side $\sqrt{965}$.}
-\end{figure}
-
-\begin{proof}[Proof of Theorem~\ref{thm:ring}]
-The last row of Table~\ref{tab:ring}, verified by \texttt{verify.py --slow}:
-the $31$-gon has three inscribed squares, the largest of side
-$1.39956\,r<\sqrt2\,r$, and $R/r<2.41423$.
-\end{proof}
-
-The ratio falls quickly as corners are added (Table~\ref{tab:ring}). An earlier
-version of this paper used a $62$-gon of ratio $2.41440$; a search with finer
-steps found that $16$ corners already do better. The extremal polygons have a
-common shape. Matschke's proof uses the squares with two neighbouring corners on
-the inner circle and the other two as far out as possible, at distance
-$1+\sqrt2$; the polygons touch the inner circle near the first pair of corners
-and the outer circle near the second, and stay clear of both elsewhere.
-
-Replacing each of the four contact regions by $m$ short edges following a circle
-about the centre gives polygons with $25+4m$ sides and ratio $1+\sqrt2+\varepsilon$.
-Numerically the smallest admissible $\varepsilon$ is about $0.012/m^2$ for $m$ up
-to $96$; the members with $57$, $73$ and $89$ sides were confirmed exactly, with
-ratios $2.41432$, $2.41428$ and $2.41427$. These are not in the repository. We
-therefore expect that polygons come arbitrarily close to $1+\sqrt2$, which
-would make Matschke's constant exactly optimal, but we have not proved this.
-Simple examples already exist a little further out: the $8$-gon
-$(-2,7)$, $(4,12)$, $(13,0)$, $(16,17)$, $(6,19)$, $(7,26)$, $(-1,21)$, $(-3,14)$
-has a single inscribed square, with corners at four of its own corners and side
-$\sqrt{53}$, in an annulus of ratio exactly $13.5/5.18$. The range
-$1+\sqrt2<\rho<2.41423$ remains open. We stopped the search at $31$ corners;
-the pattern above suggests that polygons with more corners would narrow the
-range further, and we have not tried. No finite number of examples can close it,
-since each polygon only excludes the values of $\rho$ from its own ratio
-upwards: that needs a family with ratios tending to $1+\sqrt2$ together with a
-proof, valid for the whole family, that its squares stay below $\sqrt2$.
-
 \section{Reproducing the results}
 
 Everything needs only Python~3, except \texttt{check\_range.py}, which also needs Rust.
 {\small
 \begin{verbatim}
-python3 verify.py            # all claims except those below (half a minute)
-python3 verify.py --slow     # also the 26- and 31-gons (two minutes)
+python3 verify.py            # H(m) for m = 135, 200, 1000 (half a minute)
 python3 verify_all_m.py data/hub16.txt --centre 3,-4,0,0 --radius 2 \
         --side 41 --constant # Theorem 1 for all m >= 12711 (15 min)
 python3 check_range.py       # Theorem 1 for 135 <= m <= 12711 (about an hour)
 \end{verbatim}}
 \texttt{verify.py} is about two hundred lines and is meant to be read. It checks
-$H(m)$ for $m\in\{135,200,1000\}$.
+$H(m)$ for $m\in\{135,200,1000\}$, the pentagon of the appendix, and the polygons of
+the companion paper~\cite{annulus}.
 \texttt{check\_range.py} uses a second program for the squares, written in Rust
 (\texttt{quasicircles/}, built with \texttt{cargo build --release}), because the
 range is long; the two programs implement the same method and agree wherever
@@ -310,12 +232,10 @@ both were run.
 programs written independently of ours: one finds the largest inscribed square of
 a rational polygon by a different method (maximising over a two-parameter
 polytope for each choice of sides), the other lists every inscribed square. We
-ran both, at commit \texttt{a529b5e}, on the pentagon, on $H(m)$ for
-$m\in\{135,200,1000\}$ and on the $8$-, $12$-, $16$- and $20$-gons of
-Table~\ref{tab:ring}. In every case the number of squares and the exact largest
+ran both, at commit \texttt{a529b5e}, on the pentagon and on $H(m)$ for
+$m\in\{135,200,1000\}$. In every case the number of squares and the exact largest
 side agree with ours, and the inscribed disc is confirmed.
-For the $26$- and $31$-gons the first of the two programs was run and gives the
-same largest side. \texttt{crosscheck.py} repeats all of this. Only the symbolic
+\texttt{crosscheck.py} repeats this. Only the symbolic
 computation for all $m\ge12711$ and the check of the remaining integers rest on
 our own programs alone.
 
@@ -327,8 +247,7 @@ might guess that $\sqrt2$ times the inradius is always attained. It is not. The 
 pentagons reach a ratio near $1.138$; Pochuev~\cite{pochuev} independently gave a
 $10$-gon of ratio $1.4104$, with every inscribed
 square listed by exhaustive enumeration. The pentagon below is a weaker
-instance of the same fact, with integer corners. We include it because it can be checked by hand and
-because it is the first row of Table~\ref{tab:ring}.
+instance of the same fact, with integer corners. We include it because it can be checked by hand.
 
 \begin{proposition}[after Szab\'o--Schwartz and Pochuev]\label{prop:pentagon}
 The pentagon $(1,2),(3,5),(8,0),(7,7),(0,8)$ contains the disc of radius
@@ -347,6 +266,8 @@ $\sqrt2$, in line with the $\sqrt2$ bound for convex curves (C.~Boilley, 2026; s
 \cite[v255]{schulz}).
 
 \begin{thebibliography}{9}\small
+\bibitem{annulus} O.~Paloviita, \emph{The constant in Matschke's annulus theorem is
+optimal} (2026), \url{https://github.com/ollipal/small-inscribed-squares}.
 \bibitem{matschke-survey} B.~Matschke, A survey on the square peg problem,
 \emph{Notices Amer.\ Math.\ Soc.} \textbf{61} (2014), 346--352.
 \bibitem{matschke} B.~Matschke, On the square peg problem and its relatives,

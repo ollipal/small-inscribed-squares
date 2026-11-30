@@ -4,25 +4,36 @@ Draw any closed loop that does not cross itself. Can you always find four points
 on it that form a square? Nobody knows. The question was asked in 1911 and is
 settled for smooth loops and for polygons, but not for arbitrary ones.
 
-This repository contains two small results about how *large* such a square has
-to be, each proved by a short exact computation that you can run yourself. It
-also contains one conjecture that grew out of them, about what the size of the
-square does depend on.
+This repository contains two results about how *large* such a square has to be,
+each proved by an exact computation that you can run yourself:
+
+1. **A big circle inside does not force a big square.** A polygon can hold a
+   circle as large as you like while its largest inscribed square stays exactly
+   the same, about 40.7 across. This disproves an old folklore conjecture, the
+   *big peg conjecture*. → [paper/paper.pdf](paper/paper.pdf)
+2. **Matschke's ring theorem cannot be widened at all.** His theorem guarantees a
+   square of a definite size for loops in a ring whose outer circle is at most
+   1 + √2 times the inner one, and he left open what happens in wider rings. The
+   guarantee fails for *every* wider ring, however slightly wider.
+   → [paper/annulus.pdf](paper/annulus.pdf)
+
+It also contains two conjectures that grew out of them, about what the size of
+the square does depend on. → [paper/conjecture.pdf](paper/conjecture.pdf)
 
 > **A note on where this comes from.** I am a software developer with an
 > interest in mathematics, not a mathematician. These results were obtained by
-> guiding coding agents, and I have verified them as far as I am able: with the
-> programs in this repository, and with independent programs by B. J. Schulz
-> that agree on every polygon tested. They may still contain mistakes.
+> guiding coding agents, and I have verified them as far as I am able with the
+> programs in this repository. The polygons were also checked with independent
+> programs by B. J. Schulz, which agree on every one tested. The proof of the
+> second result for *every* wider ring is new and rests on one program of mine
+> that nobody else has checked yet. No mathematician has reviewed any of this,
+> and it may contain mistakes.
 >
-> I am making them public because they appear to close two directions that lead
+> I am making it public because it appears to close two directions that lead
 > nowhere, so that others need not spend time or compute rediscovering that. If
 > you find an error, please open an issue.
 
-The paper with the two results is [paper/paper.pdf](paper/paper.pdf). Two
-conjectures about what does control the size have a paper of their own,
-[paper/conjecture.pdf](paper/conjecture.pdf). What follows is the same story in
-plain words.
+What follows is the same story in plain words.
 
 ## Why the size of the square matters
 
@@ -73,21 +84,45 @@ inside. Three rooms round one hub make that possible for every room at once.
 This does not settle the original problem. Every one of these polygons has a
 square. It closes one proposed road to a proof.
 
-## Result 2: Matschke's ring theorem cannot be widened
+## Result 2: Matschke's ring theorem cannot be widened at all
 
 Benjamin Matschke proved a case where a big square *is* guaranteed. Take a ring
 between two circles, the outer one at most 1 + √2 ≈ 2.414 times the inner. Every
 loop that stays in the ring and goes once round the hole has an inscribed square
-of side at least √2 times the inner radius. He asked whether a wider ring would
-do.
+of side at least √2 times the inner radius. He remarked that for any wider ring
+the question is open.
 
-It would not. This 12-cornered loop lives in a ring of ratio 2.434, and its only
-inscribed square is slightly too small: side √965 ≈ 31.064 against a promised
-31.096.
+It fails for every wider ring. Whatever outer radius you choose above 1 + √2,
+even by a billionth, there is a loop in that ring, going once round the hole,
+whose inscribed squares are all smaller than √2. So 1 + √2 is not just the number
+his proof happens to reach; it is the exact boundary.
+
+![The loop: 25 straight sides and four circular arcs](figures/arcs.svg)
+
+**The loop.** 25 straight sides and four circular arcs. The two blue arcs lie on
+the inner circle. The two red arcs lie on the outer circle of whatever ring you
+chose. The grey dashed circle is Matschke's limit, 1 + √2.
+
+**Why it works.** There is a short fact behind the number 1 + √2:
+
+> If two neighbouring corners of a square lie on a circle of radius 1, the other
+> two corners are at most 1 + √2 from its centre.
+
+The violet dashed square is the extreme case: two corners on the blue arcs, the
+other two exactly at 1 + √2. In Matschke's ring that square is available, and his
+theorem lives off squares like it. Move the red arcs out by any amount, and no
+square that sits on the blue arcs can reach them any more.
+
+That takes care of the dangerous squares. For all the others, a program covers
+every possible pair of neighbouring corners by about 40,000 small cells and shows,
+in exact fractions, that none of them belongs to a square of side √2 or more. One
+run settles every ring width between 1 + √2 and 2.4142136 at once; the loop for
+2.4142136 fits in every wider ring too.
+
+**For polygons** we have slightly less. These loops with straight sides only
+come close to the limit, and more corners get closer:
 
 ![A 12-cornered loop in a ring of ratio 2.434](figures/ring12.svg)
-
-More corners get closer to his limit:
 
 | Corners | Ring ratio | Inscribed squares |
 |---:|---:|---:|
@@ -100,16 +135,10 @@ More corners get closer to his limit:
 | 31 | 2.4142253 | 3 |
 | Matschke's theorem | holds up to 2.4142136 | |
 
-So his constant is the true limit to within 0.00002. An earlier version of this
-page needed a 62-cornered loop to reach 2.4144; a finer search showed that 16
-corners already do better.
-
-The best loops all work the same way. They touch the inner circle in two places
-and the outer circle in two places, exactly where the critical square in
-Matschke's own proof has its corners, and keep clear of both circles everywhere
-else. Following that pattern with more and more short edges gives loops whose
-ratio gets closer and closer to his limit in our calculations. It looks as if
-his number is exactly right. We have not proved that.
+The 12-cornered one above lives in a ring of ratio 2.434, and its only inscribed
+square is slightly too small: side √965 ≈ 31.064 against a promised 31.096. We
+expect polygons to come arbitrarily close as well, by replacing the arcs with
+many short edges, but that is not proved.
 
 ## A conjecture: what does control the size
 
@@ -217,8 +246,9 @@ whole numbers from 135 up to that threshold are then checked one polygon at a ti
 
 ## Check it yourself
 
-Python 3, nothing to install. Only `check_range.py` needs more: it uses the Rust
-program in `quasicircles/` (`cd quasicircles && cargo build --release`).
+Python 3, nothing to install, for everything about polygons. Two things need
+Rust: the proof of result 2 for every ring (`ringarc/`), and `check_range.py`,
+which uses the program in `quasicircles/`.
 
 ```sh
 python3 verify.py            # every claim above except those below, ~30 s
@@ -227,6 +257,10 @@ python3 verify_all_m.py data/hub16.txt --centre 3,-4,0,0 --radius 2 --side 41 --
                              # result 1 for every m from 12711 up, ~15 min
 python3 check_range.py       # the same for every whole m from 135 to 12711, about an hour (needs Rust)
 python3 verify.py "0,0;7,0;3,5"      # the squares of your own polygon
+
+cd ringarc && cargo build --release
+target/release/ringarc              # result 2 for every wider ring, ~2 min
+target/release/ringarc --selftest   # shows the search is not vacuous, ~10 min
 ```
 
 [verify.py](verify.py) is about 200 lines and written to be read.
@@ -242,7 +276,8 @@ python3 crosscheck.py Toeplitz.-Round-peg/code      # ~6 min
 ```
 
 For the 26- and 31-cornered loops his largest-square program gives the same
-answer too (`--slow`, ~10 min). Only the all-`m` calculation rests on the program here alone.
+answer too (`--slow`, ~10 min). Two things rest on the programs here alone: the
+all-`m` calculation for result 1, and the proof of result 2 for every ring.
 
 | File | |
 |---|---|
@@ -253,9 +288,11 @@ answer too (`--slow`, ~10 min). Only the all-`m` calculation rests on the progra
 | `trapped_ball.py` | the numbers behind the conjecture |
 | `make_figures.py` | draws the figures from the exact data |
 | `data/` | the polygons |
-| `paper/paper.pdf` | the paper |
+| `ringarc/` | result 2 for every wider ring: the exact covering proof, in Rust, and its output |
+| `paper/paper.pdf` | result 1 |
+| `paper/annulus.pdf` | result 2 |
 | `paper/conjecture.pdf` | the two conjectures, how they compare, what was tried, and where they are weak |
-| `paper/src/` | its LaTeX source and figures; `build.sh` renders it |
+| `paper/src/` | LaTeX sources and figures; `build.sh` renders them |
 | `quasicircles/` | the exact checker in Rust behind the tables of `conjecture.pdf`, the polygons and one proved report per polygon |
 
 ## How this came about
@@ -307,7 +344,7 @@ also the first row of the table above.
 
 ## Citing
 
-The two results:
+Result 1:
 
 ```bibtex
 @misc{paloviita2026squares,
@@ -315,6 +352,17 @@ The two results:
   title  = {Inscribed squares can be small: a counterexample to the big peg conjecture},
   year   = {2026},
   url    = {https://github.com/ollipal/small-inscribed-squares}
+}
+```
+
+Result 2:
+
+```bibtex
+@misc{paloviita2026annulus,
+  author = {Olli Paloviita},
+  title  = {The constant in Matschke's annulus theorem is optimal},
+  year   = {2026},
+  url    = {https://github.com/ollipal/small-inscribed-squares/blob/main/paper/annulus.pdf}
 }
 ```
 
