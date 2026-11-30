@@ -312,10 +312,10 @@ for the $21$ corners beyond the fact that they work, and no simpler curve.
 \section{Reproducing the results}
 
 \begin{verbatim}
-cd ringarc && cargo build --release      # needs Rust
-target/release/ringarc                   # Theorem 1, two minutes
-target/release/ringarc --selftest        # the non-vacuity check, ten minutes
-python3 verify.py --slow                 # the polygons of Section 5, two minutes
+cd ringarc && cargo build --release   # needs Rust
+target/release/ringarc                # Theorem 1, two minutes
+target/release/ringarc --selftest     # the non-vacuity check, ten minutes
+python3 verify.py --slow              # the polygons of Section 5, two minutes
 \end{verbatim}
 The output of the first command is in \texttt{ringarc/results/proof.txt}.
 \texttt{crosscheck.py} runs the two exact programs of~\cite{schulz}, written
