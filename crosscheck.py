@@ -26,6 +26,8 @@ from big_peg_exact_v243 import maximum_square, contained_disk  # noqa: E402
 cases = [("pentagon", verify.polygon(verify.PENTAGON), (F(16, 3), F(16, 3)), F(32, 9))]
 for m in (135, 200, 1000):
     cases.append((f"hub family, m = {m}", verify.family(m), (F(3 * m), F(-4 * m)), F(4 * m * m)))
+for m in (20, 40, 80, 100, 171, 1000):
+    cases.append((f"three rooms P(m), m = {m}", verify.family(m, os.path.join(verify.HERE, "data", "rooms13.txt")), (F(3 * m), F(-4 * m)), F(4 * m * m)))
 for name, corners, centre in verify.RING_LOOPS[1:] + (verify.RING_SLOW if "--slow" in sys.argv else []):
     V, c = verify.polygon(corners), verify.polygon(centre)[0]
     cases.append((f"ring loop, {name}", V, c, verify.inner_radius_squared(V, c)))

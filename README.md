@@ -72,6 +72,13 @@ from 135 up:
 So the circle can be as large as you like while the largest square does not
 change by a hair. No ε₀ works.
 
+**The first example, with a single square.** A 13-sided relative, `P(m)`
+([data/rooms13.txt](data/rooms13.txt)), has **exactly one** inscribed square for
+every `m` from 171 up. Its side is not constant: it drifts slowly towards 30.48
+as `m` grows.
+
+![The 13-sided polygon at three sizes](figures/rooms.svg)
+
 **Why it works.** Wall up the doorway of any one room and that room has only
 room-sized squares, each with a corner on the new wall (dashed, left). Remove
 the wall and that corner has nothing to rest on (right: each dot is the corner of a dashed
@@ -267,6 +274,8 @@ python3 verify.py --slow     # also the 26- and 31-cornered loops, ~2 min
 python3 verify_all_m.py data/hub16.txt --centre 3,-4,0,0 --radius 2 --side 41 --constant
                              # result 1 for every m from 12711 up, ~15 min
 python3 check_range.py       # the same for every whole m from 135 to 12711, about an hour (needs Rust)
+python3 verify_all_m.py data/rooms13.txt --centre 3,-4,0,0 --radius 2 --side 37
+                             # the 13-sided family P(m) for every m from 171 up, ~3 min
 python3 verify.py "0,0;7,0;3,5"      # the squares of your own polygon
 
 cd ringarc && cargo build --release

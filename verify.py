@@ -176,6 +176,19 @@ def check(ok, text):
         failures.append(text)
 
 
+def check_rooms(m):
+    V = family(m, os.path.join(HERE, "data", "rooms13.txt"))
+    squares, undecided = inscribed_squares(V)
+    centre = (F(3 * m), F(-4 * m))
+    r2 = inner_radius_squared(V, centre)
+    side2 = squares[0][0]
+    print(f"three rooms P(m), m = {m}")
+    check(is_simple(V), "the outline does not cross itself")
+    check(not undecided and len(squares) == 1, f"exactly {len(squares)} inscribed square, side {float(side2) ** 0.5:.3f}")
+    check(is_inside(V, centre) and r2 >= (2 * m) ** 2, f"contains a circle of radius {2 * m}")
+    print(f"        largest square / that circle's radius <= {float(side2) ** 0.5 / (2 * m):.4f}")
+
+
 HUB_SIDE2 = F(3988088116, 2405601)        # = (40.7165...)^2, the same for every m
 HUB_SQUARE = [(F(19576, 1551), F(15)), (F(61822, 1551), F(-23675, 1551)),      # its corners,
               (F(108762, 1551), F(18571, 1551)), (F(66516, 1551), F(65511, 1551))]  # the same for every m
@@ -228,6 +241,8 @@ def main(args):
                                   f"(circle radius {float(r2) ** 0.5:.4f}; ratio {float(squares[0][0] / r2) ** 0.5:.4f})")
     for m in (135, 200, 1000):
         check_hub(m)
+    for m in (20, 40, 80, 100, 1000):
+        check_rooms(m)
     for loop in RING_LOOPS + (RING_SLOW if "--slow" in args else []):
         check_ring(*loop)
     print("\nALL CHECKS PASSED" if not failures else f"\n{len(failures)} CHECK(S) FAILED")

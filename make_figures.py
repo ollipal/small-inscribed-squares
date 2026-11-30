@@ -156,6 +156,20 @@ def largest_circle_near(V, start):
     return c
 
 
+def rooms():
+    """The 13-gon family P(m) at three sizes, drawn at equal width."""
+    fig = Figure(390)
+    for k, m in enumerate((20, 40, 80)):
+        V = verify.family(m, os.path.join(HERE, "data", "rooms13.txt"))
+        p = fig.panel((15 + 330 * k, 10, 310), bounds(V))
+        c = largest_circle_near(V, (F(3 * m), F(-4 * m)))      # stays in the lower-right room
+        p.circle(c, root(verify.inner_radius_squared(V, c)), "disc")
+        p.polygon(verify.inscribed_squares(V)[0][0][1], "square")
+        p.polygon(V, "curve")
+        fig.text(170 + 330 * k, 365, f"m = {m}")
+    fig.save("rooms")
+
+
 def hub():
     """The hub family at three sizes, all at ONE scale, and a close-up of the hub under each."""
     fig = Figure(785)
@@ -229,5 +243,5 @@ def ring(index, name):
 
 
 if __name__ == "__main__":
-    pentagon(); hub(); doorways(); ring(2, "ring12")
+    pentagon(); hub(); rooms(); doorways(); ring(2, "ring12")
     print("figures written")
