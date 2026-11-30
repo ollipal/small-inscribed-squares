@@ -128,11 +128,13 @@ long sides (Figure~\ref{fig:k}).
 \begin{figure}[H]\centering
 \input{fig_k.tex}
 \caption{A $10\times1$ rectangle, and the pair $a$, $b$ at which the ratio in
-the definition is largest. Here $|a-b|=1$, and each of the two arcs from $a$ to
-$b$ reaches a far corner at distance $\sqrt{26}$ from $a$, so the ratio is
-$\sqrt{26}$. For a pair facing each other at distance $x$ from the left end the
-two arcs reach $\sqrt{x^2+1}$ and $\sqrt{(10-x)^2+1}$, and the smaller of these
-is largest at $x=5$; a pair not facing each other has a larger gap.}\label{fig:k}
+the definition is largest. The gap is $|a-b|=1$. One of the two ways round from
+$a$ to $b$ is drawn thick; the farthest it gets from $a$ is the corner $x$, at
+distance $\sqrt{26}$ (dashed), and the other way round reaches equally far, so
+the ratio is $\sqrt{26}$. For a pair facing each other at distance $t$ from the
+left end the two ways round reach $\sqrt{t^2+1}$ and $\sqrt{(10-t)^2+1}$, and
+the smaller of these is largest at $t=5$; a pair not facing each other has a
+larger gap.}\label{fig:k}
 \end{figure}
 
 The next lemma relates $T$ to the doorways of \cite{trapped}. Let $D$ be the
@@ -294,9 +296,13 @@ shows enlarged. (b) The three doorways between the rooms are drawn as dashed
 blue segments, with their widths. The largest inscribed square, of side $12.83$,
 is red: two of its corners are at the ends of thin walls and two lie on the
 straight outer wall. Three of its four sides run along the three doorways; the
-fourth runs along the outer wall. The pair of points found to give
-$T\approx26.5$ lies within $0.3$ of the ends of the widest doorway. Narrowing
-the doorways to shrink the square raises $T$.}\label{fig:hub}
+fourth runs along the outer wall. The pair $a$, $b$ found to give
+$T\approx26.5$ is marked in ochre in (b); it lies within $0.3$ of the ends of the
+widest doorway, so the gap is $12.83$. In (a) the nearer way round from $a$ to
+$b$ is drawn thick in ochre: it runs round two of the rooms, and the farthest it
+gets from $a$ is the corner $x$, at distance $340.3$ (dashed). The other way
+round reaches $474.8$. Hence $T\approx340.3/12.83$. Narrowing the doorways to
+shrink the square raises $T$.}\label{fig:hub}
 \end{figure}
 
 \subsection*{Polygons approximating fractal curves}
@@ -339,10 +345,15 @@ its level~$2$ crosses itself.}\label{tab:koch}
 \begin{figure}[H]\centering
 \input{fig_koch.tex}
 \caption{Level~$3$ of the first family of Table~\ref{tab:koch}: a polygon with
-$192$ sides approximating a Koch-type curve. It has $75$ inscribed squares; the
-largest (red) has side $S=7.0738$. The largest disc (green) has radius
-$\rho\in[3.145,\,3.149]$, and $T\in[1.431,\,1.446]$, so
-$ST/\rho\in[3.215,\,3.252]$.}\label{fig:koch}
+$192$ sides approximating a Koch-type curve. Left: it has $75$ inscribed
+squares; the largest (red) has side $S=7.0738$, and the largest disc (green)
+has radius $\rho\in[3.145,\,3.149]$. The base triangle is not regular and the
+bumps are slightly irregular, so neither the disc nor the square sits at the
+centre of the picture. Right: the pair $a$, $b$ found to give
+$T$, enlarged. They are the two ends of the neck of a small bump, with gap
+$0.610$; the nearer way round (thick) goes round that bump and gets as far as
+$x$, at distance $0.873$ from $a$, so $T\approx0.873/0.610=1.431$, and the proved enclosure is
+$T\in[1.431,\,1.446]$. Hence $ST/\rho\in[3.215,\,3.252]$.}\label{fig:koch}
 \end{figure}
 
 In every family $ST/\rho$ rises from its value on the base polygon. In five of

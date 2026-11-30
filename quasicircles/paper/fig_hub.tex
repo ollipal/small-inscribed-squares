@@ -5,9 +5,13 @@
 \draw[hubC, line width=1.0pt] (-24,-24) rectangle (30,16);
 \node[hubC, font=\scriptsize, anchor=west] at (60,75) {hub, enlarged in (b)};
 \draw[hubC, line width=0.5pt] (58,70) -- (30,18);
-\node[font=\scriptsize] at (-150,-120) {room};
+\node[font=\scriptsize] at (-95,-185) {room};
 \node[font=\scriptsize] at (120,-140) {room};
 \node[font=\scriptsize] at (-330,215) {room};
+\draw[looseC, line width=2.2pt, opacity=0.55, line join=round] (3.598,5.555) -- (15.602,-5.413) -- (174.148,-33.396) -- (212.425,-22.382) -- (238.061,-2.255) -- (238.961,-234.515) -- (225.733,-247.766) -- (187.698,-263.929) -- (7.649,-293.239) -- (4.471,-12.181) -- (0.629,-15.815) -- (-1.893,-242.223) -- (-63.778,-232.374) -- (-235.571,-236.571) -- (-291.336,-136.867) -- (-316.736,-8.280) -- (-5.227,-3.755);
+\draw[looseC, dashed, line width=0.9pt] (3.598,5.555) -- (-235.571,-236.571);
+\fill[looseC] (-235.571,-236.571) circle (1.8pt) node[below left, font=\scriptsize, inner sep=1pt] {$x$};
+\node[looseC, font=\scriptsize, fill=black!5, inner sep=1pt] at (-150,-70) {reach $340.3$};
 \node[font=\footnotesize, anchor=south west] at (-415,325) {(a) the whole polygon};
 \end{tikzpicture}\hfill
 \begin{tikzpicture}[x=0.150cm,y=0.150cm,line join=round,baseline=(current bounding box.south)]
@@ -29,6 +33,8 @@
 \node[doorC, font=\footnotesize, fill=white, inner sep=1pt] at (13.088,-10.565) {12.50};
 \node[doorC, font=\footnotesize, fill=white, inner sep=1pt] at (-5.234,-11.400) {12.79};
 \node[doorC, font=\footnotesize, fill=white, inner sep=1pt] at (-5.301,3.979) {12.83};
+\fill[looseC] (3.598,5.555) circle (2.6pt) node[above right, font=\footnotesize, inner sep=2pt] {$a$};
+\fill[looseC] (-5.227,-3.755) circle (2.6pt) node[left, font=\footnotesize, inner sep=4pt] {$b$};
 \node[squareC, font=\footnotesize] at (3.8,-3.3) {12.83};
 \node[font=\scriptsize, text=black!60] at (24,2) {outside};
 % key
@@ -36,6 +42,8 @@
 \node[doorC, font=\scriptsize, anchor=west] at (9.6,13) {doorway, with width};
 \path[draw=squareC, line width=1.0pt, fill=squareC, fill opacity=0.13] (5.8,9.2) rectangle (8.2,11.0);
 \node[squareC, font=\scriptsize, anchor=west] at (9.6,10.1) {largest square};
+\fill[looseC] (7,7.2) circle (2.6pt);
+\node[looseC, font=\scriptsize, anchor=west] at (9.6,7.2) {pair $a,b$ giving $T$};
 \node[font=\scriptsize] at (-18,11.5) {room};
 \node[font=\scriptsize] at (-18,-20) {room};
 \node[font=\scriptsize] at (24,-20) {room};
