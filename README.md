@@ -219,6 +219,11 @@ smallest compared with how far the curve goes from the first of them on the way
 to the other. That ratio, reach ÷ gap, is T; here it is about 1.44, so the
 conjecture gives a square of side at least 3.07.
 
+**Why "quasicircle" and not "every curve".** Here there is no stronger version to
+pose. A closed curve has a finite T exactly when it is a quasicircle, and for every
+other curve the bound √2 · ρ / T is zero. So the statement already covers every curve
+for which it says anything.
+
 How the two conjectures compare:
 
 - **They are different statements and neither implies the other.**
