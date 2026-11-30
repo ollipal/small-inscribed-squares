@@ -127,8 +127,8 @@ Let $R>1+\sqrt2$. The curve $J_R$ (Figure~\ref{fig:arcs}) consists of
 \item $25$ straight segments joining them, through $21$ further corners.
 \end{itemize}
 The $21$ corners and the directions of the eight arc ends have rational
-coordinates and do not depend on $R$; they are listed in the program
-(\texttt{ringarc/src/main.rs}). Only the two outer arcs and the four segments
+coordinates and do not depend on $R$; they are listed in
+Appendix~\ref{app:data}. Only the two outer arcs and the four segments
 that end on them depend on $R$. The corners come from a $35$-gon found by
 computer search for Section~\ref{sec:polygons}; in it, four runs of corners that
 hugged the two circles have been replaced by the arcs.
@@ -158,9 +158,11 @@ $J_{R_1}$, which lies in $A_{R_1}\subset A_\rho$.
 All computations are in rational arithmetic and are carried out on $J_{R_1}$.
 For $R<R_1$ the curve $J_R$ differs from $J_{R_1}$ only in the six pieces that
 depend on $R$, and points of those pieces with the same parameter are less than
-$R_1-R<\delta$ apart. Whenever a statement below involves one of these six
-pieces, the program proves it with a margin of $\delta$, so that it holds for
-every $R$ in the range.
+$R_1-R<\delta$ apart. So every statement below is proved for all $R$ in the
+range at once, by two rules. A disc that is to contain a point of one of these
+six pieces is taken on $J_{R_1}$ and its radius is increased by $\delta$. And a
+disc of radius $r$ is declared disjoint from one of these six pieces only if it
+is at distance more than $r+\delta$ from that piece of $J_{R_1}$.
 
 \paragraph{The curve.} The program checks that consecutive pieces share an
 endpoint; that every segment is at distance at least $1$ from the origin, and
@@ -322,6 +324,48 @@ The output of the first command is in \texttt{ringarc/results/proof.txt}.
 independently of ours, on the polygons of Table~\ref{tab:ring}; they give the
 same number of squares and the same largest side (for the $26$- and $31$-gons
 only the largest side was compared).
+
+\appendix
+\section{The curve in numbers}\label{app:data}
+
+Put $c=(-93693.99766,\;137562.73891)$ and $u=233986.245687$. Going once round
+$J_R$ counterclockwise one meets, in this order, the following corners and
+arcs, consecutive items being joined by straight segments (and the last to the
+first):
+\begin{quote}\small\raggedright
+\emph{inner arc} from $k=145422859$ to $k=316182530$;
+$(91865,\,281570)$;
+$(75987,\,319866)$;
+$(-103980,\,400448)$;
+$(-180713,\,354766)$;
+$(-347189,\,303128)$;
+$(-450000,\,163075)$;
+$(-372733,\,63817)$;
+$(-216117,\,-65488)$;
+\emph{inner arc} from $k=-1585919146$ to $k=-1340000832$;
+$(-113728,\,-98810)$;
+$(-38642,\,-108089)$;
+$(-26049,\,-117989)$;
+$(-193004,\,-128991)$;
+$(-234050,\,-100235)$;
+$(-131696,\,-378906)$;
+$(100119,\,-361827)$;
+$(120775,\,-377249)$;
+\emph{outer arc} from $k=-640355271$ to $k=-589052050$;
+$(420405,\,-94725)$;
+\emph{outer arc} from $k=-167945170$ to $k=-148309687$;
+$(174001,\,96308)$;
+$(145992,\,65318)$;
+$(140833,\,104425)$;
+$(148882,\,138171)$.
+\end{quote}
+A pair $(x,y)$ stands for the corner $((x,y)-c)/u$. An arc ``from $k=a$ to
+$k=b$'' runs counterclockwise on the circle about the origin of radius $1$
+(inner) or $R$ (outer), from the point in the direction $d(a/2^{30})$ to the
+point in the direction $d(b/2^{30})$, where
+$d(t)=\bigl(1-t^2,\;2t\bigr)/(1+t^2)$. All of these numbers are rational, and
+for rational $R$ so is every corner of $J_R$. This makes $2$ inner arcs, $2$
+outer arcs and $21+4=25$ segments.
 
 \begin{thebibliography}{9}\small
 \bibitem{matschke} B.~Matschke, On the square peg problem and its relatives,
