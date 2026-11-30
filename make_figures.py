@@ -17,6 +17,7 @@ STYLE = {  # name: (stroke, fill, fill opacity, dash, line width)
     "lost": ("#b9770e", None, 0, (9, 6), 1.5),
     "dot": (None, "#111111", 1, None, 0),
     "loose": (None, "#b9770e", 1, None, 0),
+    "mark": ("#7a3db8", None, 0, None, 1.3),
 }
 
 
@@ -38,6 +39,12 @@ class Figure:
         self.svg.append(f'<text x="{x:.1f}" y="{y:.1f}" font-family="sans-serif" font-size="26" '
                         f'text-anchor="middle" fill="#333">{s}</text>')
         self.tikz.append(f"\\node[font=\\small] at ({x:.1f},{-y:.1f}) {{{s.replace('=', '$=$')}}};")
+
+    def line(self, a, b, colour="#7a3db8"):
+        """A thin dashed line between two points of the page."""
+        self.svg.append(f'<line x1="{a[0]:.1f}" y1="{a[1]:.1f}" x2="{b[0]:.1f}" y2="{b[1]:.1f}" stroke="{colour}" '
+                        f'stroke-width="1.2" stroke-dasharray="5 4"/>')
+        self.tikz.append(f"\\draw[markC, dashed, line width=@1.2@] ({a[0]:.1f},{-a[1]:.1f}) -- ({b[0]:.1f},{-b[1]:.1f});")
 
     def save(self, name, width_cm=12.5):
         svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 {self.height}" width="760">\n'
@@ -126,20 +133,28 @@ def largest_circle_near(V, start):
 
 def hub():
     """The hub family at three sizes, all at ONE scale, and a close-up of the hub under each."""
-    fig = Figure(760)
-    sizes, x = (120, 240, 480), 40
+    fig = Figure(800)
+    sizes, x = (120, 240, 480), 60
     for m, size in zip((200, 400, 800), sizes):
         V = verify.family(m)
-        p = fig.panel((x, 10 + sizes[-1] - size, size), bounds(V, 0.02))     # same scale: size doubles with m
+        p = fig.panel((x, 40 + sizes[-1] - size, size), bounds(V, 0.02))     # same scale: size doubles with m
         c = largest_circle_near(V, (F(3 * m), F(-4 * m)))                    # stays in the lower-right room
         p.circle(c, root(verify.inner_radius_squared(V, c)), "disc")
         p.polygon(V, "curve")
         p.polygon(verify.HUB_SQUARE, "square")                               # to scale: a speck
-        fig.text(x + size / 2, 520, f"m = {m}")
-        q = fig.panel((x + size / 2 - 95, 545, 190), (-205, -165, 115, 155)) # its hub: the same window every time
+        hx, hy = p.to_page((F(30), F(0)))
+        p.circle((F(30), F(0)), 9, "mark", on_page=True)                     # where the hub is
+        fig.line((hx, hy + 9), (hx, 585))
+        fig.text(x + size / 2, 28 + sizes[-1] - size, f"m = {m}")
+        q = fig.panel((hx - 95, 585, 190), (-205, -165, 115, 155))           # the hub: the same window every time
         q.polygon(verify.HUB_SQUARE, "square")
         q.polygon(V, "curve")
-        fig.text(x + size / 2, 755, "its hub")
+        fig.text(hx, 793, "its hub, enlarged")
+        if m == 800:
+            cx, cy = p.to_page(c)
+            fig.text(cx, cy + 8, "largest disc")
+            fig.text(hx + 200, 665, "largest inscribed")
+            fig.text(hx + 200, 693, "square, side 40.72")
         x += size + 50
     fig.save("hub16")
 
