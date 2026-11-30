@@ -111,7 +111,9 @@ of his proof; it is the exact boundary.
 ![The loop: 25 straight sides and four circular arcs](figures/arcs.svg)
 
 **The loop.** 25 straight sides and four circular arcs. The two blue arcs lie on
-the inner circle. The two red arcs lie on the outer circle of the chosen ring. The grey dashed circle is Matschke's limit, 1 + √2.
+the inner circle. The two red arcs lie on the outer circle of the chosen ring, as long as that ring is at most
+2.4142136 times as wide as its hole; for every wider ring the loop built for 2.4142136 is used
+unchanged, since it fits inside. The grey dashed circle is Matschke's limit, 1 + √2.
 
 **Why it works.** The number 1 + √2 comes from an elementary fact:
 
