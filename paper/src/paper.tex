@@ -29,7 +29,8 @@ Schwartz, which asked for an inscribed square of size
 bounded below in terms of the inradius. Matschke's annulus theorem says that a
 closed curve winding once around an annulus of inner radius $1$ and outer radius
 $1+\sqrt2$ has an inscribed square of side at least $\sqrt2$; we show that the
-outer radius cannot be increased beyond $2.41423$.
+outer radius cannot be increased by more than $2\cdot10^{-5}$, that is, beyond
+$1+\sqrt2+2\cdot10^{-5}$.
 Both results are finite computations in exact rational arithmetic, and the
 programs are short and public.
 \end{abstract}
@@ -94,12 +95,13 @@ least $\sqrt2$, and remarked~\cite[Remark~2.6]{matschke} that for any
 $\rho>1+\sqrt2$ it is open whether this holds for $A_\rho$.
 
 \begin{theorem}\label{thm:ring}
-For every $\rho\ge 2.41423$ there is a simple polygon in $A_\rho$, winding once
+For every $\rho\ge 1+\sqrt2+2\cdot10^{-5}$ there is a simple polygon in $A_\rho$, winding once
 around the origin, all of whose inscribed squares have side less than $\sqrt2$.
 \end{theorem}
 
-Since $1+\sqrt2=2.41421\ldots$, the constant in Matschke's theorem is optimal to
-within $2\cdot10^{-5}$, and the examples suggest that it is exactly optimal
+In decimals, $1+\sqrt2=2.414213\ldots$ and the polygon we use has ratio below
+$2.41423$, which is less than $1+\sqrt2+2\cdot10^{-5}=2.414233\ldots$ So the
+constant in Matschke's theorem is optimal to within $2\cdot10^{-5}$, and the examples suggest that it is exactly optimal
 (Section~4).
 
 \paragraph{Earlier work.} The stronger guess that the bound is $\sqrt2$ times
