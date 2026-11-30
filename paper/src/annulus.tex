@@ -30,8 +30,7 @@ closed curve in the annulus of radii $1$ and $\rho$, winding once around it, all
 of whose inscribed squares have side less than $\sqrt2$. The curves consist of
 $25$ straight segments and four circular arcs. The proof combines an elementary
 lemma on squares with two neighbouring corners on a circle with a finite
-computation in exact rational arithmetic. We also give polygons with the same
-property for every $\rho\ge1+\sqrt2+2\cdot10^{-5}$.
+computation in exact rational arithmetic.
 \end{abstract}
 
 \noindent\textbf{Status.} The author is a software developer, not a mathematician.
@@ -70,18 +69,14 @@ circular arcs centred at the origin.
 
 So the outer radius $1+\sqrt2$ in Matschke's theorem cannot be increased at all.
 The bound $\sqrt2$ on the side cannot be improved either, since a circle of
-radius $1$ lies in every $A_\rho$. For polygons we have a slightly weaker
-statement.
+radius $1$ lies in every $A_\rho$.
 
-\begin{theorem}\label{thm:ring}
-For every $\rho\ge 1+\sqrt2+2\cdot10^{-5}$ there is a simple polygon in $A_\rho$,
-winding once around the origin, all of whose inscribed squares have side less
-than $\sqrt2$.
-\end{theorem}
-
-We expect Theorem~\ref{thm:ring} to hold for every $\rho>1+\sqrt2$ as well, with
-polygons approximating the curves of Theorem~\ref{thm:sharp}; see
-Section~\ref{sec:polygons}.
+The curves were found by way of polygons. Section~\ref{sec:polygons} records
+those: polygons with the same property for every $\rho\ge1+\sqrt2+2\cdot10^{-5}$
+(Theorem~\ref{thm:ring}). They are not needed for Theorem~\ref{thm:sharp}, but
+they are a weaker statement on firmer ground: every inscribed square of a
+rational polygon can be listed by solving linear equations, and that list has
+been confirmed by programs written independently of ours.
 
 The inscribed square problem itself is untouched: all these curves have
 inscribed squares. A companion paper~\cite{small} shows that the inradius alone
@@ -234,7 +229,17 @@ $c$ with inner radius $r$, the distance from $c$ to $Q$, and outer radius $R$, t
 largest distance from $c$ to a corner; it winds once around~$c$. If every
 inscribed square of $Q$ has side less than $\sqrt2\,r$, then $Q$ scaled by $1/r$
 shows that the conclusion of Matschke's theorem fails in $A_\rho$ for every
-$\rho\ge R/r$. For a polygon with rational corners every inscribed square can be
+$\rho\ge R/r$.
+
+\begin{theorem}\label{thm:ring}
+For every $\rho\ge 1+\sqrt2+2\cdot10^{-5}$ there is a simple polygon in $A_\rho$,
+winding once around the origin, all of whose inscribed squares have side less
+than $\sqrt2$.
+\end{theorem}
+
+We expect this for every $\rho>1+\sqrt2$ as well, with polygons approximating
+the curves $J_R$; see the end of this section.
+ For a polygon with rational corners every inscribed square can be
 found exactly: for each choice of four sides, the condition that the corners of
 a square lie on the four lines is a system of four linear equations.
 
@@ -310,7 +315,7 @@ for the $21$ corners beyond the fact that they work, and no simpler curve.
 cd ringarc && cargo build --release      # needs Rust
 target/release/ringarc                   # Theorem 1, two minutes
 target/release/ringarc --selftest        # the non-vacuity check, ten minutes
-python3 verify.py --slow                 # Table 1 and Theorem 2, two minutes
+python3 verify.py --slow                 # the polygons of Section 5, two minutes
 \end{verbatim}
 The output of the first command is in \texttt{ringarc/results/proof.txt}.
 \texttt{crosscheck.py} runs the two exact programs of~\cite{schulz}, written
