@@ -1,14 +1,14 @@
 cff-version: 1.2.0
 message: "If you use this work, please cite it as below."
-title: "Inscribed squares can be small: a counterexample to the big peg conjecture"
+title: "Inscribed squares: how large must they be?"
 type: software
 authors:
   - family-names: Paloviita
     given-names: Olli
 version: 1.2.0
 date-released: 2026-11-26
-url: "https://github.com/ollipal/small-inscribed-squares"
-repository-code: "https://github.com/ollipal/small-inscribed-squares"
+url: "https://github.com/ollipal/inscribed-squares"
+repository-code: "https://github.com/ollipal/inscribed-squares"
 license: MIT
 abstract: >-
   A family of 16-gons containing a disc of radius 2m whose largest inscribed square is the
@@ -23,9 +23,23 @@ abstract: >-
 keywords: [inscribed square problem, square peg problem, Toeplitz conjecture, counterexample, computational geometry]
 references:
   - type: article
-    title: "The trapped ball: a conjecture on the size of inscribed squares"
+    title: "Inscribed squares can be small: a counterexample to the big peg conjecture"
     authors:
       - family-names: Paloviita
         given-names: Olli
     year: 2026
-    url: "https://github.com/ollipal/small-inscribed-squares/blob/main/paper/conjecture.pdf"
+    url: "https://github.com/ollipal/inscribed-squares/blob/main/paper/paper.pdf"
+  - type: article
+    title: "The constant in Matschke's annulus theorem is optimal"
+    authors:
+      - family-names: Paloviita
+        given-names: Olli
+    year: 2026
+    url: "https://github.com/ollipal/inscribed-squares/blob/main/paper/annulus.pdf"
+  - type: article
+    title: "The size of inscribed squares in polygons and quasicircles: two conjectures"
+    authors:
+      - family-names: Paloviita
+        given-names: Olli
+    year: 2026
+    url: "https://github.com/ollipal/inscribed-squares/blob/main/paper/conjecture.pdf"

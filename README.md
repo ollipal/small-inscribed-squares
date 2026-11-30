@@ -1,11 +1,12 @@
-# Inscribed squares can be small
+# Inscribed squares: how large must they be?
 
 Draw any closed loop that does not cross itself. Can you always find four points
 on it that form a square? Nobody knows. The question was asked in 1911 and is
 settled for smooth loops and for polygons, but not for arbitrary ones.
 
-This repository contains two results about how *large* such a square has to be,
-each proved by an exact computation that you can run yourself:
+This repository contains two results and two conjectures about how *large* such
+a square has to be. The results are proved by exact computations that you can
+run yourself:
 
 1. **A big circle inside does not force a big square.** A polygon can hold a
    circle as large as you like while its largest inscribed square stays exactly
@@ -16,9 +17,11 @@ each proved by an exact computation that you can run yourself:
    1 + √2 times the inner one, and he left open what happens in wider rings. The
    guarantee fails for *every* wider ring, however slightly wider.
    → [paper/annulus.pdf](paper/annulus.pdf)
-
-It also contains two conjectures that grew out of them, about what the size of
-the square does depend on. → [paper/conjecture.pdf](paper/conjecture.pdf)
+3. **Two conjectures: what the size of the square does depend on.** If not the
+   biggest circle inside, then what? Two guesses that survived every attempt to
+   break them: the narrowest doorway of the shape, and, for curves that are
+   rough at every scale, how far the curve is from a circle. Not proved.
+   → [paper/conjecture.pdf](paper/conjecture.pdf)
 
 > **A note on where this comes from.** I am a software developer with an
 > interest in mathematics, not a mathematician. These results were obtained by
@@ -352,7 +355,7 @@ Result 1:
   author = {Olli Paloviita},
   title  = {Inscribed squares can be small: a counterexample to the big peg conjecture},
   year   = {2026},
-  url    = {https://github.com/ollipal/small-inscribed-squares}
+  url    = {https://github.com/ollipal/inscribed-squares/blob/main/paper/paper.pdf}
 }
 ```
 
@@ -363,7 +366,7 @@ Result 2:
   author = {Olli Paloviita},
   title  = {The constant in Matschke's annulus theorem is optimal},
   year   = {2026},
-  url    = {https://github.com/ollipal/small-inscribed-squares/blob/main/paper/annulus.pdf}
+  url    = {https://github.com/ollipal/inscribed-squares/blob/main/paper/annulus.pdf}
 }
 ```
 
@@ -374,7 +377,7 @@ The two conjectures:
   author = {Olli Paloviita},
   title  = {The size of inscribed squares in polygons and quasicircles: two conjectures},
   year   = {2026},
-  url    = {https://github.com/ollipal/small-inscribed-squares/blob/main/paper/conjecture.pdf}
+  url    = {https://github.com/ollipal/inscribed-squares/blob/main/paper/conjecture.pdf}
 }
 ```
 
