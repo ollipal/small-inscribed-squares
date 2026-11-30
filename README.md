@@ -124,26 +124,9 @@ fractions, that none of them belongs to a square of side √2 or more. One run
 settles every ring width between 1 + √2 and 2.4142136 at once; the loop for
 2.4142136 fits in every wider ring too.
 
-**For polygons** we have slightly less. These loops with straight sides only
-come close to the limit, and more corners get closer:
-
-![A 12-cornered loop in a ring of ratio 2.434](figures/ring12.svg)
-
-| Corners | Ring ratio | Inscribed squares |
-|---:|---:|---:|
-| 5 (see the appendix) | 3.162 | 1 |
-| 8 | 2.606 | 1 |
-| 12 | 2.434 | 1 |
-| 16 | 2.41439 | 3 |
-| 20 | 2.41427 | 5 |
-| 26 | 2.414235 | 3 |
-| 31 | 2.4142253 | 3 |
-| Matschke's theorem | holds up to 2.4142136 | |
-
-The 12-cornered one above lives in a ring of ratio 2.434, and its only inscribed
-square is slightly too small: side √965 ≈ 31.064 against a promised 31.096. We
-expect polygons to come arbitrarily close as well, by replacing the arcs with
-many short edges, but that is not proved.
+The paper also has a version with straight sides only: polygons that work for
+every ring from 1 + √2 + 0.00002 upwards, each checked by listing all of its
+inscribed squares exactly.
 
 ## A conjecture: what does control the size
 
