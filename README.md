@@ -363,7 +363,7 @@ Result 1:
   author = {Olli Paloviita},
   title  = {Inscribed squares can be small: a counterexample to the big peg conjecture},
   year   = {2026},
-  url    = {https://github.com/ollipal/inscribed-squares/blob/main/paper/paper.pdf}
+  url    = {https://github.com/ollipal/small-inscribed-squares/blob/main/paper/paper.pdf}
 }
 ```
 
@@ -374,7 +374,7 @@ Result 2:
   author = {Olli Paloviita},
   title  = {The constant in Matschke's annulus theorem is optimal},
   year   = {2026},
-  url    = {https://github.com/ollipal/inscribed-squares/blob/main/paper/annulus.pdf}
+  url    = {https://github.com/ollipal/small-inscribed-squares/blob/main/paper/annulus.pdf}
 }
 ```
 
@@ -385,7 +385,7 @@ The two conjectures:
   author = {Olli Paloviita},
   title  = {The size of inscribed squares in polygons and quasicircles: two conjectures},
   year   = {2026},
-  url    = {https://github.com/ollipal/inscribed-squares/blob/main/paper/conjecture.pdf}
+  url    = {https://github.com/ollipal/small-inscribed-squares/blob/main/paper/conjecture.pdf}
 }
 ```
 
