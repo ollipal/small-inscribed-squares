@@ -1,26 +1,26 @@
 # Inscribed squares: how large must they be?
 
 Draw any closed loop that does not cross itself. Can you always find four points
-on it that form a square? Nobody knows. The question was asked in 1911 and is
+on it that form a square? This is an open problem. The question was asked in 1911 and is
 settled for smooth loops and for polygons, but not for arbitrary ones.
 
 This repository contains two results and two conjectures about how *large* such
 a square has to be. The results are proved by exact computations that you can
 run yourself:
 
-1. **A big circle inside does not force a big square.** A polygon can hold a
-   circle as large as you like while its largest inscribed square stays exactly
-   the same, about 40.7 across. This disproves an old folklore conjecture, the
+1. **A large disc inside does not force a large square.** A polygon can contain
+   an arbitrarily large disc while its largest inscribed square stays exactly
+   the same, of side about 40.7. This disproves an old folklore conjecture, the
    *big peg conjecture*. → [paper/paper.pdf](paper/paper.pdf)
 2. **Matschke's ring theorem cannot be widened at all.** His theorem guarantees a
    square of a definite size for loops in a ring whose outer circle is at most
    1 + √2 times the inner one, and he left open what happens in wider rings. The
-   guarantee fails for *every* wider ring, however slightly wider.
+   guarantee fails for *every* wider ring.
    → [paper/annulus.pdf](paper/annulus.pdf)
-3. **Two conjectures: what the size of the square does depend on.** If not the
-   biggest circle inside, then what? Two guesses that survived every attempt to
-   break them: the narrowest doorway of the shape, and, for curves that are
-   rough at every scale, how far the curve is from a circle. Not proved.
+3. **Two conjectures on what the size of the square does depend on.** One uses
+   the narrowest doorway of the shape; the other, for curves that are rough at
+   every scale, uses a standard measure of how far the curve is from a circle.
+   Neither is proved; we found no counterexample to either.
    → [paper/conjecture.pdf](paper/conjecture.pdf)
 
 > **A note on where this comes from.** I am a software developer with an
@@ -32,18 +32,18 @@ run yourself:
 > computation by the program in `ringarc/`. No mathematician has reviewed any
 > of this, and it may contain mistakes.
 >
-> I am making it public because it appears to close two directions that lead
-> nowhere, so that others need not spend time or compute rediscovering that. If
-> you find an error, please open an issue.
+> I am making it public because it appears to rule out two approaches, so that
+> others need not spend time or computing resources rediscovering that. If you
+> find an error, please open an issue.
 
-What follows is the same story in plain words.
+What follows is a summary of the three papers in plain language.
 
 ## Why the size of the square matters
 
 Any loop can be approximated by polygons, and every polygon has an inscribed
 square. So the general problem would be solved if those squares could not shrink
-to nothing as the polygons close in on the loop. A natural hope: a polygon with
-room for a big circle inside must also have a big inscribed square. This is an old
+to a point as the polygons approach the loop. A natural hope is that a polygon
+containing a large disc must also have a large inscribed square. This is an old
 folklore conjecture. Richard Schwartz's 2022 survey records it as the *big peg
 conjecture*:
 
@@ -57,39 +57,42 @@ alone.
 
 ![The hub polygon at three sizes, and a close-up of its hub at each](figures/hub16.svg)
 
-Each corner of this 16-sided polygon is `m × (a fixed point) + (a small nudge)`;
+Each corner of this 16-sided polygon is `m × (a fixed point) + (a fixed offset)`;
 the numbers are in [data/hub16.txt](data/hub16.txt). For every whole number `m`
 from 135 up:
 
-- it contains a circle of radius `2m` (the blue one drawn is the largest in its room; the
-  three drawings on top are at one scale, so you see it double);
-- its largest inscribed square (red, in the close-ups below) is **the very same square,
-  whatever `m` is**.
-  It rests on three walls of the hub that do not move, and its side is exactly
+- it contains a disc of radius `2m` (the blue one drawn is the largest in its room; the
+  three drawings on top are at one scale, so it doubles from one to the next);
+- its largest inscribed square (red, in the close-ups below) is **the same square for
+  every `m`**.
+  Its corners lie on three walls of the hub that do not depend on `m`, and its side is exactly
   √3988088116 / 1551 = 40.7165…
 - there are six other inscribed squares, all smaller.
 
-So the circle can be as large as you like while the largest square does not
-change at all. No ε₀ works.
+So the disc can be arbitrarily large while the largest square does not change at
+all. No ε₀ works.
 
-**Why it works.** Wall up the doorway of any one room and that room has only
-room-sized squares, each with a corner on the new wall (dashed, left). Remove
-the wall and that corner has nothing to rest on (right: each dot is the corner of a dashed
-square that needed the wall).
+**Why it works.** Close the doorway of any one room with a straight wall. That
+room then has only squares of the size of the room, and each of them has a
+corner on the added wall (dashed, left). Without the wall that corner is no
+longer on the polygon (right: each dot is the corner of a dashed square that lay
+on the added wall).
 
 ![Squares that would exist with the doorways closed](figures/doorways.svg)
 
-One room alone fails: slide such a square and its loose corner escapes through
-the doorway to the outside, crossing the outline on the way, which makes a new
-square. A second room behind the doorway lets the corner pass from inside to
-inside. Three rooms round one hub make that possible for every room at once.
+A single room is not enough. If such a square is moved with three corners on the
+walls, its fourth corner leaves through the doorway; if the outside of the
+polygon lies beyond, the corner must cross the outline, and that gives a new
+inscribed square. With a second room behind the doorway the corner passes from
+interior to interior. Three rooms around one hub arrange this for every room at
+once.
 
-This does not settle the original problem. Every one of these polygons has a
-square. It closes one proposed road to a proof.
+This does not settle the original problem: every one of these polygons has an
+inscribed square. It rules out one proposed route to a proof.
 
 ## Result 2: Matschke's ring theorem cannot be widened at all
 
-Benjamin Matschke proved a case where a big square *is* guaranteed. Take a ring
+Benjamin Matschke proved a case in which a large square *is* guaranteed. Take a ring
 between two circles, the outer one at most 1 + √2 ≈ 2.414 times the inner. Every
 loop that stays in the ring and goes once round the hole has an inscribed square
 of side at least √2 times the inner radius. He remarked that for any wider ring
@@ -97,16 +100,15 @@ the question is open.
 
 It fails for every wider ring. Whatever outer radius you choose above 1 + √2,
 however close to it, there is a loop in that ring, going once round the hole,
-whose inscribed squares are all smaller than √2. So 1 + √2 is not just the number
-his proof happens to reach; it is the exact boundary.
+whose inscribed squares are all smaller than √2. So 1 + √2 is not an artefact
+of his proof; it is the exact boundary.
 
 ![The loop: 25 straight sides and four circular arcs](figures/arcs.svg)
 
 **The loop.** 25 straight sides and four circular arcs. The two blue arcs lie on
-the inner circle. The two red arcs lie on the outer circle of whatever ring you
-chose. The grey dashed circle is Matschke's limit, 1 + √2.
+the inner circle. The two red arcs lie on the outer circle of the chosen ring. The grey dashed circle is Matschke's limit, 1 + √2.
 
-**Why it works.** There is a short fact behind the number 1 + √2:
+**Why it works.** The number 1 + √2 comes from an elementary fact:
 
 > If two neighbouring corners of a square lie on a circle of radius 1, the other
 > two corners are at most 1 + √2 from its centre.
@@ -130,28 +132,30 @@ inscribed squares exactly.
 
 ## A conjecture: what does control the size
 
-This part is a guess, not a result. It is the first of two guesses in a second
-paper, [paper/conjecture.pdf](paper/conjecture.pdf): "The size of inscribed squares
-in polygons and quasicircles: two conjectures".
+This part is a conjecture, not a result. It is the first of two conjectures in the
+third paper, [paper/conjecture.pdf](paper/conjecture.pdf): "The size of inscribed
+squares in polygons and quasicircles: two conjectures".
 
-Result 1 says the biggest ball inside a shape tells you nothing about its
-squares. So what does? Roll a ball around inside the shape. A small ball can go
-everywhere. A bigger one gets trapped in a room, because the doorway is too
-narrow. Call the radius of the biggest ball that is not yet trapped r*. For a
-shape with no doorway, r* is just the biggest ball that fits.
+Result 1 shows that the largest disc inside a shape gives no information about
+its inscribed squares. What does? Consider a disc placed inside the shape. A
+small disc can be moved to any part of it. A larger one may be confined to one
+room, because the doorway is too narrow for it to pass. Let r* be the radius of
+the largest disc that can still be moved between any two places where it fits.
+For a shape with no doorway, r* is the radius of the largest disc that fits.
 
-<img src="figures/trapped_levels.svg" width="820" alt="Where the centre of a ball can be, for a large ball, for the ball of radius r*, and for a very small ball">
+<img src="figures/trapped_levels.svg" width="820" alt="Where the centre of a disc can be, for a large disc, for the disc of radius r*, and for a very small disc">
 
-Green: where the centre of the ball can be. A large ball (left) has two separate
-places to live and cannot get from one to the other. Shrink it, and at radius r*
-(middle) the two places just join through the corridor. For every smaller ball,
-down to nothing (right), there is one place only.
+Green: the possible positions of the centre of the disc. For a large disc (left)
+they form two separate regions, and the disc cannot be moved from one to the
+other. As the disc shrinks the regions grow, and at radius r* (middle) they meet
+in the corridor. For every smaller disc, down to radius zero (right), there is a
+single region.
 
-<img src="figures/trapped_paper.svg" width="760" alt="Two rooms and a corridor: the largest balls that fit, the largest ball that is not trapped, the largest inscribed square, and the smallest one">
+<img src="figures/trapped_paper.svg" width="760" alt="Two rooms and a corridor: the largest discs that fit, the largest disc that is not confined to a room, the largest inscribed square, and the smallest one">
 
-The same polygon with everything the guess compares. Blue dashed: the largest
-balls that fit in each room. Orange: the largest ball that is not trapped,
-radius r* = 0.34. Large red square: the largest inscribed square, side 2.58.
+The same polygon with the quantities the conjecture compares. Blue dashed: the
+largest discs that fit in each room. Orange: the largest disc that is not
+confined to a room, radius r* = 0.34. Large red square: the largest inscribed square, side 2.58.
 Small red square: the smallest one, which sits at the narrow place.
 
 ```
@@ -159,18 +163,17 @@ Conjecture. Every simple polygon has an inscribed square
             of side at least √2 · r*.
 ```
 
-√2 is the value for a circle. Put the other way round: the only way to make all
-the inscribed squares of a shape small would be to give it a narrow doorway.
+√2 is the value for a circle. Stated the other way round: the only way to make all
+the inscribed squares of a polygon small is to give it a narrow doorway.
 
-- It holds for every polygon we tried. That includes the three-room polygons of
-  Result 1, whose ball gets trapped at the tiny doorway, and every earlier
-  example we know of whose squares are small compared with the ball that fits
+- It holds for every polygon we examined. That includes the three-room polygons of
+  Result 1, where the disc is confined by the narrow doorways, and every earlier
+  example known to us whose squares are small compared with the largest disc
   inside.
-- Direct computer searches for a counterexample went through more than seven
-  million polygons. The smallest ratio they reached was 1.4142, which is √2 to
-  four decimal places.
+- Computer searches for a counterexample examined more than seven million
+  polygons. The smallest ratio they reached was 1.41422, against √2 = 1.41421…
 
-It is not proved, and a search that finds nothing is not a proof. As far as we
+It is not proved, and an unsuccessful search for a counterexample is not a proof. As far as we
 know the statement is new.
 
 ```
@@ -181,56 +184,60 @@ The table in the paper itself is exact: it was recomputed with the program in
 [quasicircles/](quasicircles/), which found the floating-point inradius too small by up
 to half a percent in five rows. The numbers the conjecture depends on did not change.
 
-**Why "polygon" and not "every curve".** The trapped ball makes sense for any closed
+**Why "polygon" and not "every curve".** The quantity r* is defined for any closed
 curve, so one can ask the same of every curve with r* above zero. That is a much
-stronger question, and the paper only poses it: such a curve can still be wild (thin
-slits, tapering spirals), and for those nobody knows that a square exists at all. We
-tested polygons, so the guess is stated for polygons.
+stronger question, and the paper only poses it: such a curve can still be very
+irregular (thin slits, tapering spirals), and for such curves it is not known that an
+inscribed square exists at all. We tested polygons, so the conjecture is stated for
+polygons.
 
 ## A second conjecture: curves that are rough at every scale
 
-Also a guess, not a result. It is in the same paper,
-[paper/conjecture.pdf](paper/conjecture.pdf). The program that checks both guesses
+Also a conjecture, not a result. It is in the same paper,
+[paper/conjecture.pdf](paper/conjecture.pdf). The program that checks both conjectures
 exactly is in its own directory, [quasicircles/](quasicircles/).
 
-The trapped ball measures the narrowest doorway as a length. A shape with ever smaller
-doorways, like a snowflake curve with ever smaller bumps, has no narrowest one: r* is
-zero and the conjecture above says nothing. What such a shape can still have is
-*proportion*: a gap of width w only ever has a piece of size at most T · w behind it,
-at every scale. Curves with a finite T are called quasicircles. A circle has T = 1, and
+The first conjecture measures the narrowest doorway as a length. A shape with
+doorways at every scale, such as a snowflake curve with ever smaller bumps, has no
+narrowest one: r* is zero and the first conjecture says nothing. Such a shape can
+still have bounded *proportion*: behind a gap of width w there is a part of the
+curve of size at most T · w, at every scale. Curves with a finite T are called quasicircles. A circle has T = 1, and
 every polygon has some finite T.
 
 ```
 Conjecture. Every quasicircle has an inscribed square
             of side at least √2 · ρ / T,
-            where ρ is the radius of the biggest ball that fits inside.
+            where ρ is the radius of the largest disc that fits inside.
 ```
 
 <img src="figures/koch.svg" width="760" alt="A snowflake-type polygon with its largest disc, its largest inscribed square, and the pair of points that gives T">
 
-A snowflake-type polygon with 192 sides. Green: the biggest disc that fits, of
+A snowflake-type polygon with 192 sides. Green: the largest disc that fits, of
 radius ρ = 3.15. Red: the largest inscribed square, side 7.07. On the right, the
-small frame enlarged: the two points where the outline comes closest to itself
-compared with how far it wanders in between. That ratio, reach ÷ gap, is T; here
-it is about 1.44, so the guess promises a square of side at least 3.07.
+small frame enlarged: the two points for which the distance between them is
+smallest compared with how far the curve goes from the first of them on the way
+to the other. That ratio, reach ÷ gap, is T; here it is about 1.44, so the
+conjecture gives a square of side at least 3.07.
 
-How the two guesses compare:
+How the two conjectures compare:
 
 - **They are different statements and neither implies the other.**
-- **For ordinary polygons the trapped ball is the stronger one.** On the 38 polygons
-  collected here it gives the larger bound in 36 cases.
-- **For fractal-like polygons the new one is the stronger one**, and the trapped ball
-  fades out. On a snowflake-type polygon with 192 sides the largest square has side
-  7.07; the trapped ball guarantees only 0.40, the new guess 3.08.
-- **That a square exists at all on a quasicircle is not ours.** It was proved in 2024–2026
-  by T. Asano and Y. Ike (preprints). The guess is only about how large it is.
-- **Neither guess touches the original problem.** The curves for which that is still open
-  are the ones where both yardsticks give nothing.
+- **For polygons with one scale of doorway the first is the stronger.** On the 38
+  polygons collected here it gives the larger bound in 36 cases.
+- **For fractal-like polygons the second is the stronger**, and the first becomes
+  weak. On a snowflake-type polygon with 192 sides the largest square has side 7.07;
+  the first conjecture gives 0.40, the second 3.07.
+- **That a quasicircle has an inscribed square at all is not our result.** It follows
+  from work of T. Asano and Y. Ike (preprints, 2024–2026). The conjecture concerns
+  only its size.
+- **Neither conjecture bears on the original problem.** The curves for which that is
+  still open are those for which both quantities give no information.
 
-It holds for every polygon we tried, and here every number is proved: the squares are
-exact, and ρ and T are enclosed in intervals by exact arithmetic. Searches for a
-counterexample pushed the product (square × T ÷ ρ) down to 1.4172; the guess says it
-cannot go below √2 = 1.4142. It is not proved, and as far as we know it is new.
+It holds for every polygon we examined, and here every number is proved: the squares
+are exact, and ρ and T are enclosed in intervals by exact arithmetic. In searches for
+a counterexample the smallest value of the product (square × T ÷ ρ) was 1.4172; the
+conjecture says it cannot be below √2 = 1.4142. It is not proved, and as far as we
+know it is new.
 
 ```sh
 cd quasicircles && cargo build --release      # needs Rust
@@ -247,7 +254,7 @@ at most one candidate. Keep it if its corners land on the sides themselves.
 
 Trying every choice of four sides finds every inscribed square. With fractions
 instead of decimals nothing is rounded, so the list is complete and exact. For
-the three-room family the same calculation is done with `m` left as a letter;
+the three-room family the same calculation is done with `m` kept as a symbol;
 each test becomes the sign of a polynomial, which cannot change beyond its
 largest root. Those roots are located exactly; the largest is below 12711. The
 whole numbers from 135 up to that threshold are then checked one polygon at a time.
@@ -275,7 +282,7 @@ target/release/ringarc --selftest   # shows the search is not vacuous, ~10 min
 
 [verify.py](verify.py) is about 200 lines and written to be read.
 
-**Checked with someone else's code.** [B. J. Schulz's repository](https://github.com/HiroSakuraba/Toeplitz.-Round-peg)
+**Checked with independent code.** [B. J. Schulz's repository](https://github.com/HiroSakuraba/Toeplitz.-Round-peg)
 has two exact programs written independently of this one. Run on the pentagon,
 the hub polygon at three sizes, and the ring polygons with 8, 12, 16 and 20 corners
 from the annulus paper, they
@@ -297,7 +304,7 @@ the programs here.
 | `verify_all_m.py` | the same with `m` symbolic |
 | `check_range.py` | the 16-sided family for every whole `m` in a range, one polygon at a time |
 | `crosscheck.py` | compares with B. J. Schulz's independent programs |
-| `trapped_ball.py` | the numbers behind the conjecture |
+| `trapped_ball.py` | the first conjecture's table, in floating point |
 | `make_figures.py` | draws the figures from the exact data |
 | `data/` | the polygons |
 | `ringarc/` | result 2 for every wider ring: the exact covering proof, in Rust, and its output |
@@ -311,10 +318,9 @@ the programs here.
 
 The work started as an interactive tool for exploring inscribed squares and
 turned into a search for extreme shapes. Coding agents proposed and tested
-constructions; the survivors were simplified by further search until they had
-few corners and small whole-number coordinates, and then put through the exact
-checker. Many ideas failed along the way. Only what survived the exact
-check is here.
+constructions; those that passed were simplified by further search until they had
+few corners and small integer coordinates, and were then verified with the exact
+checker. Many ideas did not hold up. Only what passed the exact check is here.
 
 ## Credit
 
@@ -347,16 +353,15 @@ to Matschke's question, but the area is active and we may have missed one.
 
 ## Appendix: a known fact, with an example you can check by hand
 
-A circle's inscribed square has side √2 times the radius, so one might guess a
-polygon always has a square at least √2 times its inner circle. **That is false.** Zoltán Szabó and Richard Schwartz found the first examples
+A circle's inscribed square has side √2 times the radius, so one might expect a
+polygon always to have a square of side at least √2 times its inradius. **That is false.** Zoltán Szabó and Richard Schwartz found the first examples
 in May 2026 (unpublished), with pentagons near ratio 1.138. Grisha Pochuev
 independently published a 10-sided polygon of ratio 1.4104 in August 2026,
 checked by listing every inscribed square.
 
 The pentagon (1,2), (3,5), (8,0), (7,7), (0,8) is a smaller example of the same
 fact: one inscribed square of side 2.569, a circle of radius 1.886, ratio 1.362.
-It is here because it is small enough to verify with pencil and paper, and it is
-also the first row of the table above.
+It is included because it is small enough to verify by hand.
 
 <img src="figures/pentagon.svg" width="420" alt="The pentagon with its inscribed square">
 
