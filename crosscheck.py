@@ -8,7 +8,7 @@ largest inscribed square of a rational polygon by a different method, and `censu
 and compares with verify.py: the number of squares and the exact largest side must agree.
 
     git clone https://github.com/HiroSakuraba/Toeplitz.-Round-peg
-    python3 crosscheck.py Toeplitz.-Round-peg/code          # about four minutes
+    python3 crosscheck.py Toeplitz.-Round-peg/code          # about six minutes
 
 Agreement was confirmed at commit a529b5e of that repository. Add --slow to include the
 26- and 31-corner loops (largest square only, the full census would take much longer).
@@ -24,8 +24,8 @@ from polygon_orbit_census_v223 import pt, census_polygon      # noqa: E402
 from big_peg_exact_v243 import maximum_square, contained_disk  # noqa: E402
 
 cases = [("pentagon", verify.polygon(verify.PENTAGON), (F(16, 3), F(16, 3)), F(32, 9))]
-for m in (20, 40, 80, 100, 171, 1000):
-    cases.append((f"three rooms, m = {m}", verify.rooms(m), (F(3 * m), F(-4 * m)), F(4 * m * m)))
+for m in (135, 200, 1000):
+    cases.append((f"hub family, m = {m}", verify.family(m), (F(3 * m), F(-4 * m)), F(4 * m * m)))
 for name, corners, centre in verify.RING_LOOPS[1:] + (verify.RING_SLOW if "--slow" in sys.argv else []):
     V, c = verify.polygon(corners), verify.polygon(centre)[0]
     cases.append((f"ring loop, {name}", V, c, verify.inner_radius_squared(V, c)))

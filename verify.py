@@ -145,8 +145,9 @@ def polygon(text):
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 
-def rooms(m, path=os.path.join(HERE, "data", "rooms13.txt")):
-    """The three-room polygon P(m): corner = m*(x, y) + (dx, dy)."""
+def family(m, path=os.path.join(HERE, "data", "hub16.txt")):
+    """A polygon of a one-parameter family: corner = m*(x, y) + (dx, dy).
+    By default the hub family H(m)."""
     rows = [list(map(int, line.split())) for line in open(path) if line.strip() and not line.startswith("#")]
     return [(F(m * x + dx), F(m * y + dy)) for x, y, dx, dy in rows]
 
@@ -175,32 +176,21 @@ def check(ok, text):
         failures.append(text)
 
 
-def check_rooms(m):
-    V = rooms(m)
-    squares, undecided = inscribed_squares(V)
-    centre = (F(3 * m), F(-4 * m))
-    r2 = inner_radius_squared(V, centre)
-    side2 = squares[0][0]
-    print(f"three rooms, m = {m}")
-    check(is_simple(V), "the outline does not cross itself")
-    check(not undecided and len(squares) == 1, f"exactly {len(squares)} inscribed square, side {float(side2) ** 0.5:.3f}")
-    check(is_inside(V, centre) and r2 >= (2 * m) ** 2, f"contains a circle of radius {2 * m}")
-    print(f"        largest square / that circle's radius <= {float(side2) ** 0.5 / (2 * m):.4f}")
-
-
 HUB_SIDE2 = F(3988088116, 2405601)        # = (40.7165...)^2, the same for every m
+HUB_SQUARE = [(F(19576, 1551), F(15)), (F(61822, 1551), F(-23675, 1551)),      # its corners,
+              (F(108762, 1551), F(18571, 1551)), (F(66516, 1551), F(65511, 1551))]  # the same for every m
 
 
 def check_hub(m):
-    V = rooms(m, os.path.join(HERE, "data", "hub16.txt"))
+    V = family(m)
     squares, undecided = inscribed_squares(V)
     centre = (F(3 * m), F(-4 * m))
     r2 = inner_radius_squared(V, centre)
     print(f"hub family, m = {m}")
     check(is_simple(V), "the outline does not cross itself")
     check(not undecided and len(squares) == 7, f"exactly {len(squares)} inscribed squares")
-    check(squares[0][0] == HUB_SIDE2 and squares[1][0] < HUB_SIDE2,
-          f"the largest has side^2 = {HUB_SIDE2} exactly (side {float(HUB_SIDE2) ** 0.5:.4f}), whatever m is")
+    check(squares[0][0] == HUB_SIDE2 and squares[1][0] < HUB_SIDE2 and set(squares[0][1]) == set(HUB_SQUARE),
+          f"the largest has side^2 = {HUB_SIDE2} exactly (side {float(HUB_SIDE2) ** 0.5:.4f}) and the same four corners, whatever m is")
     check(is_inside(V, centre) and r2 >= (2 * m) ** 2, f"contains a circle of radius {2 * m}")
     print(f"        largest square / that circle's radius <= {float(HUB_SIDE2) ** 0.5 / (2 * m):.4f}")
 
@@ -238,8 +228,6 @@ def main(args):
                                   f"(circle radius {float(r2) ** 0.5:.4f}; ratio {float(squares[0][0] / r2) ** 0.5:.4f})")
     for m in (135, 200, 1000):
         check_hub(m)
-    for m in (20, 40, 80, 100, 1000):
-        check_rooms(m)
     for loop in RING_LOOPS + (RING_SLOW if "--slow" in args else []):
         check_ring(*loop)
     print("\nALL CHECKS PASSED" if not failures else f"\n{len(failures)} CHECK(S) FAILED")

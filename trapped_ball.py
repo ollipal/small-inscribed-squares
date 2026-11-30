@@ -155,9 +155,9 @@ SHAPES = [
     ("pentagon of the paper's appendix", verify.PENTAGON),
     ("ring octagon", verify.RING_LOOPS[1][1]),
     ("Pochuev's 10-gon (x 1200)", "4114,-558;2022,1568;-1234,1006;-868,2516;-1089,2814;-3769,1169;-3459,81;141,-1348;571,-1449;1105,-485"),
-    ("three rooms, m = 20", ";".join(f"{x},{y}" for x, y in verify.rooms(20))),
-    ("three rooms, m = 40", ";".join(f"{x},{y}" for x, y in verify.rooms(40))),
-    ("three rooms, m = 80", ";".join(f"{x},{y}" for x, y in verify.rooms(80))),
+    ("three rooms, m = 20", ";".join(f"{x},{y}" for x, y in verify.family(20, "data/rooms13.txt"))),
+    ("three rooms, m = 40", ";".join(f"{x},{y}" for x, y in verify.family(40, "data/rooms13.txt"))),
+    ("three rooms, m = 80", ";".join(f"{x},{y}" for x, y in verify.family(80, "data/rooms13.txt"))),
     ("blob at the circle's value",
      "-79.066,-37.606;-79.769,33.919;-62.798,96.286;82.518,98.308;82.852,-25.198;77.798,-34.745;78.464,-63.284;-100,-67.68"),
 ]

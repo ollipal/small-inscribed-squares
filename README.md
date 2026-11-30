@@ -41,14 +41,16 @@ conjecture*:
 Take three large rooms around a small hub. Let the rooms grow and leave the hub
 alone.
 
-![The hub polygon and its hub enlarged](figures/hub16.svg)
+![The hub polygon at three sizes, and a close-up of its hub at each](figures/hub16.svg)
 
 Each corner of this 16-sided polygon is `m × (a fixed point) + (a small nudge)`;
 the numbers are in [data/hub16.txt](data/hub16.txt). For every whole number `m`
 from 135 up:
 
-- it contains a circle of radius `2m` (the blue one drawn is the largest in its room);
-- its largest inscribed square (red) is **the very same square, whatever `m` is**.
+- it contains a circle of radius `2m` (the blue one drawn is the largest in its room; the
+  three drawings on top are at one scale, so you see it double);
+- its largest inscribed square (red, in the close-ups below) is **the very same square,
+  whatever `m` is**.
   It rests on three walls of the hub that do not move, and its side is exactly
   √3988088116 / 1551 = 40.7165…
 - there are six other inscribed squares, all smaller.
@@ -56,16 +58,10 @@ from 135 up:
 So the circle can be as large as you like while the largest square does not
 change by a hair. No ε₀ works.
 
-**A smaller example with a single square.** A 13-sided relative,
-[data/rooms13.txt](data/rooms13.txt), has **exactly one** inscribed square for
-every `m` from 171 up. Its side is not constant: it drifts slowly towards 30.48
-as `m` grows (33.06 at `m` = 40, 30.50 at `m` = 5000).
-
-![The three-room polygon at three sizes](figures/rooms.svg)
-
-**Why it works** (shown for the 13-sided one). Wall up the doorway of any one room and that room has only
+**Why it works.** Wall up the doorway of any one room and that room has only
 room-sized squares, each with a corner on the new wall (dashed, left). Remove
-the wall and that corner has nothing to rest on (dots, right).
+the wall and that corner has nothing to rest on (right: each dot is the corner of a dashed
+square that needed the wall).
 
 ![Squares that would exist with the doorways closed](figures/doorways.svg)
 
@@ -216,8 +212,7 @@ Trying every choice of four sides finds every inscribed square. With fractions
 instead of decimals nothing is rounded, so the list is complete and exact. For
 the three-room family the same calculation is done with `m` left as a letter;
 each test becomes the sign of a polynomial, which cannot change beyond its
-largest root. Those roots are located exactly; the largest is below 171 for the
-13-sided family and below 12711 for the 16-sided one. For the 16-sided family the
+largest root. Those roots are located exactly; the largest is below 12711. The
 whole numbers from 135 up to that threshold are then checked one polygon at a time.
 
 ## Check it yourself
@@ -229,10 +224,8 @@ program in `quasicircles/` (`cd quasicircles && cargo build --release`).
 python3 verify.py            # every claim above except those below, ~30 s
 python3 verify.py --slow     # also the 26- and 31-cornered loops, ~2 min
 python3 verify_all_m.py data/hub16.txt --centre 3,-4,0,0 --radius 2 --side 41 --constant
-                             # result 1, the 16-sided family, for every m from 12711 up, ~15 min
+                             # result 1 for every m from 12711 up, ~15 min
 python3 check_range.py       # the same for every whole m from 135 to 12711, about an hour (needs Rust)
-python3 verify_all_m.py data/rooms13.txt --centre 3,-4,0,0 --radius 2 --side 37
-                             # the 13-sided family for every m from 171 up, ~3 min
 python3 verify.py "0,0;7,0;3,5"      # the squares of your own polygon
 ```
 
@@ -240,12 +233,12 @@ python3 verify.py "0,0;7,0;3,5"      # the squares of your own polygon
 
 **Checked with someone else's code.** [B. J. Schulz's repository](https://github.com/HiroSakuraba/Toeplitz.-Round-peg)
 has two exact programs written independently of this one. Run on the pentagon,
-the three-room polygon at six sizes, and the 8-, 12-, 16- and 20-cornered loops, they
+the hub polygon at three sizes, and the 8-, 12-, 16- and 20-cornered loops, they
 give the same number of squares and exactly the same largest side.
 
 ```sh
 git clone https://github.com/HiroSakuraba/Toeplitz.-Round-peg
-python3 crosscheck.py Toeplitz.-Round-peg/code      # ~4 min
+python3 crosscheck.py Toeplitz.-Round-peg/code      # ~6 min
 ```
 
 For the 26- and 31-cornered loops his largest-square program gives the same

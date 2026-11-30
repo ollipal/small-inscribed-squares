@@ -24,8 +24,7 @@
 A square is inscribed in a closed curve if its four corners lie on the curve.
 We give a family of $16$-gons $H(m)$ that contain a disc of radius $2m$ while
 their largest inscribed square is one and the same square for every $m$, of side
-$40.7165\ldots$ A second family, of $13$-gons, has a single inscribed square, of
-side less than $37$. This disproves the big peg conjecture, a folklore conjecture recorded by
+$40.7165\ldots$ This disproves the big peg conjecture, a folklore conjecture recorded by
 Schwartz, which asked for an inscribed square of size
 bounded below in terms of the inradius. Matschke's annulus theorem says that a
 closed curve winding once around an annulus of inner radius $1$ and outer radius
@@ -76,25 +75,11 @@ side is exactly $\sqrt{3988088116}/1551=40.7165\ldots$
 \end{theorem}
 
 So the disc grows without bound and the largest square does not change at all.
-A smaller family shows the same with a single square, at the price of a side
-that drifts slightly with $m$.
-
-\begin{theorem}\label{thm:rooms}
-Let $P(m)$ be the $13$-gon whose corners, each depending on $m$, are given in
-Table~\ref{tab:rooms}. For every real $m\ge171$, and also for
-$m\in\{20,40,80,100\}$:
-\begin{enumerate}
-\item $P(m)$ is a simple polygon;
-\item $P(m)$ contains the disc of radius $2m$ centred at $(3m,-4m)$;
-\item $P(m)$ has exactly one inscribed square, and its side is less than $37$.
-\end{enumerate}
-\end{theorem}
 
 \begin{corollary}
 The big peg conjecture is false: for every integer $m\ge135$, the polygon $H(m)$
 scaled by $1/(2m)$ is wide and its largest inscribed square has side less than
-$20.36/m$. Likewise, for $m\ge171$, $P(m)$ scaled by $1/(2m)$ is wide and its only
-inscribed square has side less than $18.5/m$.
+$20.36/m$.
 \end{corollary}
 
 The inscribed square problem itself is untouched, since every one of these
@@ -129,8 +114,8 @@ refuted by G.~Pochuev~\cite{pochuev} in August 2026 with a $10$-gon of ratio
 $1.4104$, verified by exhaustive enumeration; see Appendix~A and also~\cite{schulz}.
 Schulz's research log~\cite{schulz} improves that ratio to $1.4084$, proves a
 bound of this kind for several families of polygons, and names the existence of
-some universal positive constant as the remaining question; Theorems~\ref{thm:hub}
-and~\ref{thm:rooms} answer it in the negative. We are not aware of an earlier counterexample to the conjecture as stated above, nor of an answer to Matschke's remark, but this
+some universal positive constant as the remaining question; Theorem~\ref{thm:hub}
+answers it in the negative. We are not aware of an earlier counterexample to the conjecture as stated above, nor of an answer to Matschke's remark, but this
 is an active area and we may have missed one.
 
 \section{Method}
@@ -153,8 +138,7 @@ complete and certain.
 For a family of polygons whose corners are of the form $(mx+dx,\;my+dy)$ the same computation is done with $m$ as
 a symbol. Every decision becomes the sign of a polynomial in $m$, which is
 constant beyond its largest real root. Sturm sequences locate that root for each
-of the polynomials involved: $74162$ of them for $P(m)$, with largest root below
-$171$, and $172048$ for $H(m)$, with largest root below $12711$. The threshold is
+of the $172048$ polynomials involved; the largest is below $12711$. The threshold is
 a sufficient one: it lies beyond every root of every polynomial, including those
 of tests whose outcome does not affect the list of squares. For $H(m)$ the list
 is in fact the same from $m=135$ on, which we checked for each integer $m$ from
@@ -163,8 +147,6 @@ polygon if $c$ is inside and the exact distance from $c$ to every side is at
 least the radius.
 
 \section{Three rooms}
-
-\subsection*{The family $H(m)$: a square that does not change}
 
 \begin{table}[H]\centering\small
 \begin{tabular}{rl@{\qquad\qquad}rl}\toprule
@@ -198,11 +180,14 @@ Since those three lines are the same for every $m$, so is the square. Its side
 squared is $3988088116/1551^2$.
 
 \begin{figure}[H]\centering\input{fig_hub16}
-\caption{Left: $H(200)$ with the largest disc of its lower-right room; the dot
-marks the hub, which is too small to see at this scale. Right: the hub enlarged,
-the same for every $m$ apart from the directions of the long walls. Shaded: the
-largest inscribed square. Dashed: four of the six smaller ones; the other two
-sit at far corners of the long slits.}\label{fig:hub}
+\caption{Top: $H(m)$ for $m=200$, $400$ and $800$, all drawn at one scale, each
+with the largest disc of its lower-right room. The polygon and the disc double
+from one to the next. The largest inscribed square is drawn too, to scale, at
+the point where the three rooms meet; it is a speck. Bottom: the hub of each of
+the three polygons, in the same window of the plane, $320$ units wide. Shaded:
+the largest inscribed square, identical in the three. Dashed: four of the six
+smaller ones; the other two sit at far corners of the long slits. Only the
+directions of the long walls change, and less and less as $m$ grows.}\label{fig:hub}
 \end{figure}
 
 The other six squares are smaller for every $m$ covered by the theorem. As
@@ -218,58 +203,25 @@ $134$ the polygon has nine inscribed squares, two of them of the size of the
 rooms.
 \end{proof}
 
-\subsection*{The family $P(m)$: a single square}
-
-\begin{table}[H]\centering\small
-\begin{tabular}{rl@{\qquad\qquad}rl}\toprule
-$i$&corner $i$ of $P(m)$&$i$&corner $i$ of $P(m)$\\\midrule
-1&$(-8m,\;3)$&8&$(6m+8,\;-8m+2)$\\
-2&$(-3,\;-3)$&9&$(6m+5,\;1)$\\
-3&$(-6m+3,\;-1)$&10&$(9,\;0)$\\
-4&$(-6m-2,\;-6m+1)$&11&$(0,\;9)$\\
-5&$(4,\;-6m-2)$&12&$(4,\;6m+1)$\\
-6&$(3,\;-16)$&13&$(-7m-8,\;6m+1)$\\
-7&$(7,\;-7m-1)$\\\bottomrule
-\end{tabular}
-\caption{The corners of the polygon $P(m)$, in order. For $m=20$ the first corner is
-$(-160,3)$. The file \texttt{data/rooms13.txt} stores each corner as four numbers
-$x\ y\ dx\ dy$, meaning $(mx+dx,\;my+dy)$.}\label{tab:rooms}
-\end{table}
-
-$P(m)$ consists of three \emph{rooms} of size about $6m$, in three quadrants,
-meeting at a \emph{hub} of four corners that do not depend on~$m$
-(Figure~\ref{fig:rooms}). Two thin slits separate neighbouring rooms.
-
-\begin{figure}[H]\centering\input{fig_rooms}
-\caption{$P(m)$ drawn at equal width, with the largest disc in the lower-right room and the
-unique inscribed square. In true units the square stays about $30$ across while
-the rooms grow.}\label{fig:rooms}
-\end{figure}
-
-\begin{proof}[Proof of Theorem~\ref{thm:rooms}]
-By the computation of Section~2: for the four listed values of $m$ with rational
-arithmetic (\texttt{verify.py}), and for all $m\ge171$ with $m$ symbolic
-(\texttt{verify\_all\_m.py}). Of the $13^4$ choices of sides exactly one yields a
-square; its side tends to $30.4795\ldots$ as $m\to\infty$.
-\end{proof}
-
 \begin{remark}[Why it works]
-Close one room by a straight wall across its doorway. The resulting pentagon has
+Close one room by a straight wall across its doorway. The resulting polygon has
 $1$, $3$ and $1$ inscribed squares for the three rooms respectively, all of the
 size of the room, and each has a corner on the doorway wall
-(Figure~\ref{fig:doorways}). In $P(m)$ that wall is absent, so none survives. A
+(Figure~\ref{fig:doorways}). In $H(m)$ that wall is absent, so none survives. A
 single room cannot work: as such a square is moved with three corners on the
 walls, its fourth corner leaves through the doorway, and if the exterior lies
 beyond it must cross the boundary, creating a square. Further rooms let it pass
 from interior to interior. That no large square has corners in several rooms we
-know only from the computation.
+know only from the computation. What remains are the squares of the hub and of
+the slits, and they are of the size of the hub.
 \end{remark}
 
 \begin{figure}[H]\centering\input{fig_doorways}
-\caption{Left: the squares each room of $P(20)$ would have with its doorway
-closed. Right: the hub; the marked corners would need a wall in the doorway.}\label{fig:doorways}
+\caption{Left: the squares each room of $H(200)$ would have with its doorway
+closed (the largest one is drawn for each room). Right: the hub. The dot on each
+square is its corner that rests on the closing wall; with the wall absent that
+corner is in the open doorway and has nothing to rest on.}\label{fig:doorways}
 \end{figure}
-
 
 \section{The annulus theorem is nearly sharp}
 
@@ -328,7 +280,12 @@ Simple examples already exist a little further out: the $8$-gon
 $(-2,7)$, $(4,12)$, $(13,0)$, $(16,17)$, $(6,19)$, $(7,26)$, $(-1,21)$, $(-3,14)$
 has a single inscribed square, with corners at four of its own corners and side
 $\sqrt{53}$, in an annulus of ratio exactly $13.5/5.18$. The range
-$1+\sqrt2<\rho<2.41423$ remains open.
+$1+\sqrt2<\rho<2.41423$ remains open. We stopped the search at $31$ corners;
+the pattern above suggests that polygons with more corners would narrow the
+range further, and we have not tried. No finite number of examples can close it,
+since each polygon only excludes the values of $\rho$ from its own ratio
+upwards: that needs a family with ratios tending to $1+\sqrt2$ together with a
+proof, valid for the whole family, that its squares stay below $\sqrt2$.
 
 \section{Reproducing the results}
 
@@ -340,11 +297,9 @@ python3 verify.py --slow     # also the 26- and 31-gons (two minutes)
 python3 verify_all_m.py data/hub16.txt --centre 3,-4,0,0 --radius 2 \
         --side 41 --constant # Theorem 1 for all m >= 12711 (15 min)
 python3 check_range.py       # Theorem 1 for 135 <= m <= 12711 (about an hour)
-python3 verify_all_m.py data/rooms13.txt --centre 3,-4,0,0 --radius 2 \
-        --side 37            # Theorem 2 for all m >= 171 (3 min)
 \end{verbatim}}
 \texttt{verify.py} is about two hundred lines and is meant to be read. It checks
-$H(m)$ for $m\in\{135,200,1000\}$ and $P(m)$ for $m\in\{20,40,80,100,1000\}$.
+$H(m)$ for $m\in\{135,200,1000\}$.
 \texttt{check\_range.py} uses a second program for the squares, written in Rust
 (\texttt{quasicircles/}, built with \texttt{cargo build --release}), because the
 range is long; the two programs implement the same method and agree wherever
@@ -354,13 +309,14 @@ both were run.
 programs written independently of ours: one finds the largest inscribed square of
 a rational polygon by a different method (maximising over a two-parameter
 polytope for each choice of sides), the other lists every inscribed square. We
-ran both, at commit \texttt{a529b5e}, on the pentagon, on $P(m)$ for
-$m\in\{20,40,80,100,171,1000\}$ and on the $8$-, $12$-, $16$- and $20$-gons of
+ran both, at commit \texttt{a529b5e}, on the pentagon, on $H(m)$ for
+$m\in\{135,200,1000\}$ and on the $8$-, $12$-, $16$- and $20$-gons of
 Table~\ref{tab:ring}. In every case the number of squares and the exact largest
 side agree with ours, and the inscribed disc is confirmed.
 For the $26$- and $31$-gons the first of the two programs was run and gives the
-same largest side. \texttt{crosscheck.py} repeats all of this. The symbolic
-computations, and everything concerning $H(m)$, rest on our own programs alone.
+same largest side. \texttt{crosscheck.py} repeats all of this. Only the symbolic
+computation for all $m\ge12711$ and the check of the remaining integers rest on
+our own programs alone.
 
 \appendix
 \section{A small example below $\sqrt2$}

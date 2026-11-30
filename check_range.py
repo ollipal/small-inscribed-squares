@@ -22,7 +22,7 @@ LARGEST = "side^2 3988088116/2405601  side 40.716512751  edges [0, 6, 11, 11]"
 
 
 def check(m):
-    V = verify.rooms(m, SPEC)
+    V = verify.family(m, SPEC)
     centre = (F(3 * m), F(-4 * m))
     if not (verify.is_simple(V) and verify.is_inside(V, centre) and verify.inner_radius_squared(V, centre) >= (2 * m) ** 2):
         return m, "not simple, or the disc does not fit"

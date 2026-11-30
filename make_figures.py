@@ -124,61 +124,50 @@ def largest_circle_near(V, start):
     return c
 
 
-def rooms():
-    fig = Figure(390)
-    for k, m in enumerate((20, 40, 80)):
-        V = verify.rooms(m)
-        p = fig.panel((15 + 330 * k, 10, 310), bounds(V))
-        c = largest_circle_near(V, (F(3 * m), F(-4 * m)))      # stays in the lower-right room
-        p.circle(c, root(verify.inner_radius_squared(V, c)), "disc")
-        p.polygon(verify.inscribed_squares(V)[0][0][1], "square")
-        p.polygon(V, "curve")
-        fig.text(170 + 330 * k, 365, f"m = {m}")
-    fig.save("rooms")
-
-
 def hub():
-    """The hub family at m = 200: the whole polygon, and its hub with the five squares there."""
-    m = 200
-    V = verify.rooms(m, os.path.join(HERE, "data", "hub16.txt"))
-    squares = verify.inscribed_squares(V)[0]
-    fig = Figure(480)
-    left = fig.panel((20, 10, 460), bounds(V))
-    c = largest_circle_near(V, (F(3 * m), F(-4 * m)))
-    left.circle(c, root(verify.inner_radius_squared(V, c)), "disc")
-    left.polygon(V, "curve")
-    left.circle((F(30), F(0)), 9, "loose", on_page=True)
-    right = fig.panel((530, 10, 460), (-205, -165, 115, 155))
-    for _, sq in squares[1:]:
-        right.polygon(sq, "lost")
-    right.polygon(squares[0][1], "square")
-    right.polygon(V, "curve")
-    fig.text(250, 465, f"m = {m}")
-    fig.text(760, 465, "the hub")
+    """The hub family at three sizes, all at ONE scale, and a close-up of the hub for each."""
+    fig = Figure(760)
+    sizes, x = (120, 240, 480), 20
+    for m, size in zip((200, 400, 800), sizes):
+        V = verify.family(m)
+        p = fig.panel((x, 10 + sizes[-1] - size, size), bounds(V, 0.02))     # same scale: size doubles with m
+        c = largest_circle_near(V, (F(3 * m), F(-4 * m)))                    # stays in the lower-right room
+        p.circle(c, root(verify.inner_radius_squared(V, c)), "disc")
+        p.polygon(V, "curve")
+        p.polygon(verify.HUB_SQUARE, "square")                               # to scale: a speck
+        fig.text(x + size / 2, 520, f"m = {m}")
+        x += size + 50
+    for k, m in enumerate((200, 400, 800)):
+        V = verify.family(m)
+        p = fig.panel((150 + 250 * k, 545, 190), (-205, -165, 115, 155))     # the same window every time
+        for _, sq in verify.inscribed_squares(V)[0][1:]:
+            p.polygon(sq, "lost")
+        p.polygon(verify.HUB_SQUARE, "square")
+        p.polygon(V, "curve")
+        fig.text(245 + 250 * k, 755, f"hub, m = {m}")
     fig.save("hub16")
 
 
-ROOMS = {"upper-left": [10, 11, 12, 0, 1], "lower-left": [1, 2, 3, 4, 5], "lower-right": [5, 6, 7, 8, 9]}
+ROOMS = {"upper-left": [12, 13, 14, 15, 0, 1], "lower-left": [2, 3, 4, 5, 6], "lower-right": [7, 8, 9, 10, 11]}
 
 
 def doorways():
     """Each room with its doorway walled up has room-sized squares; all use the doorway wall."""
-    V = verify.rooms(20)
+    V = verify.family(200)
     lost = []
     for name, corners in ROOMS.items():
         room = [V[i] for i in corners]                  # its last side closes the doorway
         squares, undecided = verify.inscribed_squares(room)
         door = (room[-1], room[0])
         assert not undecided
-        for side2, sq in squares:
-            on_door = [P for P in sq if (P[0] - door[0][0]) * (door[1][1] - door[0][1])
-                       == (P[1] - door[0][1]) * (door[1][0] - door[0][0])]
-            assert on_door, "a square that does not use the doorway"
+        on_door = lambda sq: [P for P in sq if (P[0] - door[0][0]) * (door[1][1] - door[0][1])
+                              == (P[1] - door[0][1]) * (door[1][0] - door[0][0])]
+        assert all(on_door(sq) for _, sq in squares), "a square that does not use the doorway"
         print(f"  {name} room, doorway closed: {len(squares)} square(s), each with a corner on the doorway wall")
-        lost.append((squares[0][1], on_door[0]))
+        lost.append((squares[0][1], on_door(squares[0][1])[0]))     # draw the largest, with its own corner
     fig = Figure(480)
     left = fig.panel((20, 10, 460), bounds(V))
-    right = fig.panel((530, 10, 460), (-36, -32, 36, 40))
+    right = fig.panel((530, 10, 460), (-205, -165, 115, 155))
     for sq, corner in lost:
         left.polygon(sq, "lost")
         right.polygon(sq, "lost")
@@ -206,5 +195,5 @@ def ring(index, name):
 
 
 if __name__ == "__main__":
-    pentagon(); hub(); rooms(); doorways(); ring(2, "ring12")
+    pentagon(); hub(); doorways(); ring(2, "ring12")
     print("figures written")
