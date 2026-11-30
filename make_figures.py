@@ -125,9 +125,9 @@ def largest_circle_near(V, start):
 
 
 def hub():
-    """The hub family at three sizes, all at ONE scale, and a close-up of the hub for each."""
+    """The hub family at three sizes, all at ONE scale, and a close-up of the hub under each."""
     fig = Figure(760)
-    sizes, x = (120, 240, 480), 20
+    sizes, x = (120, 240, 480), 40
     for m, size in zip((200, 400, 800), sizes):
         V = verify.family(m)
         p = fig.panel((x, 10 + sizes[-1] - size, size), bounds(V, 0.02))     # same scale: size doubles with m
@@ -136,15 +136,11 @@ def hub():
         p.polygon(V, "curve")
         p.polygon(verify.HUB_SQUARE, "square")                               # to scale: a speck
         fig.text(x + size / 2, 520, f"m = {m}")
+        q = fig.panel((x + size / 2 - 95, 545, 190), (-205, -165, 115, 155)) # its hub: the same window every time
+        q.polygon(verify.HUB_SQUARE, "square")
+        q.polygon(V, "curve")
+        fig.text(x + size / 2, 755, "its hub")
         x += size + 50
-    for k, m in enumerate((200, 400, 800)):
-        V = verify.family(m)
-        p = fig.panel((150 + 250 * k, 545, 190), (-205, -165, 115, 155))     # the same window every time
-        for _, sq in verify.inscribed_squares(V)[0][1:]:
-            p.polygon(sq, "lost")
-        p.polygon(verify.HUB_SQUARE, "square")
-        p.polygon(V, "curve")
-        fig.text(245 + 250 * k, 755, f"hub, m = {m}")
     fig.save("hub16")
 
 
