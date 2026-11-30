@@ -158,7 +158,7 @@ def largest_circle_near(V, start):
 
 def hub():
     """The hub family at three sizes, all at ONE scale, and a close-up of the hub under each."""
-    fig = Figure(810)
+    fig = Figure(785)
     sizes, x = (120, 240, 480), 60
     for m, size in zip((200, 400, 800), sizes):
         V = verify.family(m)
@@ -174,12 +174,11 @@ def hub():
         q.polygon(V, "curve")
         fig.box(hx - 95, 585, 190, 190)
         fig.arrow((hx - 62, 585), (hx - 5, hy + 7))
-        fig.text(hx, 802, "the hub, enlarged")
         x += size + 50
     fig.key(40, 60, "disc", "disc", "largest disc in the lower-right room")
     fig.key(40, 100, "square", "square", "largest inscribed square, side 40.72")
     fig.arrow((30, 140), (52, 140))
-    fig.key(40, 140, "dot", "none", "points to the hub")
+    fig.key(40, 140, "dot", "none", "from the hub enlarged to where it is")
     fig.save("hub16")
 
 
