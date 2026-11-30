@@ -21,10 +21,15 @@
 \begin{abstract}
 Asano and Ike have recently shown, in two preprints, that every quasicircle has
 an inscribed square \cite{ai24,ai26}. Their theorem does not say how large the square is. We
-propose an answer. Let $K$ be the bounded-turning constant of a Jordan curve,
-the scale-free number that is finite exactly for quasicircles and equals $1$ for
-a circle, and let $\rho$ be the inradius. We conjecture that the largest
-inscribed square has side at least $\sqrt2\,\rho/K$, with equality for the
+propose an answer. Quasicircles are characterised by Ahlfors' three-point
+condition, also called bounded turning, which is standard in the theory of
+quasiconformal maps: for two points of the curve and a third on the smaller of the two arcs
+between them, the distance to the third is at most a constant times the
+distance between the two.
+Let $T$ be the best constant in that condition, in a normalisation for which a
+circle has $T=1$; it is unchanged by scaling and finite exactly for quasicircles.
+Let $\rho$ be the inradius. We conjecture that the largest
+inscribed square has side at least $\sqrt2\,\rho/T$, with equality for the
 circle. The conjecture is not proved. It holds for every polygon we tried,
 including the families whose inscribed squares are arbitrarily small compared
 with the inradius, and computer searches for a counterexample ended just above
@@ -77,47 +82,55 @@ Their proof is by sheaf quantization and is qualitative: it finds a rectangle
 but gives no lower bound for its size (see Remark~\ref{rem:ai}). This note
 proposes one. The idea is that what a rough curve can still have, when it has
 no narrowest place, is \emph{proportion}: a gap of width $w$ leads to a part of
-the curve of size at most $Kw$, at every scale.
+the curve of size at most $Tw$, at every scale.
 
-\section{The proportion constant}
+\section{The three-point constant}
 
 \begin{definition}
 Let $J$ be a Jordan curve. Two points $a\ne b$ of $J$ cut it into two arcs
 $A_1$, $A_2$. Put
 \[
-  K(J)\;=\;\sup_{a\ne b}\ \frac{\min\bigl(\max_{x\in A_1}|x-a|,\ \max_{x\in A_2}|x-a|\bigr)}{|a-b|}.
+  T(J)\;=\;\sup_{a\ne b}\ \frac{\min\bigl(\max_{x\in A_1}|x-a|,\ \max_{x\in A_2}|x-a|\bigr)}{|a-b|}.
 \]
 \end{definition}
 
-This is the three-point, or bounded-turning, condition of
-Ahlfors~\cite{ahlfors}: $K(J)<\infty$ exactly when $J$ is a quasicircle. Other
-standard forms of the condition (with the diameter of the arc in place of the
-largest distance from $a$) differ from this one by bounded factors. We use the
-form above because it gives $K=1$ for a circle.
+The condition $T(J)<\infty$ is the three-point, or bounded-turning, condition of
+Ahlfors~\cite{ahlfors}, and it holds exactly when $J$ is a quasicircle. The
+condition is standard and so is speaking of its constant; the particular
+normalisation above is ours. Other forms in the literature (with the diameter of
+the arc in place of the largest distance from $a$, or with the arc of smaller
+diameter singled out) give the same class of curves and constants that differ
+from $T$ by bounded factors. We use the form above because it gives $T=1$ for a
+circle, and we call $T$ the \emph{three-point constant}.
+
+$T$ should not be confused with the constant $K$ in ``$K$-quasicircle'', which is
+the maximal dilatation of a quasiconformal map carrying a circle to the curve.
+The two are different numbers, each bounded in terms of the other; we do not use
+the dilatation in this note.
 
 \begin{itemize}
-\item $K\ge1$ always, since $b$ belongs to both arcs.
-\item $K$ is unchanged by similarities of the plane.
-\item $K$ is large when a narrow doorway leads to a large room, when a thin wall
+\item $T\ge1$ always, since $b$ belongs to both arcs.
+\item $T$ is unchanged by similarities of the plane.
+\item $T$ is large when a narrow doorway leads to a large room, when a thin wall
 separates two rooms, and at a sharp corner: at a corner of angle
 $\theta<90^\circ$ the supremum is at least $1/\sin\theta$.
-\item For a $10\times1$ rectangle, $K=\sqrt{26}$ (Figure~\ref{fig:k}).
+\item For a $10\times1$ rectangle, $T=\sqrt{26}$ (Figure~\ref{fig:k}).
 \end{itemize}
 
 \begin{figure}[H]\centering
 \input{fig_k.tex}
-\caption{The pair $a$, $b$ that gives $K$ for a $10\times1$ rectangle. Both
+\caption{The pair $a$, $b$ that gives $T$ for a $10\times1$ rectangle. Both
 arcs from $a$ to $b$ reach a far corner at distance $\sqrt{26}$ from $a$, and
 $|a-b|=1$.}\label{fig:k}
 \end{figure}
 
-The next lemma relates $K$ to the doorways of \cite{trapped}. Let $D$ be the
+The next lemma relates $T$ to the doorways of \cite{trapped}. Let $D$ be the
 inside of $J$ and $d(x)$ the distance from $x\in D$ to $J$.
 
 \begin{lemma}\label{lem}
 Let $ab$ be a chord of $J$ lying in $D$, of length $w$, and suppose that each of
 the two pieces into which it cuts $D$ contains a point $x$ with $d(x)\ge\delta$,
-where $\delta>w$. Then $K(J)\ge\delta/w$.
+where $\delta>w$. Then $T(J)\ge\delta/w$.
 \end{lemma}
 
 \begin{proof}
@@ -129,8 +142,8 @@ so it is attained on $A_i$. Thus $\max_{x\in A_i}|x-a|\ge\delta$ for both arcs.
 \end{proof}
 
 So a doorway of half-width $r^*$ between two rooms of inradius at least $\rho'$
-forces $K\ge\rho'/2r^*$. For the three-room polygons of \cite{small} this gives
-$\sqrt2\,\rho/K\le 2\sqrt2\,r^*\cdot\rho/\rho'$: on shapes with a single scale
+forces $T\ge\rho'/2r^*$. For the three-room polygons of \cite{small} this gives
+$\sqrt2\,\rho/T\le 2\sqrt2\,r^*\cdot\rho/\rho'$: on shapes with a single scale
 of doorway the conjecture below and the trapped-ball conjecture ask for squares
 of the same order.
 
@@ -140,16 +153,16 @@ Write $S(J)$ for the side of the largest inscribed square of $J$ and
 $\rho(J)$ for its inradius.
 
 \begin{conjecture}[weak form]\label{weak}
-For every $K_0$ there is a constant $c(K_0)>0$ such that every Jordan curve $J$
-with $K(J)\le K_0$ has $S(J)\ge c(K_0)\,\rho(J)$.
+For every $T_0$ there is a constant $c(T_0)>0$ such that every Jordan curve $J$
+with $T(J)\le T_0$ has $S(J)\ge c(T_0)\,\rho(J)$.
 \end{conjecture}
 
 \begin{conjecture}[sharp form]\label{sharp}
-For every quasicircle $J$, \quad $S(J)\ \ge\ \sqrt2\;\rho(J)/K(J)$.
+For every quasicircle $J$, \quad $S(J)\ \ge\ \sqrt2\;\rho(J)/T(J)$.
 \end{conjecture}
 
 \begin{remark}
-Equality holds for a circle, where $K=1$ and $S=\sqrt2\,\rho$. The weak form
+Equality holds for a circle, where $T=1$ and $S=\sqrt2\,\rho$. The weak form
 does not depend on which standard version of the bounded-turning constant is
 used; the constant $\sqrt2$ does.
 \end{remark}
@@ -157,14 +170,14 @@ used; the constant $\sqrt2$ does.
 \begin{remark}
 The inradius cannot be replaced by the diameter. A small hub with one room drawn
 out into a long thin arm, a $16$-gon found by search, has
-$S\,K/\operatorname{diam}\in[0.00324,\,0.00328]$ ($S$ and the diameter exact,
-$K\in[405.4,\,409.6]$): the arm adds diameter and no squares.
+$S\,T/\operatorname{diam}\in[0.00324,\,0.00328]$ ($S$ and the diameter exact,
+$T\in[405.4,\,409.6]$): the arm adds diameter and no squares.
 \end{remark}
 
 \begin{remark}
 Neither form bears on the inscribed square problem itself. Existence on
 quasicircles is known \cite{ai24,ai26}, and the curves for which the problem is
-open have $K=\infty$. What the conjectures add is size. Quasicircles with $K$
+open have $T=\infty$. What the conjectures add is size. Quasicircles with $T$
 bounded, scaled to a fixed size, form a compact family, which is what makes a
 uniform bound a natural thing to ask for.
 \end{remark}
@@ -196,7 +209,7 @@ and $J$ plus a multiple of the length of the radial tails, and
 We do not know whether (i) can be turned into a lower bound for $a(\theta,J)$,
 and then for the size of the rectangle, in terms of $B$; nor whether anything of
 the kind survives for quasicircles, where no bi-Lipschitz constant is available.
-That is a question for the authors. The constant $B$ is not $K$: it is finite
+That is a question for the authors. The constant $B$ is not $T$: it is finite
 only for bi-Lipschitz images of the circle.
 \end{remark}
 
@@ -204,21 +217,21 @@ only for bi-Lipschitz images of the circle.
 
 \subsection*{Known polygons}
 
-Table~\ref{tab} lists $S$, $\rho$ and $K$ for twelve polygons. Nothing in it is
+Table~\ref{tab} lists $S$, $\rho$ and $T$ for twelve polygons. Nothing in it is
 estimated (with one reservation, marked $^{\dagger}$). $S$ is exact: every inscribed square is found by solving, in integer
 arithmetic, the linear system belonging to each choice of four edges, and $S^2$
 is a rational number. The inradius is enclosed in an interval of relative width
-$10^{-4}$ and $K$ in an interval of relative width $10^{-3}$, both by branch and
+$10^{-4}$ and $T$ in an interval of relative width $10^{-3}$, both by branch and
 bound in rational arithmetic: a lower bound comes from an explicit point (for
-$\rho$) or pair of points (for $K$), an upper bound from a covering whose cells
+$\rho$) or pair of points (for $T$), an upper bound from a covering whose cells
 are each bounded using that the quantities involved are $1$-Lipschitz. The table
-gives $S$ and the lower end of $\rho$ rounded down, and the enclosures of $K$
-and of $SK/\rho$ rounded outwards.
+gives $S$ and the lower end of $\rho$ rounded down, and the enclosures of $T$
+and of $ST/\rho$ rounded outwards.
 
 \begin{table}[H]\centering\footnotesize\setlength{\tabcolsep}{4pt}
 \begin{tabular}{lrrrccr}
 \toprule
-Polygon & sides & $S$ & $\rho\ge$ & $K\in$ & $SK/\rho\in$ & $S/\rho\ge$\\
+Polygon & sides & $S$ & $\rho\ge$ & $T\in$ & $ST/\rho\in$ & $S/\rho\ge$\\
 \midrule
 regular $24$-gon$^{\dagger}$ & 24 & 1.4142 & 0.99144 & $[1.0021,\,1.0032]$ & $[1.4293,\,1.4310]$ & 1.42\\
 extremal $8$-gon of \cite{trapped} & 8 & 114.78 & 81.163 & $[1.2400,\,1.2413]$ & $[1.7535,\,1.7556]$ & 1.41\\
@@ -234,22 +247,22 @@ $30$-gon, wide doorway & 30 & 0.70521 & 107.76 & $[559.86,\,560.43]$ & $[3.6633,
 the hub of Figure~\ref{fig:hub} & 30 & 12.826 & 148.87 & $[26.531,\,26.558]$ & $[2.2855,\,2.2882]$ & 0.0861\\
 \bottomrule
 \end{tabular}
-\caption{The old measure $S/\rho$ and the scale-free product $SK/\rho$, with
+\caption{The old measure $S/\rho$ and the scale-free product $ST/\rho$, with
 proved bounds. Along the two families that refute the big peg conjecture the
 first tends to $0$ and the second stays within a fixed interval. $^{\dagger}$These
 two polygons have parallel edges and the enumeration reports edge quadruples
 that carry a sliding family of squares ($54$ and $1$ of them); for them the list
-of squares is not certified complete, so $S$ and $SK/\rho$ are lower bounds and
+of squares is not certified complete, so $S$ and $ST/\rho$ are lower bounds and
 the upper ends shown assume the list is complete.}\label{tab}
 \end{table}
 
 The same computation was carried out for all $38$ polygons we have collected:
 these, the remaining polygons of \cite{small,trapped,ss}, and every polygon
 produced by our earlier searches against other yardsticks. For each of them
-$SK/\rho$ is enclosed in an interval. The lower ends lie between $1.4293$ (the
+$ST/\rho$ is enclosed in an interval. The lower ends lie between $1.4293$ (the
 regular $24$-gon) and $28.60$, with one polygon at $310.9$; meanwhile $S/\rho$
 ranges from $3.68$ down to $2.6\cdot10^{-5}$. (For two of the $38$ the
-enclosures of $\rho$ and $K$ have relative width $10^{-2}$; for four of them
+enclosures of $\rho$ and $T$ have relative width $10^{-2}$; for four of them
 the enumeration reports sliding families of squares, as in the rows marked
 $^{\dagger}$, and only the lower ends are proved.) For the twelve polygons of
 Table~\ref{tab} the number of inscribed squares and the largest side were also
@@ -258,8 +271,8 @@ language, and agree. That is a check against slips in the code, not against an
 error in the method.
 
 For the hub of Figure~\ref{fig:hub}: $S=12.8268\ldots$ exactly, there are three
-inscribed squares, $\rho\in[148.879,\,148.895]$, $K\in[26.531,\,26.558]$, and
-$SK/\rho\in[2.2855,\,2.2882]$.
+inscribed squares, $\rho\in[148.879,\,148.895]$, $T\in[26.531,\,26.558]$, and
+$ST/\rho\in[2.2855,\,2.2882]$.
 
 \begin{figure}[H]
 \input{fig_hub.tex}
@@ -270,27 +283,27 @@ enlarged. (b) The three doorways between the rooms, drawn as segments, with
 their widths. (c) The largest inscribed square, of side $12.83$: two of its
 corners are at the ends of thin walls and two lie on the straight outer wall,
 and three of its four sides run along the three doorways of (b). The pair of
-points found to give $K\approx26.5$ lies within $0.3$ of the ends of the widest
-doorway. Narrowing the doorways to shrink the square raises $K$.}\label{fig:hub}
+points found to give $T\approx26.5$ lies within $0.3$ of the ends of the widest
+doorway. Narrowing the doorways to shrink the square raises $T$.}\label{fig:hub}
 \end{figure}
 
 \subsection*{Polygons approximating fractal curves}
 
 All of the above concerns polygons with one or two scales of detail. The feature
-that distinguishes quasicircles is detail at every scale with $K$ bounded, so we
+that distinguishes quasicircles is detail at every scale with $T$ bounded, so we
 also examined eight families of Koch-type polygons. Each family starts from a
 triangle, a quadrilateral or Pochuev's $10$-gon, and each level replaces every
 edge by four, with a triangular bump placed outwards or inwards; the position and
 height of each bump are perturbed, by a different amount in each family, so that
 the polygons have no symmetry and (with the exceptions marked) no parallel
 edges. Level~$3$ has $192$ or $256$ sides. For every polygon $S$ is exact, $\rho$
-is enclosed to relative width $10^{-3}$ and $K$ to $10^{-2}$.
+is enclosed to relative width $10^{-3}$ and $T$ to $10^{-2}$.
 
 \begin{table}[H]\centering\footnotesize\setlength{\tabcolsep}{4pt}
 \begin{tabular}{llrrcrrrr}
 \toprule
- & & \multicolumn{3}{c}{deepest level} & \multicolumn{4}{c}{proved lower bound for $SK/\rho$ at level}\\
-Base & bumps, jitter & sides & squares & $K\in$ & 0 & 1 & 2 & 3\\
+ & & \multicolumn{3}{c}{deepest level} & \multicolumn{4}{c}{proved lower bound for $ST/\rho$ at level}\\
+Base & bumps, jitter & sides & squares & $T\in$ & 0 & 1 & 2 & 3\\
 \midrule
 triangle & out, $0.03$ & 192 & 75 & $[1.431,\,1.446]$ & 1.952 & 2.504 & 3.089 & 3.215\\
 triangle & out, $0.12$ & 192 & 45 & $[2.342,\,2.366]$ & 1.952 & 2.243 & 3.539 & 4.794\\
@@ -306,32 +319,32 @@ triangle & out, $0.3$ & 12 & 3 & $[1.563,\,1.579]$ & 1.952 & 2.951 & & \\
 position and height of each bump are perturbed. In the rows marked $^{*}$ some edges are exactly
 parallel (in the first marked row from level~$1$ on, in the second only at
 level~$3$) and the enumeration reports edge quadruples that carry a sliding
-family of squares; there $S$, and with it $SK/\rho$, is bounded below but the list
+family of squares; there $S$, and with it $ST/\rho$, is bounded below but the list
 of squares is not certified complete. The last family stops at level~$1$ because
 its level~$2$ crosses itself.}\label{tab:koch}
 \end{table}
 
-In every family $SK/\rho$ rises from its value on the base polygon. In five of
+In every family $ST/\rho$ rises from its value on the base polygon. In five of
 the six families that reach level~$3$ it changes by less than $5\,\%$ between
 levels $2$ and $3$; in the sixth, the triangle with jitter $0.12$, it is still
-rising, together with $K$.
-$K$ stays between $1.2$ and $3.1$ throughout. The rise has a different source in
+rising, together with $T$.
+$T$ stays between $1.2$ and $3.1$ throughout. The rise has a different source in
 the two kinds of family. With outward bumps the inradius hardly changes after
 level~$1$ and the largest square grows, because the tips of the bumps give it new
 places to rest (for the first family $S=4.55,\ 5.89,\ 6.92,\ 7.07$ against
 $\rho=2.82,\ 3.15,\ 3.15,\ 3.15$). With inward bumps the square and the inradius
-both shrink, the inradius faster, and $K$ jumps once, at level~$1$, when the
-first notches appear ($K\approx1.21$, then $2.76$ at every later level). In both
+both shrink, the inradius faster, and $T$ jumps once, at level~$1$, when the
+first notches appear ($T\approx1.21$, then $2.76$ at every later level). In both
 kinds the later levels repeat the same proportions at a smaller size, which is
-why $K$ and the product settle. These are easy cases. The bumps
+why $T$ and the product settle. These are easy cases. The bumps
 make room for larger squares, and the curves are far from the regime of the hub
-polygons, where $K$ is large because of narrow doorways. They show that detail
+polygons, where $T$ is large because of narrow doorways. They show that detail
 at every scale does not by itself threaten the conjecture, and nothing more.
 
 We also added the same kind of roughness to the hub of Figure~\ref{fig:hub}:
 one level of small bumps, of height $0.8\,\%$ or $3\,\%$ of the edge, on every
 edge, giving three $120$-gons. Their largest squares have sides $232$ to $339$,
-against $12.83$ before, and $SK/\rho$ is enclosed in $[65.3,\,66.1]$,
+against $12.83$ before, and $ST/\rho$ is enclosed in $[65.3,\,66.1]$,
 $[60.2,\,61.0]$ and $[60.6,\,61.3]$. The roughness did not produce small squares;
 it destroyed the tuning that had kept the large ones out.
 
@@ -339,11 +352,11 @@ it destroyed the tuning that had kept the large ones out.
 
 All searches were by simulated annealing over polygons, the objective evaluated
 in floating point with complete enumeration of the inscribed squares and a
-floating-point lower estimate of $K$. The polygons they ended on were then
+floating-point lower estimate of $T$. The polygons they ended on were then
 treated as in Table~\ref{tab}; the intervals below are proved.
 
 \begin{itemize}
-\item \emph{Minimising $SK/\rho$ freely.} Sixteen chains from random polygons,
+\item \emph{Minimising $ST/\rho$ freely.} Sixteen chains from random polygons,
 stars, combs, spirals, dumbbells and hubs, at most $32$ sides. Every start that
 was free to lose its rooms ended on a nearly round polygon with objective value
 $1.418$. Starts from three-room polygons stayed near $2.26$, $2.60$ and $1.77$;
@@ -354,18 +367,18 @@ already known to have $S<\sqrt2\,\rho$: Pochuev's $10$-gon, a pentagon of
 \cite{ss}, polygons of \cite{small,trapped}, a regular $24$-gon and a $24$-gon
 from an earlier search. Seven end
 polygons were kept, one per start. Six of them are nearly round, with a single
-inscribed square, $K\in[1.0022,\,1.0050]$ and $SK/\rho$ in
+inscribed square, $T\in[1.0022,\,1.0050]$ and $ST/\rho$ in
 \begin{gather*}
 [1.41727,\,1.41884],\quad [1.41814,\,1.41971],\quad [1.41847,\,1.42004],\\
 [1.41899,\,1.42056],\quad [1.41954,\,1.42111],\quad [1.41979,\,1.42136];
 \end{gather*}
-the seventh has $SK/\rho\in[1.7075,\,1.7095]$. All lower ends exceed
+the seventh has $ST/\rho\in[1.7075,\,1.7095]$. All lower ends exceed
 $\sqrt2=1.41421\ldots$
 \item \emph{A second scale.} With the rooms of the polygon of
-Figure~\ref{fig:hub} fixed and the estimate of $K$ held below $27$, up to forty
+Figure~\ref{fig:hub} fixed and the estimate of $T$ held below $27$, up to forty
 further corners were allowed near the hub. In fifteen chains the largest square
 went from $12.8268$ to $12.5377$; the resulting $65$-gon has $31$ inscribed
-squares, $K\in[27.118,\,27.146]$ and $SK/\rho\in[2.2839,\,2.2865]$. On a
+squares, $T\in[27.118,\,27.146]$ and $ST/\rho\in[2.2839,\,2.2865]$. On a
 second hub with a far smaller hub-to-room ratio five chains produced no change.
 \end{itemize}
 
@@ -387,10 +400,10 @@ examined.
 \item \emph{A blind spot.} The searches minimise the largest square. A square
 can also disappear by merging with a second square that first has to grow, and
 an objective of this kind does not reward that.
-\item \emph{The searches are floating point}, with $K$ estimated from below,
-so the objective they minimise is at most the true $SK/\rho$. An underestimate
+\item \emph{The searches are floating point}, with $T$ estimated from below,
+so the objective they minimise is at most the true $ST/\rho$. An underestimate
 makes a polygon look better to the search, not worse, so it cannot make the
-search miss a polygon with small $SK/\rho$; but the searches themselves are not
+search miss a polygon with small $ST/\rho$; but the searches themselves are not
 proofs of anything.
 \item \emph{Existence is not new.} For quasicircles it is due to
 \cite{ai24,ai26}. If their method yields a bound on size
@@ -416,7 +429,7 @@ target/release/exact "x,y;x,y;..." --turning      # any polygon
 \end{verbatim}
 {\sloppy For a polygon with rational vertices \texttt{exact} computes every inscribed
 square, the inradius in an interval and, with \texttt{--turning}, a proved
-enclosure of $K$. The polygons are in \texttt{data/polygons.txt} and
+enclosure of $T$. The polygons are in \texttt{data/polygons.txt} and
 \texttt{data/fractal.txt}; the Koch-type ones are produced by
 \texttt{fractal}. The search programs are not part of the repository.\par}
 

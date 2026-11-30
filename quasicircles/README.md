@@ -4,8 +4,8 @@ A conjecture, the evidence for it, and the program that checks the evidence.
 The note is [paper/quasicircles.pdf](paper/quasicircles.pdf).
 
 > **Conjecture.** For every quasicircle, the largest inscribed square has side at least
-> √2 · ρ / K, where ρ is the inradius and K the bounded-turning constant (K = 1 for a
-> circle). Equality holds for the circle.
+> √2 · ρ / T, where ρ is the inradius and T the three-point (bounded-turning) constant
+> (T = 1 for a circle). Equality holds for the circle.
 
 It is **not proved**. Asano and Ike have shown that every quasicircle has an inscribed
 square ([arXiv:2412.21057](https://arxiv.org/abs/2412.21057),
@@ -49,9 +49,11 @@ For a polygon with rational vertices:
 - **Inradius ρ.** Enclosed in an interval: a lower bound from an explicit point, an upper
   bound from a covering by squares on each of which the distance to the boundary is bounded
   (it is 1-Lipschitz). Rational arithmetic, with rational bounds for square roots.
-- **Bounded-turning constant K.** Two boundary points a, b cut the curve into two arcs; take
-  the largest distance from a over each arc, the smaller of the two, divided by |a − b|; K is
-  the supremum. Enclosed the same way: a lower bound from an explicit pair, an upper bound by
+- **Three-point constant T** (printed as `K` in the reports; it is not the dilatation K of a
+  K-quasicircle). Two boundary points a, b cut the curve into two arcs; take the largest
+  distance from a over each arc, the smaller of the two, divided by |a − b|; T is the
+  supremum. This is the best constant in Ahlfors' three-point condition, in a normalisation
+  that gives 1 for a circle. Enclosed the same way: a lower bound from an explicit pair, an upper bound by
   branch and bound over pairs of edges (neighbouring edges are handled in closed form).
 
 Floating-point numbers are used only to guess where to look and in which order; no
