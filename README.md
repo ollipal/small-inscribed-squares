@@ -209,6 +209,14 @@ Conjecture. Every quasicircle has an inscribed square
             where ρ is the radius of the biggest ball that fits inside.
 ```
 
+<img src="figures/koch.svg" width="760" alt="A snowflake-type polygon with its largest disc, its largest inscribed square, and the pair of points that gives T">
+
+A snowflake-type polygon with 192 sides. Green: the biggest disc that fits, of
+radius ρ = 3.15. Red: the largest inscribed square, side 7.07. On the right, the
+small frame enlarged: the two points where the outline comes closest to itself
+compared with how far it wanders in between. That ratio, reach ÷ gap, is T; here
+it is about 1.44, so the guess promises a square of side at least 3.07.
+
 How the two guesses compare:
 
 - **They are different statements and neither implies the other.**
