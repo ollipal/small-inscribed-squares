@@ -138,11 +138,18 @@ first trapped, and $r^*=\rho$ if that never happens.
 It is easiest to picture from the other end (Figure~\ref{fig:levels}). Take a
 large disc and mark every place where its centre can be: in a polygon with rooms
 that is one separate patch per room, and the disc cannot get from one patch to
-another. Now shrink the disc. The patches grow, and from time to time two of
-them join, when the disc has become small enough to pass a doorway. Go on until
-only one patch is left and no smaller disc is trapped anywhere: the radius at
-which the last two patches joined is $r^*$. In a polygon there are finitely many
-doorways, so this happens at a positive radius.
+another. Now shrink the disc. Two things can happen on the way. Two patches
+join, when the disc has become small enough to pass the doorway between them.
+And a new patch appears, when the disc has become small enough to fit into a
+small room or pocket it could not enter before; that patch is separate until
+the disc can also pass its doorway. So having one patch at some radius is not
+enough: a smaller disc may be trapped again, in a place the larger one never
+reached. The shrinking has to be followed all the way down to radius zero, and
+$r^*$ is the radius of the \emph{last} join on the way, the one after which
+there is a single patch for every smaller radius. It is set by the narrowest
+doorway of the polygon, however small the room behind it. A polygon has finitely
+many doorways, so the last join happens at a positive radius; a curve with
+doorways at every scale never reaches it, and $r^*=0$.
 
 \begin{figure}[H]\centering
 \input{fig_levels.tex}
