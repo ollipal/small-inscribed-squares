@@ -327,6 +327,11 @@ check is here.
 
 ## Credit
 
+- [F. Devigili](https://github.com/fededevi/grid-square-peg-counterexample) (2026) noticed that the
+  three-room polygons also refute a lattice version of the big peg conjecture, Conjecture C
+  of Pettersson, Tverberg and Östergård (2014), and gave an explicit grid curve. He has also
+  proposed a size conjecture of his own, the
+  [bottleneck conjecture](https://github.com/fededevi/bottleneck-square-peg).
 - The questions: the size conjecture is folklore and not due to any one person; it is
   stated in R. E. Schwartz, *Rectangles, curves, and Klein bottles*, Bull.
   AMS 59 (2022), Conjecture 3.5. Also B. Matschke, *On the square peg problem and its

@@ -118,6 +118,23 @@ some universal positive constant as the remaining question; Theorems~\ref{thm:hu
 and~\ref{thm:rooms} answer it in the negative. We are not aware of an earlier counterexample to the conjecture as stated above, but this
 is an active area and we may have missed one.
 
+\paragraph{A consequence for grid curves.} F.~Devigili~\cite{devigili} observed
+that the three-room construction also refutes a lattice analogue of the big peg
+conjecture. Pettersson, Tverberg and \"Osterg\aa rd~\cite{pto} conjectured
+(their Conjecture~C) that a Jordan curve $J$ made of unit edges of the integer
+grid has an inscribed square with lattice corners of side at least
+$i(J)/\sqrt2$, where $i(J)$ is the side of the largest open axis-parallel square
+inside $J$; they showed that this would imply the inscribed square conjecture,
+and verified it by computer for curves in a box of side at most $13$. Starting
+from grid curves that approximate $P(m)$ from inside, Devigili found a grid curve
+with $114$ lattice points in a $22\times23$ box with $i(J)=10$ whose largest
+inscribed lattice square has side $\sqrt{41}$; since $2\cdot41<10^2$, it
+violates the conjectured bound. The curve and a verification in integer
+arithmetic are in~\cite{devigili}. Our own program finds the same largest
+isolated square on that curve; because a grid curve has many parallel sides it
+also has sliding families of squares, which our program does not bound, and
+which are covered in~\cite{devigili} by a theorem of~\cite{pto}.
+
 \section{Method}
 
 \begin{lemma}\label{lem:linear}
@@ -327,10 +344,15 @@ $\sqrt2$, in line with the $\sqrt2$ bound for convex curves (C.~Boilley, 2026; s
 \begin{thebibliography}{9}\small
 \bibitem{annulus} O.~Paloviita, \emph{The constant in Matschke's annulus theorem is
 optimal} (2026), \url{https://github.com/ollipal/small-inscribed-squares}.
+\bibitem{devigili} F.~Devigili, \emph{A counterexample to Conjecture~C of
+Pettersson, Tverberg and \"Osterg\aa rd} (2026),
+\url{https://github.com/fededevi/grid-square-peg-counterexample}.
 \bibitem{matschke-survey} B.~Matschke, A survey on the square peg problem,
 \emph{Notices Amer.\ Math.\ Soc.} \textbf{61} (2014), 346--352.
 \bibitem{matschke} B.~Matschke, On the square peg problem and its relatives,
 \href{https://arxiv.org/abs/1001.0186}{arXiv:1001.0186} (2009, revised 2022).
+\bibitem{pto} V.~Pettersson, H.~Tverberg and P.~R.~J.~\"Osterg\aa rd, A note on
+Toeplitz' conjecture, Discrete Comput.\ Geom.\ 51 (2014), 722--728.
 \bibitem{pochuev} G.~Pochuev, \emph{A 10-vertex counterexample to David Bernier's sharp polygonal big peg conjecture} (2026),
 \url{https://github.com/Grisha-Pochuev/sharp-big-peg-counterexample}.
 \bibitem{schulz} B.~J.~Schulz, \emph{Toeplitz square-peg research}, software repository (2026),
