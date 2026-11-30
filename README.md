@@ -72,13 +72,6 @@ from 135 up:
 So the circle can be as large as you like while the largest square does not
 change by a hair. No ε₀ works.
 
-**The first example, with a single square.** A 13-sided relative, `P(m)`
-([data/rooms13.txt](data/rooms13.txt)), has **exactly one** inscribed square for
-every `m` from 171 up. Its side is not constant: it drifts slowly towards 30.48
-as `m` grows.
-
-![The 13-sided polygon at three sizes](figures/rooms.svg)
-
 **Why it works.** Wall up the doorway of any one room and that room has only
 room-sized squares, each with a corner on the new wall (dashed, left). Remove
 the wall and that corner has nothing to rest on (right: each dot is the corner of a dashed
