@@ -140,7 +140,19 @@ everywhere. A bigger one gets trapped in a room, because the doorway is too
 narrow. Call the radius of the biggest ball that is not yet trapped r*. For a
 shape with no doorway, r* is just the biggest ball that fits.
 
-![Two rooms and a corridor: the largest balls that fit, the largest ball that is not trapped, the largest inscribed square, and the smallest one, which sits at the doorway](figures/trapped_ball.svg)
+<img src="figures/trapped_levels.svg" width="820" alt="Where the centre of a ball can be, for a large ball, for the ball of radius r*, and for a very small ball">
+
+Green: where the centre of the ball can be. A large ball (left) has two separate
+places to live and cannot get from one to the other. Shrink it, and at radius r*
+(middle) the two places just join through the corridor. For every smaller ball,
+down to nothing (right), there is one place only.
+
+<img src="figures/trapped_paper.svg" width="760" alt="Two rooms and a corridor: the largest balls that fit, the largest ball that is not trapped, the largest inscribed square, and the smallest one">
+
+The same polygon with everything the guess compares. Blue dashed: the largest
+balls that fit in each room. Orange: the largest ball that is not trapped,
+radius r* = 0.34. Large red square: the largest inscribed square, side 2.58.
+Small red square: the smallest one, which sits at the narrow place.
 
 ```
 Conjecture. Every simple polygon has an inscribed square
