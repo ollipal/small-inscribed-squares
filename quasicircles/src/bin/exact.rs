@@ -4,6 +4,7 @@
 //!   exact "x,y;x,y;..." [--eps 1/1000] [--theta 1/50,3/25,1/5] [--no-squares] [--turning]
 //!        --turning: also a PROVED enclosure of the bounded-turning constant K
 //!        --keps 1/100: its relative width
+//!        --squares-only: the complete list of inscribed squares, side^2 as a fraction
 //!        --no-doorways: only the squares, the diameter and the enclosure of K
 //!        --no-splits: as --no-doorways, plus the inradius (for polygons with many edges)
 //!   exact --file PATH        first line starting with POLY, or a bare vertex list
@@ -229,6 +230,7 @@ fn run() -> Result<bool, String> {
                 text = Some((*line).to_string());
                 i += 1;
             }
+            "--squares-only" => {}
             other => text = Some(other.to_string()),
         }
         i += 1;
@@ -237,6 +239,27 @@ fn run() -> Result<bool, String> {
         println!("usage: exact \"x,y;x,y;...\" [--eps 1/1000] [--theta 1/50,3/25] [--no-squares] | --file PATH | --selftest");
         return Ok(false);
     };
+    if args.iter().any(|a| a == "--squares-only") {
+        // the complete list of inscribed squares and nothing else; side^2 as an exact fraction
+        let v = parse_poly(&text)?;
+        if !is_simple(&v) {
+            println!("NOT SIMPLE");
+            return Ok(true);
+        }
+        let sq = inscribed_squares(&v);
+        println!("vertices {}  simple true", v.len());
+        println!("inscribed squares {}   edge quadruples leaving a family of squares {}", sq.squares.len(), sq.families.len());
+        for s in &sq.squares {
+            println!(
+                "  side^2 {}  side {:.9}  edges {:?}  corners {}",
+                s.side2,
+                f(&s.side2).sqrt(),
+                s.edges,
+                s.corners.iter().map(|c| format!("({:.6},{:.6})", f(&c.0), f(&c.1))).collect::<Vec<_>>().join(" ")
+            );
+        }
+        return Ok(true);
+    }
     report(&parse_poly(&text)?, &eps, &thetas, squares, turning, &keps, doorways, rho_too)?;
     Ok(true)
 }

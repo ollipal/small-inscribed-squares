@@ -188,6 +188,23 @@ def check_rooms(m):
     print(f"        largest square / that circle's radius <= {float(side2) ** 0.5 / (2 * m):.4f}")
 
 
+HUB_SIDE2 = F(3988088116, 2405601)        # = (40.7165...)^2, the same for every m
+
+
+def check_hub(m):
+    V = rooms(m, os.path.join(HERE, "data", "hub16.txt"))
+    squares, undecided = inscribed_squares(V)
+    centre = (F(3 * m), F(-4 * m))
+    r2 = inner_radius_squared(V, centre)
+    print(f"hub family, m = {m}")
+    check(is_simple(V), "the outline does not cross itself")
+    check(not undecided and len(squares) == 7, f"exactly {len(squares)} inscribed squares")
+    check(squares[0][0] == HUB_SIDE2 and squares[1][0] < HUB_SIDE2,
+          f"the largest has side^2 = {HUB_SIDE2} exactly (side {float(HUB_SIDE2) ** 0.5:.4f}), whatever m is")
+    check(is_inside(V, centre) and r2 >= (2 * m) ** 2, f"contains a circle of radius {2 * m}")
+    print(f"        largest square / that circle's radius <= {float(HUB_SIDE2) ** 0.5 / (2 * m):.4f}")
+
+
 def check_ring(name, corners, centre):
     V, c = polygon(corners), polygon(centre)[0]
     squares, undecided = inscribed_squares(V)
@@ -219,6 +236,8 @@ def main(args):
     check(is_simple(V) and not undecided and len(squares) == 1, "exactly one inscribed square")
     check(squares[0][0] < 2 * r2, f"its side {float(squares[0][0]) ** 0.5:.4f} is below sqrt2 x inradius "
                                   f"(circle radius {float(r2) ** 0.5:.4f}; ratio {float(squares[0][0] / r2) ** 0.5:.4f})")
+    for m in (135, 200, 1000):
+        check_hub(m)
     for m in (20, 40, 80, 100, 1000):
         check_rooms(m)
     for loop in RING_LOOPS + (RING_SLOW if "--slow" in args else []):

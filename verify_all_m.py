@@ -30,6 +30,8 @@ points is zero.
 Usage: verify_all_m.py SPEC --centre cx0,cy0,cx1,cy1 --radius R [--from M]
        --from M   only look for a threshold above M (default 1)
        --side S   the bound to prove on the side of every square (default: 0.5% above its limit)
+       --constant also prove that the largest square has a side that does not depend on m,
+                  and that every other square is strictly smaller
 """
 import sys, itertools, math
 from fractions import Fraction as F
@@ -297,7 +299,23 @@ def main():
             gap = psub(pmul([C], s2d), s2n)
             assert lead_sign(gap) > 0
             fam.need(gap, f"side bound {es}")
+        constant = None
+        if "--constant" in args:
+            # the square with the largest limit has a side that does not depend on m,
+            # and every other square is strictly smaller for all m > M0
+            ranked = sorted(squares, key=lambda q: -float(pval(q[1], m_big) / pval(q[2], m_big)))
+            (es0, n0, d0), rest = ranked[0], ranked[1:]
+            c = n0[-1] / d0[-1]
+            assert not psub(n0, pmul([c], d0)), "the largest square's side depends on m"
+            for es, s2n, s2d in rest:
+                gap = psub(pmul([c], s2d), s2n)
+                assert lead_sign(gap) > 0, f"square {es} is not eventually smaller"
+                fam.need(gap, f"smaller than the constant square {es}")
+            constant = (es0, c)
         M0 = fam.threshold(start)
+        if constant:
+            print(f"   the largest square, on edges {constant[0]}, has side^2 = {constant[1]} exactly, the same for every m > M0;")
+            print(f"   each of the other {len(squares) - 1} is strictly smaller for every m > M0")
         print(f"   every inscribed square has side <= {math.sqrt(C):.6f} for all real m > M0")
         print(f"   polynomials whose sign must not change: {len(fam.polys)}")
         print(f"\nTHRESHOLD  M0 = {float(M0):.6g}   (no polynomial has a real root beyond it; last one: {fam.worst})")

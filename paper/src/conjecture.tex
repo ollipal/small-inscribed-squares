@@ -8,6 +8,7 @@
 \definecolor{doorC}{HTML}{1456D9}\definecolor{rhoC}{HTML}{0B8457}\definecolor{hubC}{HTML}{7A3DB8}
 
 \newtheorem{conjecture}{Conjecture}
+\newtheorem{question}{Question}
 \newtheorem{lemma}{Lemma}
 \theoremstyle{definition}\newtheorem{definition}{Definition}
 \theoremstyle{remark}\newtheorem{remark}{Remark}
@@ -24,8 +25,9 @@ The largest disc inside a polygon does not bound the size of its inscribed
 squares from below \cite{small}. We propose two quantities that might. The
 first is the radius $r^*$ of the largest disc that can still be moved between
 any two places where it fits; we conjecture that every simple polygon has an
-inscribed square of side $S\ge\sqrt2\,r^*$. It says nothing about a curve with
-narrow places at every scale. The second is scale-free. Let $T$ be the best
+inscribed square of side $S\ge\sqrt2\,r^*$. Whether the same holds for every
+Jordan curve with $r^*>0$ is a stronger question, which we only pose. Neither
+says anything about a curve with narrow places at every scale. The second is scale-free. Let $T$ be the best
 constant in Ahlfors' three-point (bounded-turning) condition, the standard
 condition that characterises quasicircles, normalised so that a circle has
 $T=1$, and let $\rho$ be the inradius; we conjecture that every quasicircle has
@@ -63,7 +65,8 @@ Both forms are false. Szab\'o and Schwartz~\cite{ss} found polygons with $5$ to
 $9$ sides whose largest inscribed square has side about $1.14\,\rho$, and
 Pochuev~\cite{pochuev} a $10$-gon at $1.41\,\rho$, below $\sqrt2$. The companion
 paper~\cite{small} gives $13$-gons $P(m)$ with $\rho\ge 2m$ whose only inscribed
-square has side less than $37$, so no $\varepsilon>0$ works.
+square has side less than $37$, and $16$-gons $H(m)$ whose largest inscribed
+square is the same for every $m$, so no $\varepsilon>0$ works.
 
 In $P(m)$ three large rooms meet at a small hub. Each room's large squares need a
 corner in the doorway to the hub, and are lost. What remains is one square the
@@ -132,6 +135,23 @@ pieces: a disc of radius $s$ placed in one piece cannot be moved into another,
 and we say that it is \emph{trapped}. So $r^*$ is the radius at which a disc is
 first trapped, and $r^*=\rho$ if that never happens.
 
+It is easiest to picture from the other end (Figure~\ref{fig:levels}). Take a
+large disc and mark every place where its centre can be: in a polygon with rooms
+that is one separate patch per room, and the disc cannot get from one patch to
+another. Now shrink the disc. The patches grow, and from time to time two of
+them join, when the disc has become small enough to pass a doorway. Go on until
+only one patch is left and no smaller disc is trapped anywhere: the radius at
+which the last two patches joined is $r^*$. In a polygon there are finitely many
+doorways, so this happens at a positive radius.
+
+\begin{figure}[H]\centering
+\input{fig_levels.tex}
+\caption{The set $D_s$ of possible centres (green) of a disc of radius $s$ in
+the polygon of Figure~\ref{fig}, for three radii, with one such disc drawn.
+For $s>r^*$ it has two pieces; they join at $s=r^*$, when the disc just passes
+the narrowest place of the corridor.}\label{fig:levels}
+\end{figure}
+
 \begin{itemize}
 \item If $P$ is convex then every $D_s$ is convex, so $r^*=\rho$.
 \item For the polygons $P(m)$ of~\cite{small}, $D_s$ falls into pieces when $2s$
@@ -146,10 +166,12 @@ shortest pinch. This is how $r^*$ is computed here.
 
 \begin{figure}[H]\centering
 \input{fig_trapped.tex}
-\caption{A $12$-gon with two rooms and a corridor. Dashed circles: the largest
+\caption{The three quantities the conjecture of the next section compares,
+in a $12$-gon with two rooms and a corridor. Dashed circles: the largest
 discs that fit in each room, of radius $1.11$ and $1.12$, so $\rho=1.12$. Shaded disc: the largest that is not trapped,
-$r^*=0.34$, sitting on the pinch. Solid square: the largest of the eleven
-inscribed squares, side $2.58$, with corners on both rooms. Dashed square: the
+$r^*=0.34$, sitting on the pinch. Large dashed square: the largest of the eleven
+inscribed squares, side $S=2.58$, with corners on both rooms; it is the one the
+conjecture bounds from below. Small dashed square: the
 smallest, side $0.74$, which sits at the pinch. Here $S/\rho=2.32$ and
 $S/r^*=7.56$.}\label{fig}
 \end{figure}
@@ -187,6 +209,25 @@ and by a pentagon of~\cite{ss}. We did not search for counterexamples to it.
 \begin{remark}
 Stated the other way round: the only way to make all inscribed squares of a
 polygon small is to give it a narrow doorway.
+\end{remark}
+
+The definition of $r^*$ makes sense for every Jordan curve, and behind
+Conjecture~\ref{conj} stands a stronger question.
+
+\begin{question}\label{q:jordan}
+Does every Jordan curve $J$ with $r^*(J)>0$ have an inscribed square of side at
+least $\sqrt2\,r^*(J)$?
+\end{question}
+
+\begin{remark}\label{rem:jordan}
+We state the conjecture for polygons because that is what we tested, and
+because Question~\ref{q:jordan} asks for much more. A curve can have $r^*>0$ and still be wild, for instance where it
+has thin slits or spirals that taper to a point, which trap no disc; for such
+curves it is not known that an inscribed square exists at all. A positive
+answer would follow from Conjecture~\ref{conj} if every Jordan curve with
+$r^*>0$ were a limit of polygons whose $r^*$ stays bounded away from $0$,
+because the squares of those polygons could then not shrink to a point. We have
+not examined whether such approximations exist.
 \end{remark}
 
 \section{The three-point constant}\label{sec:three}
@@ -425,7 +466,9 @@ the hub of Fig.~\ref{fig:hub} & 30 & 12.826 & $148.87$ & $6.2524$ & 2.051 & $[26
 \caption{Proved values for sixteen polygons. Both conjectures require the
 ratio in their column to be at least $\sqrt2=1.4142\ldots$ Along the two
 families that refute the big peg conjecture, $P(m)$ and the hub $16$-gons,
-$S/\rho$ tends to $0$ while $S/r^*$ and $ST/\rho$ stay bounded below.
+$S/\rho$ tends to $0$ while $S/r^*$ and $ST/\rho$ stay bounded below. The hub
+$16$-gons listed have the hub of the family $H(m)$ of \cite{small} and the same
+largest square, with rooms of slightly different proportions.
 $^{\dagger}$These two polygons have parallel edges and the enumeration reports
 edge quadruples that carry a sliding family of squares ($54$ and $1$ of them);
 for them the list of squares is not certified complete, so $S$ and the two

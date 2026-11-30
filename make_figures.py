@@ -137,6 +137,27 @@ def rooms():
     fig.save("rooms")
 
 
+def hub():
+    """The hub family at m = 200: the whole polygon, and its hub with the five squares there."""
+    m = 200
+    V = verify.rooms(m, os.path.join(HERE, "data", "hub16.txt"))
+    squares = verify.inscribed_squares(V)[0]
+    fig = Figure(480)
+    left = fig.panel((20, 10, 460), bounds(V))
+    c = largest_circle_near(V, (F(3 * m), F(-4 * m)))
+    left.circle(c, root(verify.inner_radius_squared(V, c)), "disc")
+    left.polygon(V, "curve")
+    left.circle((F(30), F(0)), 9, "loose", on_page=True)
+    right = fig.panel((530, 10, 460), (-205, -165, 115, 155))
+    for _, sq in squares[1:]:
+        right.polygon(sq, "lost")
+    right.polygon(squares[0][1], "square")
+    right.polygon(V, "curve")
+    fig.text(250, 465, f"m = {m}")
+    fig.text(760, 465, "the hub")
+    fig.save("hub16")
+
+
 ROOMS = {"upper-left": [10, 11, 12, 0, 1], "lower-left": [1, 2, 3, 4, 5], "lower-right": [5, 6, 7, 8, 9]}
 
 
@@ -185,5 +206,5 @@ def ring(index, name):
 
 
 if __name__ == "__main__":
-    pentagon(); rooms(); doorways(); ring(2, "ring12")
+    pentagon(); hub(); rooms(); doorways(); ring(2, "ring12")
     print("figures written")

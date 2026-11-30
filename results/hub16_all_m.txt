@@ -1,0 +1,25 @@
+family of 16-gons: vertex_i = m*(x_i, y_i) + (dx_i, dy_i)
+1. simple for all large m: True
+2. disc of radius 2.0*m about (3.0*m + 0.0, -4.0*m + 0.0) clear of every edge for all large m: True
+3. edge quadruples examined: 18496; identically singular: 16; of those, possible genuine families: 0
+   inscribed squares for every real m > M0: 7
+     edges (0, 6, 11, 11): side^2 = [deg 2] / [deg 2]  ->  limit side = 40.716513   side at m=1e9: 40.716513
+     edges (1, 7, 11, 11): side^2 = [deg 2] / [deg 2]  ->  limit side = 39.077735   side at m=1e9: 39.077735
+     edges (0, 7, 11, 11): side^2 = [deg 4] / [deg 4]  ->  limit side = 39.030294   side at m=1e9: 39.030294
+     edges (0, 0, 2, 1): side^2 = [deg 6] / [deg 6]  ->  limit side = 36.000000   side at m=1e9: 36.000000
+     edges (5, 7, 7, 6): side^2 = [deg 6] / [deg 6]  ->  limit side = 29.000000   side at m=1e9: 29.000000
+     edges (0, 0, 3, 2): side^2 = [deg 8] / [deg 8]  ->  limit side = 17.000000   side at m=1e9: 17.000000
+     edges (4, 7, 7, 5): side^2 = [deg 8] / [deg 8]  ->  limit side = 14.000000   side at m=1e9: 14.000000
+   the largest square, on edges (0, 6, 11, 11), has side^2 = 3988088116/2405601 exactly, the same for every m > M0;
+   each of the other 6 is strictly smaller for every m > M0
+   every inscribed square has side <= 41.000000 for all real m > M0
+   polynomials whose sign must not change: 172048
+
+THRESHOLD  M0 = 12710.6   (no polynomial has a real root beyond it; last one: corner 1 of (1, 10, 13, 14) high)
+CONCLUSION for every real m > M0: the polygon is simple, contains a disc of radius 2.0*m,
+and its largest inscribed square has side <= 41.0000.  So  side / inradius <= 20.500000 / m  ->  0.
+ALL CHECKS PASSED
+
+real	14m20.402s
+user	13m52.656s
+sys	0m0.562s

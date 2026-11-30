@@ -41,19 +41,29 @@ conjecture*:
 Take three large rooms around a small hub. Let the rooms grow and leave the hub
 alone.
 
+![The hub polygon and its hub enlarged](figures/hub16.svg)
+
+Each corner of this 16-sided polygon is `m × (a fixed point) + (a small nudge)`;
+the numbers are in [data/hub16.txt](data/hub16.txt). For every whole number `m`
+from 135 up:
+
+- it contains a circle of radius `2m` (the blue one drawn is the largest in its room);
+- its largest inscribed square (red) is **the very same square, whatever `m` is**.
+  It rests on three walls of the hub that do not move, and its side is exactly
+  √3988088116 / 1551 = 40.7165…
+- there are six other inscribed squares, all smaller.
+
+So the circle can be as large as you like while the largest square does not
+change by a hair. No ε₀ works.
+
+**A smaller example with a single square.** A 13-sided relative,
+[data/rooms13.txt](data/rooms13.txt), has **exactly one** inscribed square for
+every `m` from 171 up. Its side is not constant: it drifts slowly towards 30.48
+as `m` grows (33.06 at `m` = 40, 30.50 at `m` = 5000).
+
 ![The three-room polygon at three sizes](figures/rooms.svg)
 
-Each corner of this 13-sided polygon is `m × (a fixed point) + (a small nudge)`;
-the numbers are in [data/rooms13.txt](data/rooms13.txt). For every `m` from 171 up,
-and for the sizes drawn here:
-
-- it contains a circle of radius `2m` (the blue one drawn is the largest in its room, about `3m`);
-- it has **exactly one** inscribed square (red), about 30 across, whatever `m` is.
-
-So the circle can be as large as you like while the square stays the same size.
-No ε₀ works.
-
-**Why it works.** Wall up the doorway of any one room and that room has only
+**Why it works** (shown for the 13-sided one). Wall up the doorway of any one room and that room has only
 room-sized squares, each with a corner on the new wall (dashed, left). Remove
 the wall and that corner has nothing to rest on (dots, right).
 
@@ -146,6 +156,12 @@ The table in the paper itself is exact: it was recomputed with the program in
 [quasicircles/](quasicircles/), which found the floating-point inradius too small by up
 to half a percent in five rows. The numbers the conjecture depends on did not change.
 
+**Why "polygon" and not "every curve".** The trapped ball makes sense for any closed
+curve, so one can ask the same of every curve with r* above zero. That is a much
+stronger question, and the paper only poses it: such a curve can still be wild (thin
+slits, tapering spirals), and for those nobody knows that a square exists at all. We
+tested polygons, so the guess is stated for polygons.
+
 ## A second conjecture: curves that are rough at every scale
 
 Also a guess, not a result. It is in the same paper,
@@ -200,17 +216,23 @@ Trying every choice of four sides finds every inscribed square. With fractions
 instead of decimals nothing is rounded, so the list is complete and exact. For
 the three-room family the same calculation is done with `m` left as a letter;
 each test becomes the sign of a polynomial, which cannot change beyond its
-largest root. Those roots are located exactly; the largest is below 171.
+largest root. Those roots are located exactly; the largest is below 171 for the
+13-sided family and below 12711 for the 16-sided one. For the 16-sided family the
+whole numbers from 135 up to that threshold are then checked one polygon at a time.
 
 ## Check it yourself
 
-Python 3, nothing to install.
+Python 3, nothing to install. Only `check_range.py` needs more: it uses the Rust
+program in `quasicircles/` (`cd quasicircles && cargo build --release`).
 
 ```sh
-python3 verify.py            # every claim above except the two below, ~20 s
+python3 verify.py            # every claim above except those below, ~30 s
 python3 verify.py --slow     # also the 26- and 31-cornered loops, ~2 min
+python3 verify_all_m.py data/hub16.txt --centre 3,-4,0,0 --radius 2 --side 41 --constant
+                             # result 1, the 16-sided family, for every m from 12711 up, ~15 min
+python3 check_range.py       # the same for every whole m from 135 to 12711, about an hour (needs Rust)
 python3 verify_all_m.py data/rooms13.txt --centre 3,-4,0,0 --radius 2 --side 37
-                             # result 1 for every m from 171 up, ~3 min
+                             # the 13-sided family for every m from 171 up, ~3 min
 python3 verify.py "0,0;7,0;3,5"      # the squares of your own polygon
 ```
 
@@ -233,6 +255,7 @@ answer too (`--slow`, ~10 min). Only the all-`m` calculation rests on the progra
 |---|---|
 | `verify.py` | finds every inscribed square of a polygon, exactly; checks the claims |
 | `verify_all_m.py` | the same with `m` symbolic |
+| `check_range.py` | the 16-sided family for every whole `m` in a range, one polygon at a time |
 | `crosscheck.py` | compares with B. J. Schulz's independent programs |
 | `trapped_ball.py` | the numbers behind the conjecture |
 | `make_figures.py` | draws the figures from the exact data |
