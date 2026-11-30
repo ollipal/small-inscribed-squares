@@ -17,11 +17,16 @@ run yourself:
    1 + √2 times the inner one, and he left open what happens in wider rings. The
    guarantee fails for *every* wider ring.
    → [paper/annulus.pdf](paper/annulus.pdf)
-3. **Two conjectures on what the size of the square does depend on.** One uses
-   the narrowest doorway of the shape; the other, for curves that are rough at
-   every scale, uses a standard measure of how far the curve is from a circle.
-   Neither is proved; we found no counterexample to either.
+3. **Two conjectures on what the size of the square does depend on.** Neither is
+   proved; we found no counterexample to either.
    → [paper/conjecture.pdf](paper/conjecture.pdf)
+   - **The narrowest doorway.** Every polygon has an inscribed square at least
+     √2 times as wide as the largest disc that can still be moved everywhere
+     inside it.
+   - **How far the curve is from a circle.** For curves that are rough at every
+     scale, where the first conjecture says nothing: the largest inscribed
+     square is at least √2 times the inradius divided by a standard constant
+     that equals 1 for a circle.
 
 > **A note on where this comes from.** I am a software developer with an
 > interest in mathematics, not a mathematician. These results were obtained by
