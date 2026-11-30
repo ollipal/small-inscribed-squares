@@ -1,10 +1,10 @@
 \begin{tikzpicture}[x=0.0094cm,y=0.0094cm,line join=round,baseline=(current bounding box.south)]
 \path[draw=curveC, line width=0.6pt, fill=black!5] (-244.921,2.261) -- (-167.151,0.113) -- (-12.884,-3.499) -- (-10.806,-1.744) -- (-9.168,-1.273) -- (-5.227,-3.755) -- (-316.736,-8.280) -- (-291.336,-136.867) -- (-235.571,-236.571) -- (-63.778,-232.374) -- (-1.893,-242.223) -- (0.629,-15.815) -- (4.471,-12.181) -- (7.649,-293.239) -- (187.698,-263.929) -- (225.733,-247.766) -- (238.961,-234.515) -- (238.061,-2.255) -- (212.425,-22.382) -- (174.148,-33.396) -- (15.602,-5.413) -- (1.883,7.122) -- (28.124,150.178) -- (22.574,183.361) -- (1.119,231.102) -- (2.838,236.223) -- (-53.850,300.720) -- (-182.618,313.436) -- (-239.350,243.111) -- (-402.925,250.948) -- cycle;
-\draw[black!55, densely dotted, line width=0.7pt] (-124.777,148.042) circle (148.88);
-\node[black!70, font=\scriptsize, align=center] at (-124.777,148.042) {largest disc\\$\rho=148.9$};
-\draw[black, line width=0.7pt] (-24,-24) rectangle (30,16);
-\node[font=\scriptsize, anchor=west] at (60,75) {hub, enlarged in (b)};
-\draw[black, line width=0.4pt] (58,70) -- (30,18);
+\draw[rhoC, dashed, line width=0.9pt] (-124.777,148.042) circle (148.88);
+\node[rhoC, font=\scriptsize, align=center] at (-124.777,148.042) {largest disc\\$\rho=148.9$};
+\draw[hubC, line width=1.0pt] (-24,-24) rectangle (30,16);
+\node[hubC, font=\scriptsize, anchor=west] at (60,75) {hub, enlarged in (b)};
+\draw[hubC, line width=0.5pt] (58,70) -- (30,18);
 \node[font=\scriptsize] at (-150,-120) {room};
 \node[font=\scriptsize] at (120,-140) {room};
 \node[font=\scriptsize] at (-330,215) {room};
@@ -25,12 +25,17 @@
 \fill[doorC] (-5.227,-3.755) circle (2pt);
 \fill[doorC] (3.424,5.713) circle (2pt);
 \end{scope}
-\draw[black, line width=0.7pt] (-24,-24) rectangle (30,16);
+\draw[hubC, line width=1.0pt] (-24,-24) rectangle (30,16);
 \node[doorC, font=\footnotesize, fill=white, inner sep=1pt] at (13.088,-10.565) {12.50};
 \node[doorC, font=\footnotesize, fill=white, inner sep=1pt] at (-5.234,-11.400) {12.79};
 \node[doorC, font=\footnotesize, fill=white, inner sep=1pt] at (-5.301,3.979) {12.83};
 \node[squareC, font=\footnotesize] at (3.8,-3.3) {12.83};
-\node[font=\scriptsize, text=black!60] at (19,11.5) {outside};
+\node[font=\scriptsize, text=black!60] at (24,2) {outside};
+% key
+\draw[doorC, line width=2.2pt, dash pattern=on 4pt off 3pt] (5,13) -- (9,13);
+\node[doorC, font=\scriptsize, anchor=west] at (9.6,13) {doorway, with width};
+\path[draw=squareC, line width=1.0pt, fill=squareC, fill opacity=0.13] (5.8,9.2) rectangle (8.2,11.0);
+\node[squareC, font=\scriptsize, anchor=west] at (9.6,10.1) {largest square};
 \node[font=\scriptsize] at (-18,11.5) {room};
 \node[font=\scriptsize] at (-18,-20) {room};
 \node[font=\scriptsize] at (24,-20) {room};
