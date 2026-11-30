@@ -7,8 +7,8 @@ The note is [paper/quasicircles.pdf](paper/quasicircles.pdf).
 > √2 · ρ / T, where ρ is the inradius and T the three-point (bounded-turning) constant
 > (T = 1 for a circle). Equality holds for the circle.
 
-It is **not proved**. Asano and Ike have shown that every quasicircle has an inscribed
-square ([arXiv:2412.21057](https://arxiv.org/abs/2412.21057),
+It is **not proved**. It follows from work of Asano and Ike that every quasicircle has an
+inscribed square ([arXiv:2412.21057](https://arxiv.org/abs/2412.21057),
 [arXiv:2609.11598](https://arxiv.org/abs/2609.11598)); the conjecture is about how large it
 must be. Like everything in this repository it was produced by guiding coding agents and has
 not been read by a mathematician.
