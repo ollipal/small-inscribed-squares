@@ -1,39 +1,39 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 800" width="760">
 <rect width="1000" height="800" fill="white"/>
-<clipPath id="clip1936_1"><rect x="60.0" y="400.0" width="120.0" height="120.0"/></clipPath>
-<g clip-path="url(#clip1936_1)"><circle cx="153.24" cy="475.90" r="24.17" stroke="#2a7de1" stroke-width="1.2" stroke-linejoin="round" fill="#2a7de1" fill-opacity="0.12" /></g>
-<g clip-path="url(#clip1936_1)"><polygon points="62.31,451.37 127.79,451.37 122.00,452.82 80.22,452.05 78.89,499.86 128.76,499.98 127.66,455.81 128.84,452.46 129.40,508.43 177.69,516.80 177.25,451.41 130.05,451.53 126.77,447.89 128.19,403.20 70.44,403.84 62.67,427.83" stroke="#111111" stroke-width="1.6" stroke-linejoin="round" fill="none" /></g>
-<g clip-path="url(#clip1936_1)"><polygon points="127.69,451.37 128.79,452.59 130.01,451.49 128.91,450.26" stroke="#d1342f" stroke-width="1.4" stroke-linejoin="round" fill="#d1342f" fill-opacity="0.2" /></g>
-<g clip-path="url(#clip1936_1)"><circle cx="128.39" cy="451.97" r="9.00" stroke="#7a3db8" stroke-width="1.3" stroke-linejoin="round" fill="none" /></g>
-<line x1="128.4" y1="461.0" x2="128.4" y2="585.0" stroke="#7a3db8" stroke-width="1.2" stroke-dasharray="5 4"/>
+<clipPath id="clip4368_1"><rect x="60.0" y="400.0" width="120.0" height="120.0"/></clipPath>
+<g clip-path="url(#clip4368_1)"><circle cx="153.24" cy="475.90" r="24.17" stroke="#2a7de1" stroke-width="1.2" stroke-linejoin="round" fill="#2a7de1" fill-opacity="0.12" /></g>
+<g clip-path="url(#clip4368_1)"><polygon points="62.31,451.37 127.79,451.37 122.00,452.82 80.22,452.05 78.89,499.86 128.76,499.98 127.66,455.81 128.84,452.46 129.40,508.43 177.69,516.80 177.25,451.41 130.05,451.53 126.77,447.89 128.19,403.20 70.44,403.84 62.67,427.83" stroke="#111111" stroke-width="1.6" stroke-linejoin="round" fill="none" /></g>
+<g clip-path="url(#clip4368_1)"><polygon points="127.69,451.37 128.79,452.59 130.01,451.49 128.91,450.26" stroke="#d1342f" stroke-width="1.4" stroke-linejoin="round" fill="#d1342f" fill-opacity="0.2" /></g>
 <text x="120.0" y="388.0" font-family="sans-serif" font-size="26" text-anchor="middle" fill="#333">m = 200</text>
-<clipPath id="clip1936_2"><rect x="33.4" y="585.0" width="190.0" height="190.0"/></clipPath>
-<g clip-path="url(#clip1936_2)"><polygon points="162.60,668.12 178.78,686.09 196.75,669.92 180.57,651.95" stroke="#d1342f" stroke-width="1.4" stroke-linejoin="round" fill="#d1342f" fill-opacity="0.2" /></g>
-<g clip-path="url(#clip1936_2)"><polygon points="-797.26,668.12 164.02,668.12 79.11,689.50 -534.23,678.22 -553.83,1380.03 178.27,1381.81 162.24,733.44 179.45,684.16 187.77,1505.91 896.70,1628.81 890.17,668.72 197.27,670.50 149.17,617.06 169.95,-39.03 -677.92,-29.53 -791.92,322.56" stroke="#111111" stroke-width="1.6" stroke-linejoin="round" fill="none" /></g>
-<text x="128.4" y="793.0" font-family="sans-serif" font-size="26" text-anchor="middle" fill="#333">its hub, enlarged</text>
-<clipPath id="clip1936_3"><rect x="230.0" y="280.0" width="240.0" height="240.0"/></clipPath>
-<g clip-path="url(#clip1936_3)"><circle cx="416.32" cy="456.24" r="48.87" stroke="#2a7de1" stroke-width="1.2" stroke-linejoin="round" fill="#2a7de1" fill-opacity="0.12" /></g>
-<g clip-path="url(#clip1936_3)"><polygon points="234.62,383.12 366.02,383.12 360.19,384.59 269.03,383.81 267.68,481.05 367.00,481.18 365.90,387.61 367.08,384.22 367.66,497.87 465.38,514.49 464.94,383.16 368.31,383.28 365.00,379.61 366.43,285.51 250.99,286.17 234.98,334.87" stroke="#111111" stroke-width="1.6" stroke-linejoin="round" fill="none" /></g>
-<g clip-path="url(#clip1936_3)"><polygon points="365.93,383.12 367.04,384.36 368.27,383.24 367.16,382.01" stroke="#d1342f" stroke-width="1.4" stroke-linejoin="round" fill="#d1342f" fill-opacity="0.2" /></g>
-<g clip-path="url(#clip1936_3)"><circle cx="366.64" cy="383.73" r="9.00" stroke="#7a3db8" stroke-width="1.3" stroke-linejoin="round" fill="none" /></g>
-<line x1="366.6" y1="392.7" x2="366.6" y2="585.0" stroke="#7a3db8" stroke-width="1.2" stroke-dasharray="5 4"/>
+<clipPath id="clip4368_2"><rect x="33.4" y="585.0" width="190.0" height="190.0"/></clipPath>
+<g clip-path="url(#clip4368_2)"><polygon points="162.60,668.12 178.78,686.09 196.75,669.92 180.57,651.95" stroke="#d1342f" stroke-width="1.4" stroke-linejoin="round" fill="#d1342f" fill-opacity="0.2" /></g>
+<g clip-path="url(#clip4368_2)"><polygon points="-797.26,668.12 164.02,668.12 79.11,689.50 -534.23,678.22 -553.83,1380.03 178.27,1381.81 162.24,733.44 179.45,684.16 187.77,1505.91 896.70,1628.81 890.17,668.72 197.27,670.50 149.17,617.06 169.95,-39.03 -677.92,-29.53 -791.92,322.56" stroke="#111111" stroke-width="1.6" stroke-linejoin="round" fill="none" /></g>
+<line x1="66.4" y1="578.0" x2="123.4" y2="459.0" stroke="#7a3db8" stroke-width="1.6"/><polygon points="123.4,459.0 114.1,468.1 122.1,471.9" fill="#7a3db8"/>
+<text x="128.4" y="793.0" font-family="sans-serif" font-size="26" text-anchor="middle" fill="#333">the hub, enlarged</text>
+<clipPath id="clip4368_3"><rect x="230.0" y="280.0" width="240.0" height="240.0"/></clipPath>
+<g clip-path="url(#clip4368_3)"><circle cx="416.32" cy="456.24" r="48.87" stroke="#2a7de1" stroke-width="1.2" stroke-linejoin="round" fill="#2a7de1" fill-opacity="0.12" /></g>
+<g clip-path="url(#clip4368_3)"><polygon points="234.62,383.12 366.02,383.12 360.19,384.59 269.03,383.81 267.68,481.05 367.00,481.18 365.90,387.61 367.08,384.22 367.66,497.87 465.38,514.49 464.94,383.16 368.31,383.28 365.00,379.61 366.43,285.51 250.99,286.17 234.98,334.87" stroke="#111111" stroke-width="1.6" stroke-linejoin="round" fill="none" /></g>
+<g clip-path="url(#clip4368_3)"><polygon points="365.93,383.12 367.04,384.36 368.27,383.24 367.16,382.01" stroke="#d1342f" stroke-width="1.4" stroke-linejoin="round" fill="#d1342f" fill-opacity="0.2" /></g>
 <text x="350.0" y="268.0" font-family="sans-serif" font-size="26" text-anchor="middle" fill="#333">m = 400</text>
-<clipPath id="clip1936_4"><rect x="271.6" y="585.0" width="190.0" height="190.0"/></clipPath>
-<g clip-path="url(#clip1936_4)"><polygon points="400.85,668.12 417.02,686.09 434.99,669.92 418.82,651.95" stroke="#d1342f" stroke-width="1.4" stroke-linejoin="round" fill="#d1342f" fill-opacity="0.2" /></g>
-<g clip-path="url(#clip1936_4)"><polygon points="-1509.02,668.12 402.26,668.12 317.35,689.50 -1008.49,678.22 -1028.08,2092.53 416.51,2094.31 400.48,733.44 417.70,684.16 426.01,2337.16 1847.45,2578.81 1840.92,668.72 435.51,670.50 387.42,617.06 408.20,-751.53 -1270.93,-742.03 -1503.68,-33.69" stroke="#111111" stroke-width="1.6" stroke-linejoin="round" fill="none" /></g>
-<text x="366.6" y="793.0" font-family="sans-serif" font-size="26" text-anchor="middle" fill="#333">its hub, enlarged</text>
-<clipPath id="clip1936_5"><rect x="520.0" y="40.0" width="480.0" height="480.0"/></clipPath>
-<g clip-path="url(#clip1936_5)"><circle cx="892.25" cy="393.01" r="98.32" stroke="#2a7de1" stroke-width="1.2" stroke-linejoin="round" fill="#2a7de1" fill-opacity="0.12" /></g>
-<g clip-path="url(#clip1936_5)"><polygon points="529.23,246.63 792.50,246.63 786.64,248.11 596.62,247.33 595.26,443.46 793.49,443.59 792.38,251.15 793.57,247.74 794.14,476.77 990.77,509.87 990.32,246.68 794.80,246.80 791.48,243.11 792.91,50.13 562.08,50.79 529.60,148.94" stroke="#111111" stroke-width="1.6" stroke-linejoin="round" fill="none" /></g>
-<g clip-path="url(#clip1936_5)"><polygon points="792.41,246.63 793.52,247.88 794.77,246.76 793.65,245.52" stroke="#d1342f" stroke-width="1.4" stroke-linejoin="round" fill="#d1342f" fill-opacity="0.2" /></g>
-<g clip-path="url(#clip1936_5)"><circle cx="793.12" cy="247.25" r="9.00" stroke="#7a3db8" stroke-width="1.3" stroke-linejoin="round" fill="none" /></g>
-<line x1="793.1" y1="256.2" x2="793.1" y2="585.0" stroke="#7a3db8" stroke-width="1.2" stroke-dasharray="5 4"/>
+<clipPath id="clip4368_4"><rect x="271.6" y="585.0" width="190.0" height="190.0"/></clipPath>
+<g clip-path="url(#clip4368_4)"><polygon points="400.85,668.12 417.02,686.09 434.99,669.92 418.82,651.95" stroke="#d1342f" stroke-width="1.4" stroke-linejoin="round" fill="#d1342f" fill-opacity="0.2" /></g>
+<g clip-path="url(#clip4368_4)"><polygon points="-1509.02,668.12 402.26,668.12 317.35,689.50 -1008.49,678.22 -1028.08,2092.53 416.51,2094.31 400.48,733.44 417.70,684.16 426.01,2337.16 1847.45,2578.81 1840.92,668.72 435.51,670.50 387.42,617.06 408.20,-751.53 -1270.93,-742.03 -1503.68,-33.69" stroke="#111111" stroke-width="1.6" stroke-linejoin="round" fill="none" /></g>
+<line x1="304.6" y1="578.0" x2="361.6" y2="390.7" stroke="#7a3db8" stroke-width="1.6"/><polygon points="361.6,390.7 353.8,401.1 362.3,403.7" fill="#7a3db8"/>
+<text x="366.6" y="793.0" font-family="sans-serif" font-size="26" text-anchor="middle" fill="#333">the hub, enlarged</text>
+<clipPath id="clip4368_5"><rect x="520.0" y="40.0" width="480.0" height="480.0"/></clipPath>
+<g clip-path="url(#clip4368_5)"><circle cx="892.25" cy="393.01" r="98.32" stroke="#2a7de1" stroke-width="1.2" stroke-linejoin="round" fill="#2a7de1" fill-opacity="0.12" /></g>
+<g clip-path="url(#clip4368_5)"><polygon points="529.23,246.63 792.50,246.63 786.64,248.11 596.62,247.33 595.26,443.46 793.49,443.59 792.38,251.15 793.57,247.74 794.14,476.77 990.77,509.87 990.32,246.68 794.80,246.80 791.48,243.11 792.91,50.13 562.08,50.79 529.60,148.94" stroke="#111111" stroke-width="1.6" stroke-linejoin="round" fill="none" /></g>
+<g clip-path="url(#clip4368_5)"><polygon points="792.41,246.63 793.52,247.88 794.77,246.76 793.65,245.52" stroke="#d1342f" stroke-width="1.4" stroke-linejoin="round" fill="#d1342f" fill-opacity="0.2" /></g>
 <text x="760.0" y="28.0" font-family="sans-serif" font-size="26" text-anchor="middle" fill="#333">m = 800</text>
-<clipPath id="clip1936_6"><rect x="698.1" y="585.0" width="190.0" height="190.0"/></clipPath>
-<g clip-path="url(#clip1936_6)"><polygon points="827.33,668.12 843.50,686.09 861.47,669.92 845.30,651.95" stroke="#d1342f" stroke-width="1.4" stroke-linejoin="round" fill="#d1342f" fill-opacity="0.2" /></g>
-<g clip-path="url(#clip1936_6)"><polygon points="-2982.54,668.12 828.74,668.12 743.84,689.50 -2007.01,678.22 -2026.60,3517.53 842.99,3519.31 826.96,733.44 844.18,684.16 852.49,3999.66 3698.93,4478.81 3692.40,668.72 861.99,670.50 813.90,617.06 834.68,-2176.53 -2506.94,-2167.03 -2977.19,-746.19" stroke="#111111" stroke-width="1.6" stroke-linejoin="round" fill="none" /></g>
-<text x="793.1" y="793.0" font-family="sans-serif" font-size="26" text-anchor="middle" fill="#333">its hub, enlarged</text>
-<text x="892.3" y="401.0" font-family="sans-serif" font-size="26" text-anchor="middle" fill="#333">largest disc</text>
-<text x="993.1" y="665.0" font-family="sans-serif" font-size="26" text-anchor="middle" fill="#333">largest inscribed</text>
-<text x="993.1" y="693.0" font-family="sans-serif" font-size="26" text-anchor="middle" fill="#333">square, side 40.72</text>
+<clipPath id="clip4368_6"><rect x="698.1" y="585.0" width="190.0" height="190.0"/></clipPath>
+<g clip-path="url(#clip4368_6)"><polygon points="827.33,668.12 843.50,686.09 861.47,669.92 845.30,651.95" stroke="#d1342f" stroke-width="1.4" stroke-linejoin="round" fill="#d1342f" fill-opacity="0.2" /></g>
+<g clip-path="url(#clip4368_6)"><polygon points="-2982.54,668.12 828.74,668.12 743.84,689.50 -2007.01,678.22 -2026.60,3517.53 842.99,3519.31 826.96,733.44 844.18,684.16 852.49,3999.66 3698.93,4478.81 3692.40,668.72 861.99,670.50 813.90,617.06 834.68,-2176.53 -2506.94,-2167.03 -2977.19,-746.19" stroke="#111111" stroke-width="1.6" stroke-linejoin="round" fill="none" /></g>
+<line x1="731.1" y1="578.0" x2="788.1" y2="254.2" stroke="#7a3db8" stroke-width="1.6"/><polygon points="788.1,254.2 781.6,265.5 790.4,267.0" fill="#7a3db8"/>
+<text x="793.1" y="793.0" font-family="sans-serif" font-size="26" text-anchor="middle" fill="#333">the hub, enlarged</text>
+<circle cx="40.0" cy="60.0" r="11" stroke="#2a7de1" stroke-width="1.2" fill="#2a7de1" fill-opacity="0.12"/>
+<text x="62.0" y="68.0" font-family="sans-serif" font-size="24" fill="#333">largest disc in the lower-right room</text>
+<rect x="30.0" y="90.0" width="20" height="20" stroke="#d1342f" stroke-width="1.4" fill="#d1342f" fill-opacity="0.2"/>
+<text x="62.0" y="108.0" font-family="sans-serif" font-size="24" fill="#333">largest inscribed square, side 40.72</text>
+<line x1="30.0" y1="140.0" x2="52.0" y2="140.0" stroke="#7a3db8" stroke-width="1.6"/><polygon points="52.0,140.0 39.8,135.5 39.8,144.5" fill="#7a3db8"/>
+<text x="62.0" y="148.0" font-family="sans-serif" font-size="24" fill="#333">points to the hub</text>
 </svg>

@@ -17,7 +17,6 @@ STYLE = {  # name: (stroke, fill, fill opacity, dash, line width)
     "lost": ("#b9770e", None, 0, (9, 6), 1.5),
     "dot": (None, "#111111", 1, None, 0),
     "loose": (None, "#b9770e", 1, None, 0),
-    "mark": ("#7a3db8", None, 0, None, 1.3),
 }
 
 
@@ -40,11 +39,32 @@ class Figure:
                         f'text-anchor="middle" fill="#333">{s}</text>')
         self.tikz.append(f"\\node[font=\\small] at ({x:.1f},{-y:.1f}) {{{s.replace('=', '$=$')}}};")
 
-    def line(self, a, b, colour="#7a3db8"):
-        """A thin dashed line between two points of the page."""
-        self.svg.append(f'<line x1="{a[0]:.1f}" y1="{a[1]:.1f}" x2="{b[0]:.1f}" y2="{b[1]:.1f}" stroke="{colour}" '
-                        f'stroke-width="1.2" stroke-dasharray="5 4"/>')
-        self.tikz.append(f"\\draw[markC, dashed, line width=@1.2@] ({a[0]:.1f},{-a[1]:.1f}) -- ({b[0]:.1f},{-b[1]:.1f});")
+    def arrow(self, a, b, colour="#7a3db8"):
+        """An arrow from a to b, in page units."""
+        import math
+        ang = math.atan2(b[1] - a[1], b[0] - a[0])
+        head = [(b[0] - 13 * math.cos(ang + t), b[1] - 13 * math.sin(ang + t)) for t in (0.35, -0.35)]
+        self.svg.append(f'<line x1="{a[0]:.1f}" y1="{a[1]:.1f}" x2="{b[0]:.1f}" y2="{b[1]:.1f}" stroke="{colour}" stroke-width="1.6"/>'
+                        f'<polygon points="{b[0]:.1f},{b[1]:.1f} {head[0][0]:.1f},{head[0][1]:.1f} {head[1][0]:.1f},{head[1][1]:.1f}" fill="{colour}"/>')
+        self.tikz.append(f"\\draw[markC, line width=@1.6@] ({a[0]:.1f},{-a[1]:.1f}) -- ({b[0]:.1f},{-b[1]:.1f});"
+                         f"\\fill[markC] ({b[0]:.1f},{-b[1]:.1f}) -- ({head[0][0]:.1f},{-head[0][1]:.1f}) -- ({head[1][0]:.1f},{-head[1][1]:.1f}) -- cycle;")
+
+    def key(self, x, y, style, shape, label):
+        """One line of a legend: a small disc or square in the given style, then left-aligned text."""
+        stroke, fill, opacity, _, width = STYLE[style]
+        if shape == "none":
+            self.svg.append(f'<text x="{x + 22:.1f}" y="{y + 8:.1f}" font-family="sans-serif" font-size="24" fill="#333">{label}</text>')
+            self.tikz.append(f"\\node[font=\\small, anchor=west] at ({x + 16:.1f},{-y:.1f}) {{{label}}};")
+            return
+        if shape == "disc":
+            self.svg.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="11" stroke="{stroke}" stroke-width="{width}" fill="{fill}" fill-opacity="{opacity}"/>')
+            path = f"({x:.1f},{-y:.1f}) circle (11)"
+        else:
+            self.svg.append(f'<rect x="{x - 10:.1f}" y="{y - 10:.1f}" width="20" height="20" stroke="{stroke}" stroke-width="{width}" fill="{fill}" fill-opacity="{opacity}"/>')
+            path = f"({x - 10:.1f},{-(y - 10):.1f}) rectangle ({x + 10:.1f},{-(y + 10):.1f})"
+        self.tikz.append(f"\\path[draw={style}C, line width=@{width}@, fill={style}C, fill opacity={opacity}] {path};")
+        self.svg.append(f'<text x="{x + 22:.1f}" y="{y + 8:.1f}" font-family="sans-serif" font-size="24" fill="#333">{label}</text>')
+        self.tikz.append(f"\\node[font=\\small, anchor=west] at ({x + 16:.1f},{-y:.1f}) {{{label}}};")
 
     def save(self, name, width_cm=12.5):
         svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 {self.height}" width="760">\n'
@@ -142,20 +162,18 @@ def hub():
         p.circle(c, root(verify.inner_radius_squared(V, c)), "disc")
         p.polygon(V, "curve")
         p.polygon(verify.HUB_SQUARE, "square")                               # to scale: a speck
-        hx, hy = p.to_page((F(30), F(0)))
-        p.circle((F(30), F(0)), 9, "mark", on_page=True)                     # where the hub is
-        fig.line((hx, hy + 9), (hx, 585))
+        hx, hy = p.to_page((F(30), F(0)))                                    # where the hub is
         fig.text(x + size / 2, 28 + sizes[-1] - size, f"m = {m}")
         q = fig.panel((hx - 95, 585, 190), (-205, -165, 115, 155))           # the hub: the same window every time
         q.polygon(verify.HUB_SQUARE, "square")
         q.polygon(V, "curve")
-        fig.text(hx, 793, "its hub, enlarged")
-        if m == 800:
-            cx, cy = p.to_page(c)
-            fig.text(cx, cy + 8, "largest disc")
-            fig.text(hx + 200, 665, "largest inscribed")
-            fig.text(hx + 200, 693, "square, side 40.72")
+        fig.arrow((hx - 62, 578), (hx - 5, hy + 7))
+        fig.text(hx, 793, "the hub, enlarged")
         x += size + 50
+    fig.key(40, 60, "disc", "disc", "largest disc in the lower-right room")
+    fig.key(40, 100, "square", "square", "largest inscribed square, side 40.72")
+    fig.arrow((30, 140), (52, 140))
+    fig.key(40, 140, "dot", "none", "points to the hub")
     fig.save("hub16")
 
 
