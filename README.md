@@ -70,7 +70,7 @@ from 135 up:
 - there are six other inscribed squares, all smaller.
 
 So the circle can be as large as you like while the largest square does not
-change by a hair. No ε₀ works.
+change at all. No ε₀ works.
 
 **Why it works.** Wall up the doorway of any one room and that room has only
 room-sized squares, each with a corner on the new wall (dashed, left). Remove
@@ -96,7 +96,7 @@ of side at least √2 times the inner radius. He remarked that for any wider rin
 the question is open.
 
 It fails for every wider ring. Whatever outer radius you choose above 1 + √2,
-even by a billionth, there is a loop in that ring, going once round the hole,
+however close to it, there is a loop in that ring, going once round the hole,
 whose inscribed squares are all smaller than √2. So 1 + √2 is not just the number
 his proof happens to reach; it is the exact boundary.
 
