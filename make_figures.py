@@ -49,6 +49,11 @@ class Figure:
         self.tikz.append(f"\\draw[markC, line width=@1.6@] ({a[0]:.1f},{-a[1]:.1f}) -- ({b[0]:.1f},{-b[1]:.1f});"
                          f"\\fill[markC] ({b[0]:.1f},{-b[1]:.1f}) -- ({head[0][0]:.1f},{-head[0][1]:.1f}) -- ({head[1][0]:.1f},{-head[1][1]:.1f}) -- cycle;")
 
+    def box(self, x, y, w, h, colour="#7a3db8"):
+        """A frame, in page units."""
+        self.svg.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" fill="none" stroke="{colour}" stroke-width="1.4"/>')
+        self.tikz.append(f"\\draw[markC, line width=@1.4@] ({x:.1f},{-y:.1f}) rectangle ({x + w:.1f},{-(y + h):.1f});")
+
     def key(self, x, y, style, shape, label):
         """One line of a legend: a small disc or square in the given style, then left-aligned text."""
         stroke, fill, opacity, _, width = STYLE[style]
@@ -153,7 +158,7 @@ def largest_circle_near(V, start):
 
 def hub():
     """The hub family at three sizes, all at ONE scale, and a close-up of the hub under each."""
-    fig = Figure(800)
+    fig = Figure(810)
     sizes, x = (120, 240, 480), 60
     for m, size in zip((200, 400, 800), sizes):
         V = verify.family(m)
@@ -167,8 +172,9 @@ def hub():
         q = fig.panel((hx - 95, 585, 190), (-205, -165, 115, 155))           # the hub: the same window every time
         q.polygon(verify.HUB_SQUARE, "square")
         q.polygon(V, "curve")
-        fig.arrow((hx - 62, 578), (hx - 5, hy + 7))
-        fig.text(hx, 793, "the hub, enlarged")
+        fig.box(hx - 95, 585, 190, 190)
+        fig.arrow((hx - 62, 585), (hx - 5, hy + 7))
+        fig.text(hx, 802, "the hub, enlarged")
         x += size + 50
     fig.key(40, 60, "disc", "disc", "largest disc in the lower-right room")
     fig.key(40, 100, "square", "square", "largest inscribed square, side 40.72")
