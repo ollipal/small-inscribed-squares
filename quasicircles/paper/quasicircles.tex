@@ -91,6 +91,12 @@ $A_1$, $A_2$. Put
 No pair is chosen: $T$ is the largest value of the ratio over all pairs. It is
 large where the curve comes close to itself with a long way round on both sides.
 
+Every simple polygon has $T<\infty$, so every simple polygon is a quasicircle,
+with corners and thin places counted in $T$. All the evidence in this note is
+about polygons, and the figures show polygons: some with one or two scales of
+detail (Figure~\ref{fig:hub}), some approximating fractal quasicircles
+(Figure~\ref{fig:koch}).
+
 The condition $T(J)<\infty$ is the three-point, or bounded-turning, condition of
 Ahlfors~\cite{ahlfors}, and it holds exactly when $J$ is a quasicircle. The
 condition is standard and so is speaking of its constant; the particular
@@ -282,7 +288,7 @@ $ST/\rho\in[2.2855,\,2.2882]$.
 \begin{figure}[H]
 \input{fig_hub.tex}
 \caption{A $30$-gon with three rooms meeting at a small hub. (a) The whole
-polygon, with its largest disc (green, dashed); the thin gaps between the rooms are
+polygon, with its largest disc (green); the thin gaps between the rooms are
 walls, and the upper right is outside. The violet box marks the hub, which (b)
 shows enlarged. (b) The three doorways between the rooms are drawn as dashed
 blue segments, with their widths. The largest inscribed square, of side $12.83$,
@@ -329,6 +335,15 @@ family of squares; there $S$, and with it $ST/\rho$, is bounded below but the li
 of squares is not certified complete. The last family stops at level~$1$ because
 its level~$2$ crosses itself.}\label{tab:koch}
 \end{table}
+
+\begin{figure}[H]\centering
+\input{fig_koch.tex}
+\caption{Level~$3$ of the first family of Table~\ref{tab:koch}: a polygon with
+$192$ sides approximating a Koch-type curve. It has $75$ inscribed squares; the
+largest (red) has side $S=7.0738$. The largest disc (green) has radius
+$\rho\in[3.145,\,3.149]$, and $T\in[1.431,\,1.446]$, so
+$ST/\rho\in[3.215,\,3.252]$.}\label{fig:koch}
+\end{figure}
 
 In every family $ST/\rho$ rises from its value on the base polygon. In five of
 the six families that reach level~$3$ it changes by less than $5\,\%$ between
