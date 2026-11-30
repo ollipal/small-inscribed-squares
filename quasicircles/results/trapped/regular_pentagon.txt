@@ -1,0 +1,16 @@
+vertices 5  simple true  area 2.377700
+inradius rho in [0.809012658, 0.809020748]   (witness and covering, eps = 1/100000)
+splits 0   saddle chords proved not to split 0   undecided 0   chords that are not saddles 0
+inscribed squares 5   edge quadruples leaving a family of squares 0   largest side 1.246717718
+  side 1.246717718  edges [0, 1, 2, 3]  corners (-0.092888,0.932514) (-0.826042,-0.075846) (0.182318,-0.809000) (0.915472,0.199360)
+  side 1.246717718  edges [1, 2, 3, 4]  corners (-0.915472,0.199360) (-0.182318,-0.809000) (0.826042,-0.075846) (0.092888,0.932514)
+  side 1.246706759  edges [0, 1, 3, 4]  corners (-0.623353,0.547117) (-0.623353,-0.699590) (0.623353,-0.699590) (0.623353,0.547117)
+  side 1.246691540  edges [0, 1, 2, 4]  corners (-0.327867,0.761796) (-0.712927,-0.423940) (0.472808,-0.809000) (0.857868,0.376735)
+  side 1.246691540  edges [0, 2, 3, 4]  corners (-0.857868,0.376735) (-0.472808,-0.809000) (0.712927,-0.423940) (0.327867,0.761796)
+bounded turning K >= 1.051466  (witness pair (0.00000,1.00000), (0.00000,-0.80900); lower bound only)   diameter 1.902200
+S K / diameter >= 0.689139   S / diameter = 0.65540833
+S K / rho >= 1.620330   (PROVED lower bound: S exact, K from the witness pair, rho from its upper bound)
+r* (trapped ball)        in [0.809012658, 0.809020748]  (no such split: the inradius)   S / Y in [1.541021, 1.541036]
+Y_A(theta = 1/50)        in [0.809012658, 0.809020748]  (no such split: the inradius)   S / Y in [1.541021, 1.541036]
+Y_A(theta = 3/25)        in [0.809012658, 0.809020748]  (no such split: the inradius)   S / Y in [1.541021, 1.541036]
+Y_A(theta = 1/5)         in [0.809012658, 0.809020748]  (no such split: the inradius)   S / Y in [1.541021, 1.541036]

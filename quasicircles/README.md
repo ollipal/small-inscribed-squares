@@ -30,7 +30,7 @@ statements, and neither implies the other.
 | Applies to | every simple polygon | every quasicircle (which includes every simple polygon) |
 | Strong where | the shape has one scale of doorway | the shape has detail at many scales |
 | Says nothing when | there are doorways at every scale, because then r* = 0 | the ratio T is infinite (cusps, slow spirals) |
-| Numbers behind it | squares exact; r* and the inradius in floating point | every number proved: exact, or enclosed in an interval |
+| Numbers behind it | in its table, squares and r* exact and the inradius enclosed (recomputed with the checker here; see `results/trapped/`); searches in floating point | every number attached to a polygon proved: exact, or enclosed in an interval; searches in floating point |
 
 **Which bound is larger depends on the shape.**
 

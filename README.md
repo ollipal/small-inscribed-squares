@@ -138,8 +138,12 @@ It is not proved, and a search that finds nothing is not a proof. As far as we
 know the statement is new.
 
 ```
-python3 trapped_ball.py      # the table in that paper, ~15 s
+python3 trapped_ball.py      # the table in that paper, in floating point, ~15 s
 ```
+
+The table in the paper itself is exact: it was recomputed with the program in
+[quasicircles/](quasicircles/), which found the floating-point inradius too small by up
+to half a percent in five rows. The numbers the conjecture depends on did not change.
 
 ## A second conjecture: curves that are rough at every scale
 

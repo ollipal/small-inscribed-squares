@@ -35,8 +35,9 @@ squares of a polygon small would be to give it a narrow doorway.
 \noindent\textbf{Status.} This note states a guess and the numerical evidence
 for it. It proves nothing. The author is a software developer, not a
 mathematician; the experiments and this text were produced by guiding coding
-agents. The inscribed squares are computed exactly, the other quantities in
-floating point. As far as we know the statement is new. The table in
+agents. In Table~\ref{tab} the inscribed squares and $r^*$ are computed exactly
+and the inradius is enclosed in an interval by exact arithmetic; the searches
+use floating point. As far as we know the statement is new. The table in
 Section~\ref{sec:evidence} can be reproduced from
 \url{https://github.com/ollipal/small-inscribed-squares}; the searches cannot.
 
@@ -114,10 +115,10 @@ shortest pinch. This is how $r^*$ is computed here.
 \begin{figure}[H]\centering
 \input{fig_trapped.tex}
 \caption{A $12$-gon with two rooms and a corridor. Dashed circles: the largest
-discs that fit, $\rho=1.11$. Shaded disc: the largest that is not trapped,
+discs that fit in each room, of radius $1.11$ and $1.12$, so $\rho=1.12$. Shaded disc: the largest that is not trapped,
 $r^*=0.34$, sitting on the pinch. Solid square: the largest of the eleven
 inscribed squares, side $2.58$, with corners on both rooms. Dashed square: the
-smallest, side $0.74$, which sits at the pinch. Here $S/\rho=2.33$ and
+smallest, side $0.74$, which sits at the pinch. Here $S/\rho=2.32$ and
 $S/r^*=7.56$.}\label{fig}
 \end{figure}
 
@@ -160,8 +161,16 @@ polygon small is to give it a narrow doorway.
 \subsection*{Known polygons}
 
 Table~\ref{tab} lists $S$, $\rho$ and $r^*$ for ten polygons. $S$ is exact
-(\texttt{verify.py}, complete enumeration in rational arithmetic); $\rho$ and
-$r^*$ are floating point (\texttt{trapped\_ball.py}).
+(complete enumeration in rational arithmetic). $r^*$ is exact as well: it is half
+the length of a segment between two points with rational coordinates, and that
+the segment is the lowest one at which a disc is trapped is decided by exact
+tests. $\rho$ is enclosed in an interval of relative width $10^{-5}$, and the
+table gives it rounded to the digits shown. These values come from the program
+\texttt{exact} in the directory \texttt{quasicircles}. An earlier version of this
+table took $\rho$ and $r^*$ from a floating-point program; $r^*$ was right to
+the digits printed, and $\rho$ was too small by up to half a percent in five
+rows (the kite, the two-room polygon and $P(20)$, $P(40)$, $P(80)$), which
+changed the third digit of $S/\rho$ there. The column $S/r^*$ is unchanged.
 
 \begin{table}[H]\centering\small
 \begin{tabular}{lrrrrrr}
@@ -169,14 +178,14 @@ $r^*$ are floating point (\texttt{trapped\_ball.py}).
 Polygon & sides & $S$ & $\rho$ & $r^*$ & $S/\rho$ & $S/r^*$\\
 \midrule
 regular pentagon & 5 & 1.2467 & 0.8090 & 0.8090 & 1.541 & 1.541\\
-a kite & 4 & 0.7748 & 0.5180 & 0.5180 & 1.496 & 1.496\\
-two rooms and a corridor (Figure~\ref{fig}) & 12 & 2.5842 & 1.1109 & 0.3416 & 2.326 & 7.565\\
+a kite & 4 & 0.7748 & 0.5186 & 0.5186 & 1.494 & 1.494\\
+two rooms and a corridor (Figure~\ref{fig}) & 12 & 2.5842 & 1.1159 & 0.3416 & 2.316 & 7.565\\
 pentagon of \cite[Appendix]{small} & 5 & 2.5686 & 1.8856 & 1.2728 & 1.362 & 2.018\\
 ring octagon of \cite[\S4]{small} & 8 & 7.2801 & 5.2565 & 3.6401 & 1.385 & 2.000\\
 Pochuev's $10$-gon \cite{pochuev}, scaled by 1200 & 10 & 1692.5 & 1201.2 & 840.3 & 1.409 & 2.014\\
-$P(20)$ & 13 & 35.99 & 60.7 & 5.303 & 0.593 & 6.79\\
-$P(40)$ & 13 & 33.06 & 120.6 & 5.303 & 0.274 & 6.23\\
-$P(80)$ & 13 & 31.73 & 240.7 & 5.303 & 0.132 & 5.98\\
+$P(20)$ & 13 & 35.99 & 60.91 & 5.303 & 0.591 & 6.79\\
+$P(40)$ & 13 & 33.06 & 120.89 & 5.303 & 0.273 & 6.23\\
+$P(80)$ & 13 & 31.73 & 240.88 & 5.303 & 0.132 & 5.98\\
 an extremal polygon from the search & 8 & 114.79 & 81.16 & 81.16 & 1.414 & 1.4143\\
 \bottomrule
 \end{tabular}
@@ -241,19 +250,26 @@ $S<\sqrt2\,\rho$ has a pinch.
 the help of coding agents, on polygons with at most $26$ sides, with the aim of
 finding a counterexample. None was found; that is not a proof.
 \item \emph{It would not settle the inscribed square problem.} A Jordan curve
-can have pinches at every scale; then $r^*=0$ and nothing is claimed.
+can have pinches at every scale; then $r^*=0$ and nothing is claimed. A companion
+note \cite{quasi} proposes a scale-free bound, $S\ge\sqrt2\,\rho/T$ with $T$ the
+three-point constant of the curve, for that situation. The two statements are
+independent: the one here is the stronger for polygons with one scale of
+doorway, the other for polygons with detail at many scales.
 \end{itemize}
 
 \section{Reproducing the table}
 
 \begin{verbatim}
-python3 trapped_ball.py                  # Table 1, about 15 seconds
-python3 trapped_ball.py "x,y;x,y;..."    # any polygon
+cd quasicircles && cargo build --release
+target/release/exact "x,y;x,y;..."       # exact S and r*, enclosed rho
+python3 trapped_ball.py                  # the same table in floating point
 \end{verbatim}
-Python~3, standard library only. The search programs are not part of the
-repository.
+The exact reports for the ten polygons are in
+\texttt{quasicircles/results/trapped/}.
+The exact program needs Rust; \texttt{trapped\_ball.py} needs only Python~3. The
+search programs are not part of the repository.
 
-\begin{thebibliography}{9}\small
+\begin{thebibliography}{99}\small
 \bibitem{bernier} D.~Bernier, \emph{The sharp big peg conjecture}, 16 June 2026,
 \url{https://dbernier.ca/2026/06/16/the-sharp-big-peg-conjecture/}.
 \bibitem{cdm} J.~Cantarella, E.~Denne and J.~McCleary, Square-like quadrilaterals
@@ -268,6 +284,8 @@ counterexample to the big peg conjecture} (2026),
 \bibitem{pochuev} G.~Pochuev, \emph{A 10-vertex counterexample to David
 Bernier's sharp polygonal big peg conjecture} (2026),
 \url{https://github.com/Grisha-Pochuev/sharp-big-peg-counterexample}.
+\bibitem{quasi} O.~Paloviita, \emph{The size of inscribed squares in
+quasicircles: a scale-free conjecture} (2026), in the same repository.
 \bibitem{rifford} L.~Rifford, A quantitative version of Tao's result on the
 Toeplitz square peg problem, \href{https://arxiv.org/abs/2106.01914}{arXiv:2106.01914}.
 \bibitem{schulz} B.~J.~Schulz, \emph{Toeplitz square-peg research}, software repository (2026),
