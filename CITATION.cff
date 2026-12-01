@@ -5,8 +5,9 @@ type: software
 authors:
   - family-names: Paloviita
     given-names: Olli
-version: 2.0.0
-date-released: 2026-11-30
+version: 2.0.1
+doi: 10.5281/zenodo.24729879
+date-released: 2026-12-01
 url: "https://github.com/ollipal/small-inscribed-squares"
 repository-code: "https://github.com/ollipal/small-inscribed-squares"
 license: MIT

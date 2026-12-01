@@ -1,5 +1,7 @@
 # Inscribed squares: how large must they be?
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24729879.svg)](https://doi.org/10.5281/zenodo.24729879)
+
 Draw any closed loop that does not cross itself. Can you always find four points
 on it that form a square? This is an open problem. The question was asked in 1911 and is
 settled for smooth loops and for polygons, but not for arbitrary ones.
