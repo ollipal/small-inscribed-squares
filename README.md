@@ -2,6 +2,10 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24729879.svg)](https://doi.org/10.5281/zenodo.24729879)
 
+> **Follow-up:** [*A gap conjecture for inscribed squares*](https://github.com/ollipal/a-gap-conjecture-for-inscribed-squares)
+> replaces the inradius by the *gap* of the curve, proposes a conjecture that would imply the
+> inscribed square problem, and contains the results of this repository.
+
 Draw any closed loop that does not cross itself. Can you always find four points
 on it that form a square? This is an open problem. The question was asked in 1911 and is
 settled for smooth loops and for polygons, but not for arbitrary ones.
